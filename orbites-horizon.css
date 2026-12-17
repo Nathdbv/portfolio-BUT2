@@ -1,4 +1,3 @@
-.dawn header{justify-content:flex-end}
 .dawn .sunrise{filter:saturate(.80)}
 .dawn{min-height:max(630px,100svh);text-align:center;--line:62%;background:#101116}
 .headline{position:absolute;inset:auto 0 55%}

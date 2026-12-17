@@ -8,7 +8,6 @@
 body{font-family:"Alumni Sans",Arial,sans-serif;font-weight:450;letter-spacing:.005em}
 ::selection{background:#ff985b;color:#101116}
 :focus-visible{outline:2px solid #ffac78;outline-offset:6px}
-.logo{font-weight:750;letter-spacing:0}
 .micro{font-family:inherit;font-weight:600;font-size:12px}
 h1,h2,.story h3,.pair h3{font-weight:520;letter-spacing:-.019em}
 .menu{place-items:center}

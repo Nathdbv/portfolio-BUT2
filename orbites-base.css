@@ -5,7 +5,7 @@ a,button{color:inherit;text-decoration:none;transition:color .25s,background .25
 button{font:inherit;cursor:pointer;background:none;padding:0}
 a:hover{color:var(--hot)}
 svg{width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
-.row,nav,.actions,.gallery,.logo,.pill,.cv,.location{display:flex;align-items:center}
+.row,nav,.actions,.gallery,.pill,.cv,.location{display:flex;align-items:center}
 .row{justify-content:space-between}
 .hero{isolation:isolate;position:relative;overflow:hidden;min-height:max(100svh,690px);display:flex;flex-direction:column;padding:0 var(--edge);background:#101116}
 .hero:before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.085;z-index:-3}
@@ -13,10 +13,7 @@ svg{width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.5;fl
 .art canvas{position:absolute;inset:0 0 0 auto;width:62%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10111666,transparent 65%),linear-gradient(0deg,#0d101557,transparent 16%,transparent 85%,#10111644)}
 .orbit{position:absolute;top:48%;left:76%;width:54vw;height:auto;transform:translate(-50%,-50%) rotate(-24deg);stroke-width:.7;overflow:visible;transition:opacity .5s}
-header{padding-top:clamp(26px,4.6vh,60px);position:relative;z-index:2}
-.logo{font-size:26px;font-weight:700;letter-spacing:-.08em;gap:10px}
-.logo svg{color:var(--hot);stroke-width:4;width:39px;height:39px;transition:transform .65s}
-.logo:hover svg{transform:rotate(90deg)}
+header.row{justify-content:flex-end;padding-top:clamp(26px,4.6vh,60px);position:relative;z-index:2}
 nav{gap:3vw;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:15px}
 nav a{position:relative}
 nav a[aria-current]:before{content:"";position:absolute;width:6px;height:6px;border-radius:100%;background:var(--hot);left:-14px;top:calc(50% - 3px)}
@@ -61,7 +58,6 @@ footer a:last-child{margin-left:auto}
  header .pill{margin-left:auto;margin-right:10px;padding:0 15px;height:40px;font-size:14px;gap:10px}
  nav{display:none;top:calc(100% + 12px);width:100%;background:#18191d;border-radius:16px;padding:26px 36px;gap:24px;align-items:start}
  nav.open{display:flex;flex-direction:column}
- .logo{font-size:22px;gap:7px}.logo svg{width:32px}
 }
 @media(max-width:400px){.location{font-size:0}.location:after{content:"Montpellier";font-size:10px}.actions{gap:14px}.cv{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}:root{scroll-behavior:auto}}
