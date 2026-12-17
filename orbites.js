@@ -78,7 +78,7 @@
       if(r<1.024) c = mix(sphere(p,r),c,smoothstep(.977,1.024,r));
       vec2 pixel = gl_FragCoord.xy/scale;
       float noise = grain(floor(pixel)) + grain(floor(pixel*.56)) - 1.;
-      gl_FragColor = vec4(c+noise*.068,1.);
+      gl_FragColor = vec4(c+noise*.043,1.);
     }
   `;
   const program = gl.createProgram();

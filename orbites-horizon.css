@@ -23,6 +23,14 @@
 
 .sunrise canvas,.starscape{position:absolute;inset:0;width:100%;height:100%}
 .sunrise canvas{opacity:0}
+.sunrise canvas.ready{opacity:1}
+.sunrise:has(canvas.ready):after{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .sun,.beam{animation:sunlight 8s ease-in-out infinite}
+ @keyframes sunlight{0%,100%{opacity:.84}25%{opacity:1}75%{opacity:.66}}
+ .sunrise:after{opacity:.12;animation:film-grain 1s steps(24) infinite}
+ @keyframes film-grain{to{background-position:888px 1272px}}
+}
 .starscape{background:
  radial-gradient(1.6px 1.6px at 14% 36%,#fff,transparent),
  radial-gradient(1px 1px at 21% 20%,#fff8,transparent),

@@ -1,6 +1,7 @@
 .profile-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:auto 0;padding:40px 0}
 .profile .sky{grid-column:2;grid-row:1;width:min(48vw,76vh);justify-self:center;animation:none}
-.profile .sky:after{opacity:.42}
+.hero.profile:before{opacity:.13}
+.profile .sky:after{opacity:.14;mask-image:radial-gradient(closest-side,#000 30%,transparent 100%)}
 .profile .sky:before{filter:blur(4px)}
 .profile .eclipse{width:66%}
 .gravity{position:absolute;width:144%;height:118%;left:-22%;top:-9%;display:none;pointer-events:none}

@@ -111,7 +111,7 @@ b{color:var(--hot)}
  background:conic-gradient(from -18deg,#fe2b09,#fd4e0b 9%,#f9853d 20%,#116d75 34%,#00798b 49%,#0b515e 66%,#ff7b32 82%,#ed2009);
  mask-image:radial-gradient(closest-side,#000 43%,#000d 52%,#0005 65%,#0001 82%,transparent 100%);
 }
-.sky:after{background:var(--grain);opacity:.29;mask-image:radial-gradient(closest-side,transparent 35%,#000 55%,transparent 91%)}
+.sky:after{background:var(--grain);opacity:.17;mask-image:radial-gradient(closest-side,transparent 35%,#000 55%,transparent 91%)}
 .contact{background:radial-gradient(ellipse 52% 38% at 50% 117%,#ff8536 40%,#ba3419 52%,#123b41 66%,transparent),#101116;padding-block:7vw 10vw;text-align:center}
 .contact .edition,.contact .social{justify-content:center}
 .contact .edition:after{content:"";width:40px;height:1px;background:currentColor}

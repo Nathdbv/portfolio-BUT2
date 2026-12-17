@@ -86,7 +86,7 @@
       vec2 px=gl_FragCoord.xy/density;
       float grain=hash(floor(px))+hash(floor(px*.61))-1.;
       float vignette=1.-smoothstep(.68,1.,length((uv-.5)*2.));
-      c=mix(ink,clamp(c,0.,1.)+grain*mix(.026,.078,smoothstep(.72,1.15,r)),vignette);
+      c=mix(ink,clamp(c,0.,1.),vignette)+grain*.033;
       gl_FragColor=vec4(c,1.);
     }
   `;

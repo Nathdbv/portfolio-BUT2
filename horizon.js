@@ -1,4 +1,4 @@
-// Le repère du shader est centré sur le point culminant de l’horizon.
+// Le repÃ¨re du shader est centrÃ© sur le point culminant de lâ€™horizon.
 (() => {
   const canvas = document.querySelector('.sunrise canvas');
   const gl = canvas.getContext('webgl', { alpha:false, antialias:false, depth:false });
@@ -10,7 +10,7 @@
   const fragment = `
     precision highp float;
     uniform vec2 size;
-    uniform float t, level, focus, density;
+    uniform float t, frame, level, focus, density;
     float hash(vec2 p){
       vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));
       a+=dot(a,a.yzx+33.33);
@@ -35,33 +35,33 @@
       vec3 base=vec3(.061,.065,.085);
       vec3 amber=vec3(1.,.39,.105);
       vec3 ivory=vec3(1.,.92,.68);
-      // Fines couches de brume, étirées parallèlement à l’horizon.
+      // Fines couches de brume, Ã©tirÃ©es parallÃ¨lement Ã  lâ€™horizon.
       vec2 wind=vec2(x*6.+t*.047,h*112./zoom);
       float mist=.55*noise(wind)+.3*noise(wind*2.7)+.15*noise(wind*6.);
       float glow=bell(x/(.22*zoom));
       float haze=exp(-abs(h)/(.092*zoom));
       vec3 c=mix(base,vec3(.018,.32,.36),haze*(.9+.3*mist));
       c=mix(c,vec3(.87,.094,.035),bell(x/(.253*width))*bell(y/(.113*zoom))*(.84+.2*mist));
-      float breath=1.+.085*sin(t*.34);
+      float sunlight=1.+.17*sin(t*.78)+.06*sin(t*1.31);
       float spread=bell((x-focus*.024)/(.19*width));
-      c+=vec3(.64,.16,.025)*spread*exp(-abs(h)/(.079*zoom*breath));
-      c+=amber*bell(x/(.31*width))*bell(h/(.046*zoom*breath))*(.32+mist*.62);
+      c+=vec3(.64,.16,.025)*sunlight*spread*exp(-abs(h)/(.079*zoom));
+      c+=sunlight*amber*bell(x/(.31*width))*bell(h/(.046*zoom))*(.32+mist*.62);
       c+=vec3(.13,.14,.12)*(mist-.4)*bell(h/(.06*zoom));
-      // La face sombre occulte le disque, la lumière rase encore son bord.
+      // La face sombre occulte le disque, la lumiÃ¨re rase encore son bord.
       vec3 land=base+vec3(.16,.024,.009)*glow*exp(-abs(h)/(.044*zoom));
       c=mix(land,c,smoothstep(-pixel,pixel,h));
       c+=mix(vec3(.085,.42,.46),amber,bell(x/.38))*exp(-abs(h)/(.008*zoom))*.75;
       c+=mix(amber,ivory,glow)*bell(h/(.00078+pixel))*.94;
       float flare=bell((x-focus*.024)/(.092*zoom));
-      c+=ivory*flare*exp(-abs(y)/(.013*zoom))*(1.+.12*sin(t*.7));
-      c+=ivory*bell(h/(.0012+pixel))*bell(x/(.23*zoom))*.84;
+      c+=ivory*flare*exp(-abs(y)/(.013*zoom))*sunlight;
+      c+=sunlight*ivory*bell(h/(.0012+pixel))*bell(x/(.23*zoom))*.84;
       vec2 px=gl_FragCoord.xy/density;
-      // Grain fin renouvelé à 24 i/s, avec une trame plus large qui reste fixe.
-      float frame=mod(floor(t*24.),4096.);
+      // Renouveler les deux tailles de grain, surtout dans les ombres.
       vec2 offset=fract(frame*vec2(.75487766,.56984029))*256.;
-      float grain=hash(floor(px*.61))-.5;
-      grain+=mix(hash(floor(px)),hash(floor(px)+offset),.32+.42*haze)-.5;
-      c=clamp(c,0.,1.)+grain*(.024+.044*haze);
+      float fine=hash(floor(px)+offset)-.5;
+      float coarse=hash(floor(px*.61)-offset.yx)-.5;
+      float shadows=1.-smoothstep(.06,.85,dot(c,vec3(.2126,.7152,.0722)));
+      c=clamp(c,0.,1.)+(fine+.55*coarse)*(.023+.052*shadows);
       gl_FragColor=vec4(c,1.);
     }
   `;
@@ -82,21 +82,22 @@
   gl.enableVertexAttribArray(point);
   gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
   const loc=name=>gl.getUniformLocation(program,name);
-  const time=loc('t'), focus=loc('focus');
+  const time=loc('t'), grainFrame=loc('frame'), focus=loc('focus');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const hero=canvas.closest('.dawn');
   let visible=true, frame, last=0, elapsed=0, cursor=0, target=0;
   function draw(now){
     if (!motion.matches) frame=requestAnimationFrame(draw);
-    if (last && now-last<32) return;
+    if (last && Math.floor(now*24/1000)===Math.floor(last*24/1000)) return;
     const dt=Math.min(.09,(now-last)/1000);
     last=now;
     elapsed+=dt;
+    gl.uniform1f(grainFrame,motion.matches?0:Math.floor(now*24/1000)%4096);
     cursor+=(target-cursor)*(1-Math.exp(-dt*3));
     gl.uniform1f(time,motion.matches?0:elapsed);
     gl.uniform1f(focus,motion.matches?0:cursor);
     gl.drawArrays(gl.TRIANGLES,0,3);
-    canvas.style.opacity=1;
+    canvas.classList.add('ready');
   }
   function refresh(){
     cancelAnimationFrame(frame);
@@ -116,7 +117,7 @@
   }
   hero.addEventListener('pointermove',e=>target=e.clientX/hero.clientWidth*2-1);
   hero.addEventListener('pointerleave',()=>target=0);
-  canvas.addEventListener('webglcontextlost',()=>{canvas.style.opacity=0;refresh()});
+  canvas.addEventListener('webglcontextlost',()=>{canvas.classList.remove('ready');refresh()});
   new ResizeObserver(size).observe(hero);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(hero);
   motion.addEventListener('change',refresh);

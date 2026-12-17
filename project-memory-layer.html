@@ -1,230 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8" />
-  <title>Portfolio - Memory Layer (Crazy Game Jam 2026)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description"
-    content="Memory Layer : jeu d'exploration et d'ambiance créé à trois pendant la Crazy Game Jam, 2e place." />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Memory Layer — Nathan Dabonneville</title>
+<link rel="stylesheet" href="orbites-base.css">
+<link rel="stylesheet" href="orbites.css?v=motion2">
+<link rel="stylesheet" href="orbites-projets.css?v=2">
+<meta name="description" content="Un peintre explore ses souvenirs dans une forêt en noir et blanc. En 48 heures, nous avons donné vie à ce monde à trois.">
 </head>
-
-<body class="theme-dark page-project page-memory-layer">
-  <a href="#main" class="skip-link">Passer au contenu</a>
-
-  <div class="page-wrapper">
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-
-    <header class="site-header glass">
-      <div class="container header-inner">
-        <a href="index.html" class="logo">
-          <span class="logo-mark">P</span>
-          <span class="logo-text">Portfolio</span>
-        </a>
-
-        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-
-        <nav class="site-nav" aria-label="Navigation principale">
-          <ul>
-            <li><a href="index.html" class="nav-link">Accueil</a></li>
-            <li><a href="about.html" class="nav-link">À propos</a></li>
-            <li><a href="apprentissage.html" class="nav-link">Apprentissage</a></li>
-            <li><a href="work.html" class="nav-link active">Projets</a></li>
-            <li><a href="competences.html" class="nav-link">Compétences</a></li>
-            <li><a href="contact.html" class="nav-link">Contact</a></li>
-          </ul>
-        </nav>
-
-        <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
-          <span class="theme-toggle-icon"></span>
-        </button>
-      </div>
-    </header>
-
-    <main id="main">
-      <!-- HERO -->
-      <section class="section hero">
-        <div class="container hero-vertical-layout">
-          <div class="reveal text-center">
-            <p class="eyebrow">Crazy Game Jam 2026 • 3 au 5 juillet (48 h) • Équipe de 3</p>
-            <h1 class="hero-title">
-              Memory Layer
-              <br />
-              <span class="accent-gradient">Un jeu d'ambiance sur le souvenir et le deuil</span>
-            </h1>
-            <div class="hero-subtitle mx-auto">
-              <p>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main id="main">
+<section class="hero" id="accueil">
+<header class="row">
+  <a class="logo" href="maquette-orbites.html" aria-label="Nathan Dabonneville">
+   <svg viewBox="-20 -20 40 40"><path id="ray" d="M0 -20V20M-20 0H20"/><use href="#ray" transform="rotate(22.5)"/><use href="#ray" transform="rotate(45)"/><use href="#ray" transform="rotate(67.5)"/></svg>ND
+  </a>
+  <nav id="nav"><a href="maquette-orbites.html">Accueil</a><a href="work.html" aria-current="page">Projets</a><a href="maquette-competences.html">Compétences</a><a href="maquette-a-propos.html">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+<div class="opening memory-layer">
+<div class="summary"><a href="work.html" class="edition micro">Projet 01 / 05</a>
+<h1>Memory Layer</h1><p>Un peintre explore ses souvenirs dans une forêt en noir et blanc. En 48 heures, nous avons donné vie à ce monde à trois.</p>
+<div class="actions"><a class="pill primary" href="https://misheru504.itch.io/memory-layer" target="_blank" rel="noopener">Jouer sur itch.io ↗</a><a class="pill" href="#recit">Le projet ↓</a></div></div>
+<div class="planet-print"><div class="print"><img src="Images/memory-layer/chapelle-brume.webp" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
+</div><div class="folio micro"><span>Jeu vidéo / Crazy Game Jam 2026</span><a href="#preuves">En images ↓</a></div></section>
+<div class="reading" id="recit"><section class="context"><div><div class="hero-subtitle mx-auto">
+<p>
                 Le joueur incarne un peintre en deuil, réduit à un pantin suspendu à des ficelles, perdu dans sa propre
                 toile : une forêt en noir et blanc. Il doit retrouver quatre fragments de mémoire, cachés dans la
                 forêt, les ruines, la chapelle et l'atelier, pour reconstituer un visage dont il n'arrive plus à
                 peindre les yeux.
               </p>
-              <p>
+<p>
                 Ces yeux, peints partout, observent le joueur : rester trop longtemps sous leur regard le corrompt.
                 Seule la nourriture, liée à des souvenirs plus doux, permet de s'en protéger. L'histoire est racontée
                 presque sans texte, par la couleur, les objets et les sons.
               </p>
-            </div>
-
-            <div class="stats-bar reveal flex-center">
-              <span class="pill">Équipe Luminous Wild (3)</span>
-              <span class="pill">Unity 6 • Cinemachine • Blender</span>
-              <span class="pill">Musiques originales</span>
-              <span class="pill highlight">🥈 2e du classement sur 24 équipes</span>
-            </div>
-
-            <div class="hero-actions flex-center" style="margin-top: 1.5rem;">
-              <a href="https://misheru504.itch.io/memory-layer" class="btn primary" target="_blank" rel="noopener">Jouer sur itch.io</a>
-            </div>
-          </div>
-
-          <aside class="overview-sidebar display-flex-col" style="gap: 1.5rem; margin-top: 2rem;">
-            <div class="sidebar-block bento-card glass">
-              <h3>Contexte du projet</h3>
-              <p><strong>Cadre :</strong> <a href="https://cgj.yggame.fr" target="_blank" rel="noopener">Crazy Game Jam 2026</a>, co-organisée par Yggame, du 3 au 5 juillet 2026 (48 heures) : 24 équipes, 96 participants.</p>
-              <p><strong>Thème et cartes imposés :</strong> la forêt, avec trois cartes tirées par l'équipe : <em>Fantastique</em>, <em>Monstre</em> et <em>Nourriture</em>.</p>
-              <p><strong>Équipe :</strong> Luminous Wild, trois étudiants (Nathan D., Hugo G. et Michel-Ange G.).</p>
-              <p><strong>Contraintes :</strong> 48 heures, thème et cartes imposés, un jeu jouable à livrer et à présenter
+</div><div class="stats-bar reveal flex-center">
+<span class="fact">Équipe Luminous Wild (3)</span>
+<span class="fact">Unity 6 • Cinemachine • Blender</span>
+<span class="fact">Musiques originales</span>
+<span class="fact highlight">🥈 2e du classement sur 24 équipes</span>
+</div></div><aside class="overview-sidebar display-flex-col">
+<div class="sidebar-block bento-card glass">
+<h3>Contexte du projet</h3>
+<p><strong>Cadre :</strong> <a href="https://cgj.yggame.fr" rel="noopener" target="_blank">Crazy Game Jam 2026</a>, co-organisée par Yggame, du 3 au 5 juillet 2026 (48 heures) : 24 équipes, 96 participants.</p>
+<p><strong>Thème et cartes imposés :</strong> la forêt, avec trois cartes tirées par l'équipe : <em>Fantastique</em>, <em>Monstre</em> et <em>Nourriture</em>.</p>
+<p><strong>Équipe :</strong> Luminous Wild, trois étudiants (Nathan D., Hugo G. et Michel-Ange G.).</p>
+<p><strong>Contraintes :</strong> 48 heures, thème et cartes imposés, un jeu jouable à livrer et à présenter
                 au jury en fin de jam.</p>
-            </div>
-          </aside>
-
-          <!-- TRAILER -->
-          <div class="reveal" style="width: 100%; max-width: 900px; margin: 2rem auto 0;">
-            <div style="position: relative; width: 100%; aspect-ratio: 16 / 9;">
-              <iframe src="https://www.youtube-nocookie.com/embed/d7f8iRFgyfM" title="Trailer de Memory Layer"
-                style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px;"
-                loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                allowfullscreen></iframe>
-            </div>
-            <p class="text-center">
-              Trailer du jeu —
-              <a href="https://www.youtube.com/watch?v=d7f8iRFgyfM" target="_blank" rel="noopener">voir sur YouTube</a>
-            </p>
-          </div>
-
-          <!-- CAPTURES -->
-          <div class="hero-media-stack reveal">
-            <figure>
-              <img src="Images/memory-layer/foret-tableau.webp"
-                alt="Le pantin devant un chevalet dans la forêt en noir et blanc, sous un cerisier rose"
-                class="large-project-img" loading="lazy" />
-              <figcaption class="text-center">
-                Image 1 — La forêt en noir et blanc. Seuls le joueur, le cerisier, les tableaux et les yeux portent de
-                la couleur : la couleur guide le regard du joueur sans besoin d'indications à l'écran.
-              </figcaption>
-            </figure>
-
-            <figure>
-              <img src="Images/memory-layer/foret-riviere.webp"
-                alt="Vue de dessus de la forêt avec une rivière lumineuse, un violoncelle et des pétales roses"
-                class="large-project-img" loading="lazy" />
-              <figcaption class="text-center">
-                Image 2 — Level design d'une zone de la forêt : la rivière et les objets (ici un violoncelle) servent
-                de points de repère et racontent l'histoire par l'environnement.
-              </figcaption>
-            </figure>
-
-            <figure>
-              <img src="Images/memory-layer/chapelle-brume.webp"
-                alt="Le pantin face à une chapelle en ruine dans un épais brouillard blanc"
-                class="large-project-img" loading="lazy" />
-              <figcaption class="text-center">
-                Image 3 — Arrivée à la chapelle, l'une des quatre zones. Le brouillard limite la vue et cache le
-                bâtiment jusqu'au dernier moment.
-              </figcaption>
-            </figure>
-
-            <figure>
-              <img src="Images/memory-layer/aveu-atelier.webp"
-                alt="Un tableau doré sur un chevalet devant un mur de briques, entouré d'yeux, avec le texte L'aveu"
-                class="large-project-img" loading="lazy" />
-              <figcaption class="text-center">
-                Image 4 — Un fragment de mémoire retrouvé (« L'aveu »). Le texte est volontairement court : une seule
-                phrase par fragment.
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- ANALYSE -->
-      <section class="section section-divider">
-        <div class="container project-detail-grid">
-
-          <article class="project-detail-card glass reveal">
-            <h2>Mon rôle</h2>
-            <p>À trois, chacun a touché un peu à tout. Ma part principale :</p>
-            <ul class="mini-list">
-              <li><strong>Modélisation 3D</strong> d'éléments du décor.</li>
-              <li><strong>Level design</strong> des zones à explorer.</li>
-              <li><strong>Game design et direction artistique :</strong> l'univers en noir et blanc, la place de la
+</div>
+</aside></section>
+<div class="container project-detail-grid">
+<article class="project-detail-card glass reveal">
+<h2>Mon rôle</h2>
+<p>À trois, chacun a touché un peu à tout. Ma part principale :</p>
+<ul class="mini-list">
+<li><strong>Modélisation 3D</strong> d'éléments du décor.</li>
+<li><strong>Level design</strong> des zones à explorer.</li>
+<li><strong>Game design et direction artistique :</strong> l'univers en noir et blanc, la place de la
                 couleur, la mécanique des regards et de la nourriture.</li>
-              <li><strong>Cinématiques</strong> mises en scène avec Cinemachine (caméras et animations de scène, pas
+<li><strong>Cinématiques</strong> mises en scène avec Cinemachine (caméras et animations de scène, pas
                 l'animation des personnages).</li>
-              <li><strong>Musique :</strong> composition au clavier (Native Instruments, Kontakt 7, banque
+<li><strong>Musique :</strong> composition au clavier (Native Instruments, Kontakt 7, banque
                 Noire), avec Hugo G.</li>
-              <li><strong>Lore :</strong> participation à l'écriture, portée surtout par un autre membre de
+<li><strong>Lore :</strong> participation à l'écriture, portée surtout par un autre membre de
                 l'équipe.</li>
-            </ul>
-          </article>
-
-          <article class="project-detail-card glass reveal">
-            <h2>Organisation</h2>
-            <p>Dans une équipe de trois, il n'y a pas de place pour des rôles cloisonnés : chacun avait un domaine
+</ul>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Organisation</h2>
+<p>Dans une équipe de trois, il n'y a pas de place pour des rôles cloisonnés : chacun avait un domaine
               principal mais intervenait sur les autres selon les besoins du moment.</p>
-            <p>Le fait de cumuler plusieurs rôles (décors, level design, cinématiques, musique) m'a permis de garder
+<p>Le fait de cumuler plusieurs rôles (décors, level design, cinématiques, musique) m'a permis de garder
               une ambiance cohérente entre l'image, le son et la mise en scène.</p>
-          </article>
-
-          <article class="project-detail-card glass reveal">
-            <h2>Choix de conception</h2>
-            <ul class="mini-list">
-              <li><strong>Raconter sans texte :</strong> la couleur, les objets et les murmures portent l'histoire ;
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Choix de conception</h2>
+<ul class="mini-list">
+<li><strong>Raconter sans texte :</strong> la couleur, les objets et les murmures portent l'histoire ;
                 le texte se limite à une phrase par fragment.</li>
-              <li><strong>Une tension sans jump scare :</strong> la menace vient des regards qui s'accumulent, pas de
+<li><strong>Une tension sans jump scare :</strong> la menace vient des regards qui s'accumulent, pas de
                 surprises brutales.</li>
-              <li><strong>Transformer les cartes imposées en mécaniques :</strong> la carte <em>Monstre</em> est devenue
+<li><strong>Transformer les cartes imposées en mécaniques :</strong> la carte <em>Monstre</em> est devenue
                 les yeux qui observent le joueur, et la carte <em>Nourriture</em> le seul moyen de s'en protéger, parce
                 qu'elle rappelle un souvenir doux. Les contraintes servent ainsi le sujet du deuil au lieu d'être
                 plaquées dessus.</li>
-              <li><strong>Une musique faite pour le jeu :</strong> toutes les musiques sont originales, jouées à la main et
+<li><strong>Une musique faite pour le jeu :</strong> toutes les musiques sont originales, jouées à la main et
                 composées spécialement pour ce jeu.</li>
-            </ul>
-          </article>
-
-          <article class="project-detail-card glass reveal">
-            <h2>Résultats et bilan</h2>
-            <p>Memory Layer a obtenu la <strong>2e place du classement</strong> (médaille d'argent) de la Crazy Game Jam 2026, parmi 24 équipes inscrites, dont certaines comptaient jusqu'à 16 membres alors que nous étions trois. Le jeu a été rendu 21 minutes avant la fin de la jam.</p>
-            <p>Par rapport à ma première game jam (<a href="project-code-game-jam.html">Code Game Jam 2025</a>, à
+</ul>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Résultats et bilan</h2>
+<p>Memory Layer a obtenu la <strong>2e place du classement</strong> (médaille d'argent) de la Crazy Game Jam 2026, parmi 24 équipes inscrites, dont certaines comptaient jusqu'à 16 membres alors que nous étions trois. Le jeu a été rendu 21 minutes avant la fin de la jam.</p>
+<p>Par rapport à ma première game jam (<a href="project-code-game-jam.html">Code Game Jam 2025</a>, à
               six), j'ai pris une part plus large dans une équipe plus petite : direction artistique, level design,
               cinématiques et musique.</p>
-            <p>Je retiens qu'un jeu court tient surtout par la cohérence entre l'image, le son et les mécaniques.</p>
-          </article>
-
-        </div>
-      </section>
-
-      <div class="hero-actions flex-center">
-        <a href="work.html" class="btn ghost">← Retour aux projets</a>
-      </div>
-
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner text-center">
-        <p>© 2026 Nathan Dabonneville — Portfolio</p>
-      </div>
-    </footer>
-  </div>
-
-  <button class="scroll-top" aria-label="Retour en haut">↑</button>
-  <script src="main.js" defer></script>
+<p>Je retiens qu'un jeu court tient surtout par la cohérence entre l'image, le son et les mécaniques.</p>
+</article>
+</div><div class="trailer"><div class="reveal">
+<div>
+<iframe allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/d7f8iRFgyfM" title="Trailer de Memory Layer"></iframe>
+</div>
+<p class="text-center">
+              Trailer du jeu —
+              <a href="https://www.youtube.com/watch?v=d7f8iRFgyfM" rel="noopener" target="_blank">voir sur YouTube</a>
+</p>
+</div></div><section id="preuves"><h2>En images</h2><div class="hero-media-stack reveal">
+<figure>
+<img alt="Le pantin devant un chevalet dans la forêt en noir et blanc, sous un cerisier rose" class="large-project-img" loading="lazy" src="Images/memory-layer/foret-tableau.webp"/>
+<figcaption class="text-center">
+                Image 1 — La forêt en noir et blanc. Seuls le joueur, le cerisier, les tableaux et les yeux portent de
+                la couleur : la couleur guide le regard du joueur sans besoin d'indications à l'écran.
+              </figcaption>
+</figure>
+<figure>
+<img alt="Vue de dessus de la forêt avec une rivière lumineuse, un violoncelle et des pétales roses" class="large-project-img" loading="lazy" src="Images/memory-layer/foret-riviere.webp"/>
+<figcaption class="text-center">
+                Image 2 — Level design d'une zone de la forêt : la rivière et les objets (ici un violoncelle) servent
+                de points de repère et racontent l'histoire par l'environnement.
+              </figcaption>
+</figure>
+<figure>
+<img alt="Le pantin face à une chapelle en ruine dans un épais brouillard blanc" class="large-project-img" loading="lazy" src="Images/memory-layer/chapelle-brume.webp"/>
+<figcaption class="text-center">
+                Image 3 — Arrivée à la chapelle, l'une des quatre zones. Le brouillard limite la vue et cache le
+                bâtiment jusqu'au dernier moment.
+              </figcaption>
+</figure>
+<figure>
+<img alt="Un tableau doré sur un chevalet devant un mur de briques, entouré d'yeux, avec le texte L'aveu" class="large-project-img" loading="lazy" src="Images/memory-layer/aveu-atelier.webp"/>
+<figcaption class="text-center">
+                Image 4 — Un fragment de mémoire retrouvé (« L'aveu »). Le texte est volontairement court : une seule
+                phrase par fragment.
+              </figcaption>
+</figure>
+</div></section><a class="next" href="project-noflyer.html"><div class="edition micro">Projet suivant</div>NoFlyer <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="maquette-a-propos.html">À propos</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="orbites-ui.js?v=motion1"></script>
+<script src="orbites-projets.js?v=2"></script>
 </body>
-
 </html>

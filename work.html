@@ -1,225 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8" />
-  <title>Portfolio - Projets</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Sélection de projets web, UI et expériences interactives." />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Projets — Nathan Dabonneville</title>
+<link rel="stylesheet" href="orbites-base.css">
+<link rel="stylesheet" href="orbites.css?v=motion2">
+<link rel="stylesheet" href="orbites-projets.css">
+<meta name="description" content="Jeux vidéo, applications web et cybersécurité. Les projets de Nathan Dabonneville.">
 </head>
-
-<body class="theme-dark page-work">
-  <a href="#main" class="skip-link">Passer au contenu</a>
-
-  <div class="page-wrapper">
-    <!-- Deep Glow Orbs -->
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-
-    <header class="site-header glass">
-      <div class="container header-inner">
-        <a href="index.html" class="logo">
-          <span class="logo-mark">P</span>
-          <span class="logo-text">Portfolio</span>
-        </a>
-
-        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-
-        <nav class="site-nav" aria-label="Navigation principale">
-          <ul>
-            <li><a href="index.html" class="nav-link">Accueil</a></li>
-            <li><a href="about.html" class="nav-link">À propos</a></li>
-            <li><a href="apprentissage.html" class="nav-link">Apprentissage</a></li>
-            <li><a href="work.html" class="nav-link active">Projets</a></li>
-            <li><a href="competences.html" class="nav-link">Compétences</a></li>
-            <li><a href="contact.html" class="nav-link">Contact</a></li>
-          </ul>
-        </nav>
-
-        <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
-          <span class="theme-toggle-icon"></span>
-        </button>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="section">
-        <div class="container section-header">
-          <h1 class="section-title reveal">Projets sélectionnés</h1>
-          <p class="section-subtitle reveal">
-            Un mélange de sites vitrines, d’expériences interactives et
-            d’explorations visuelles.
-          </p>
-          <div class="section-actions reveal" style="margin-top: 1.5rem;">
-            <a href="Ressources/CV/PORTFOLIO%20Nathan%20Dabonneville%20S3_compressed.pdf" target="_blank"
-              class="btn portfolio-pdf">
-              📄 Télécharger mon Portfolio (PDF)
-            </a>
-          </div>
-        </div>
-
-        <div class="container filter-bar reveal">
-          <button class="filter-button active" data-filter="all">Tous</button>
-          <button class="filter-button" data-filter="security">Sécurité & Infrastructure</button>
-          <button class="filter-button" data-filter="gamedesign">Game Design & Prototypage</button>
-          <button class="filter-button" data-filter="backend">Backend / PHP / SQL</button>
-        </div>
-
-        <div class="container project-grid">
-          <!-- SAE 3.01 — Case 404 (CTF) -->
-          <article class="project-card glass reveal" data-category="security">
-            <a class="project-card-overlay" href="project-ctf-case-404.html"
-              aria-label="Ouvrir le projet : SAE 3.01 — Case 404 (CTF)"></a>
-
-            <div class="project-image skeleton"
-              style="background-image: url('Images/CTF/ctfHome.png'); background-size: cover; background-position: center;">
-            </div>
-            <div class="project-body">
-              <h2>SAE 3.01 — Case 404 (CTF)</h2>
-              <p>
-                Conception et déploiement d’un CTF complet : plateforme CTFd, défis variés, plugins personnalisés et
-                infrastructure Docker sécurisée.
-              </p>
-              <div class="project-tags">
-                <span class="pill">Cybersécurité</span>
-                <span class="pill">Infra</span>
-                <span class="pill">Docker</span>
-                <span class="pill">Gestion de projet</span>
-              </div>
-            </div>
-            <div class="project-footer">
-              <span class="project-year">2025</span>
-              <!--<a href="project-ctf-case-404.html" class="project-link">Voir le projet</a>-->
-            </div>
-          </article>
-
-          <!-- Code Game Jam (Compétence 6) -->
-          <article class="project-card glass reveal" data-category="gamedesign">
-            <!-- Rend toute la carte cliquable -->
-            <a class="project-card-overlay" href="project-code-game-jam.html"
-              aria-label="Ouvrir le projet : Code Game Jam 2025"></a>
-
-            <div class="project-image skeleton"
-              style="background-image: url('Images/cgj1.png'); background-size: cover; background-position: center;">
-            </div>
-            <div class="project-body">
-              <h2>Code Game Jam — 2025</h2>
-              <p>
-                Participation à une game jam : lancer un projet en équipe,
-                s’organiser sous contraintes (temps, juridiques) et assurer une
-                communication efficace.
-              </p>
-              <div class="project-tags">
-                <span class="pill">Compétence 6</span>
-                <span class="pill">Travail d’équipe</span>
-                <span class="pill">Game Jam</span>
-              </div>
-            </div>
-            <div class="project-footer">
-              <span class="project-year">2025</span>
-              <!--<a href="project-code-game-jam.html" class="project-link">Voir le projet</a>-->
-            </div>
-          </article>
-
-          <!-- E-commerce PHP Project -->
-          <article class="project-card glass reveal" data-category="backend">
-            <a class="project-card-overlay" href="project-ecommerce-php.html"
-              aria-label="Ouvrir le projet : Projet Web PHP — Site E-commerce"></a>
-
-            <div class="project-image skeleton"
-              style="background-image: url('Images/ecommerce/front.png'); background-size: cover; background-position: center;">
-            </div>
-            <div class="project-body">
-              <h2>Projet Web PHP — Site E-commerce</h2>
-              <p>
-                Site marchand complet en PHP : catalogue, panier sessions/cookies, CRUD admin, et parcours d'achat.
-                Focus sur la fiabilité et l'UX.
-              </p>
-              <div class="project-tags">
-                <span class="pill">Web</span>
-                <span class="pill">PHP</span>
-                <span class="pill">SQL</span>
-                <span class="pill">MVC</span>
-                <span class="pill">Panier</span>
-              </div>
-            </div>
-            <div class="project-footer">
-              <span class="project-year">2025</span>
-            </div>
-          </article>
-
-          <!-- Memory Layer (Crazy Game Jam) -->
-          <article class="project-card glass reveal" data-category="gamedesign">
-            <a class="project-card-overlay" href="project-memory-layer.html"
-              aria-label="Ouvrir le projet : Memory Layer"></a>
-
-            <div class="project-image skeleton"
-              style="background-image: url('Images/memory-layer/foret-tableau.webp'); background-size: cover; background-position: center;">
-            </div>
-            <div class="project-body">
-              <h2>Memory Layer — Crazy Game Jam 2026</h2>
-              <p>
-                Jeu d'exploration et d'ambiance sur le souvenir et le deuil, créé à trois.
-                Modélisation 3D, level design, direction artistique, cinématiques et musique originale.
-              </p>
-              <div class="project-tags">
-                <span class="pill">Unity 6</span>
-                <span class="pill">Level design</span>
-                <span class="pill">Musique</span>
-                <span class="pill">🥈 2e sur 24 équipes</span>
-              </div>
-            </div>
-            <div class="project-footer">
-              <span class="project-year">2026</span>
-            </div>
-          </article>
-
-          <!-- NoFlyer (BUT3) -->
-          <article class="project-card glass reveal" data-category="backend security">
-            <a class="project-card-overlay" href="project-noflyer.html"
-              aria-label="Ouvrir le projet : NoFlyer"></a>
-
-            <div class="project-image skeleton"
-              style="background-image: url('Images/noflyer/page-voyageur.webp'); background-size: cover; background-position: center top;">
-            </div>
-            <div class="project-body">
-              <h2>NoFlyer — SaaS personnel</h2>
-              <p>
-                SaaS pour locations courte durée et petits hôtels : pages voyageur par QR code, assistant IA,
-                espace propriétaire. Conçu, développé et déployé seul, en phase pilote.
-              </p>
-              <div class="project-tags">
-                <span class="pill">BUT3</span>
-                <span class="pill">TypeScript</span>
-                <span class="pill">Next.js / Fastify</span>
-                <span class="pill">Tests & CI</span>
-              </div>
-            </div>
-            <div class="project-footer">
-              <span class="project-year">2026</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner text-center">
-        <p>© 2026 Nathan Dabonneville — Portfolio</p>
-      </div>
-    </footer>
-  </div>
-
-  <button class="scroll-top" aria-label="Retour en haut">
-    ↑
-  </button>
-
-  <script src="main.js" defer></script>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main id="main">
+<section class="hero" id="accueil">
+<header class="row">
+  <a class="logo" href="maquette-orbites.html" aria-label="Nathan Dabonneville">
+   <svg viewBox="-20 -20 40 40"><path id="ray" d="M0 -20V20M-20 0H20"/><use href="#ray" transform="rotate(22.5)"/><use href="#ray" transform="rotate(45)"/><use href="#ray" transform="rotate(67.5)"/></svg>ND
+  </a>
+  <nav id="nav"><a href="maquette-orbites.html">Accueil</a><a href="work.html" aria-current="page">Projets</a><a href="maquette-competences.html">Compétences</a><a href="maquette-a-propos.html">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+<div class="catalog"><div class="edition micro">Portfolio / 01 — 05</div><h1>Projets</h1>
+<div class="filter-bar"><button data-filter="all">Tous</button><button data-filter="gamedesign">Jeux vidéo</button><button data-filter="backend">Web</button><button data-filter="security">Sécurité</button></div>
+<div class="tiles"><a href="project-memory-layer.html" data-category="gamedesign" class="memory-layer"><div class="print"><img src="Images/memory-layer/chapelle-brume.webp" alt="" /></div><div class="micro">01 / Jeu vidéo / Crazy Game Jam 2026</div><h2>Memory Layer <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
+<a href="project-noflyer.html" data-category="backend security" class="noflyer"><div class="print"><img src="Images/noflyer/page-voyageur.webp" alt="" /></div><div class="micro">02 / SaaS / Projet personnel</div><h2>NoFlyer <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
+<a href="project-ctf-case-404.html" data-category="security" class="ctf-case-404"><div class="print"><img src="Images/CTF/ctfHome.png" alt="" /></div><div class="micro">03 / Cybersécurité / SAÉ 3.01</div><h2>Case 404 <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
+<a href="project-code-game-jam.html" data-category="gamedesign" class="code-game-jam"><div class="print"><img src="Images/cgj1.png" alt="" /></div><div class="micro">04 / Jeu vidéo / Montpellier 2025</div><h2>Code Game Jam <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
+<a href="project-ecommerce-php.html" data-category="backend" class="ecommerce-php"><div class="print"><img src="Images/ecommerce/front.png" alt="" /></div><div class="micro">05 / Développement web / PHP & SQL</div><h2>E-commerce <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
+</div></div></section>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="maquette-a-propos.html">À propos</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="orbites-ui.js?v=motion1"></script>
+<script src="orbites-projets.js"></script>
 </body>
-
 </html>
