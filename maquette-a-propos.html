@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>À propos — Nathan Dabonneville</title>
+<link rel="stylesheet" href="orbites-base.css">
+<link rel="stylesheet" href="orbites.css?v=motion1">
+<link rel="stylesheet" href="orbites-profil.css?v=eclipse2">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main>
+<section class="hero profile" id="accueil">
+ <header class="row">
+  <a class="logo" href="maquette-orbites.html?v=portrait-3#accueil" aria-label="Nathan Dabonneville">
+   <svg viewBox="-20 -20 40 40"><path id="ray" d="M0 -20V20M-20 0H20"/><use href="#ray" transform="rotate(22.5)"/><use href="#ray" transform="rotate(45)"/><use href="#ray" transform="rotate(67.5)"/></svg>ND
+  </a>
+  <nav id="nav"><a href="maquette-orbites.html?v=portrait-3#accueil">Accueil</a><a href="maquette-orbites.html?v=portrait-3#projets">Projets</a><a href="maquette-competences.html">Compétences</a><a href="#accueil" aria-current="page">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+
+ <div class="profile-layout">
+  <div class="sky" aria-hidden="true">
+   <div class="eclipse"><i></i></div>
+   <canvas class="gravity"></canvas>
+   <svg class="shuttle" viewBox="0 0 64 48">
+    <defs><linearGradient id="wake"><stop stop-color="#b5ecff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+    <path fill="url(#wake)" opacity=".6" d="M-112 28 14 23v6Z"/>
+    <path fill="url(#wake)" d="M-82 27 15 25v2Z"/>
+    <path fill="#e1e6e9" d="M42 20 9 8l-6 1 16 15Z"/>
+    <path fill="#bac5cb" d="M13 21 63 23 49 28 16 31Z"/>
+    <path fill="#fffef9" d="M12 21 36 17Q49 16 63 23L24 27 13 25Z"/>
+    <path fill="#8397a1" d="M39 18q7-3 15 3l-13-1Z"/>
+    <path fill="#fff" d="M17 22 10 5l5 1 16 15ZM45 24 16 40 4 41l18-16Z"/>
+    <path fill="#c6d0d5" d="M4 41 26 29 45 24 16 40Z"/>
+    <path fill="#fff" d="m10 22 13 1 1 7-14-1Z"/>
+    <ellipse cx="11" cy="25.5" rx="3" ry="4" fill="#62757c"/>
+    <ellipse cx="10" cy="25.5" rx="2" ry="3" fill="white"/>
+   </svg>
+  </div>
+  <div class="profile-copy">
+   <div class="edition micro">Nathan Dabonneville</div>
+   <h1>À propos<span>.</span></h1>
+   <p class="lead">Je développe des applications web et je crée des jeux vidéo.</p>
+   <p>Je suis en troisième année de BUT Informatique à Montpellier, en alternance à l’AMDM. En parallèle, je développe <a href="project-noflyer.html">NoFlyer</a>, un livret d’accueil numérique pour les voyageurs.</p>
+   <div class="actions">
+    <a class="pill primary" href="#parcours">Mon parcours <svg style="transform:rotate(45deg)"><use href="#arrow"/></svg></a>
+    <a class="cv" href="Ressources/CV/CV_Nathan_Dabonneville.pdf" download>Mon CV <svg viewBox="0 0 24 24"><path d="M12 2V16M6 10l6 6 6-6M3 15v6h18v-6"/></svg></a>
+   </div>
+  </div>
+ </div>
+ <div class="bottom row">
+  <div class="location micro"><svg viewBox="0 0 24 24" stroke="currentColor" style="stroke-width:1.2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg>Montpellier, France</div>
+  <a class="scroll micro" href="#parcours">Défiler <svg><use href="#arrow"/></svg></a>
+ </div>
+</section>
+
+<section class="journey" id="parcours">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="journey-heading">
+  <div class="edition micro">2024 — 2026</div>
+  <h2>Mon <br>parcours<span>.</span></h2>
+  <a class="pill" href="maquette-orbites.html?v=portrait-3#projets">Voir mes projets <svg><use href="#arrow"/></svg></a>
+ </div>
+ <ol>
+  <li><div class="micro">Depuis septembre 2026</div><h3>Alternance à l’AMDM</h3><p>Après mon stage, j’ai rejoint la même entreprise en alternance pour ma troisième année de BUT, dans le parcours IAMSI.</p></li>
+  <li><div class="micro">Juillet 2026</div><h3><a href="project-memory-layer.html">Memory Layer <svg><use href="#arrow"/></svg></a></h3><p>À trois, nous avons créé un jeu d’exploration en 48 heures. Il a terminé deuxième sur 24 à la Crazy Game Jam.</p></li>
+  <li><div class="micro">Avril 2026</div><h3>Stage à l’AMDM</h3><p>J’ai fait évoluer les règles d’accès du Portail Courtier en Java et JSP. La première série de modifications a été mise en production en juin.</p></li>
+  <li><div class="micro">Septembre 2025 — Janvier 2026</div><h3><a href="project-ctf-case-404.html">Case 404 <svg><use href="#arrow"/></svg></a></h3><p>Avec mon équipe, j’ai déployé une plateforme de défis de cybersécurité avec Docker et Nginx et développé des extensions pour CTFd.</p></li>
+  <li><div class="micro">Janvier 2025</div><h3><a href="project-code-game-jam.html">Code Game Jam <svg><use href="#arrow"/></svg></a></h3><p>Pour livrer un prototype jouable dans le temps imparti, nous avons dû choisir les mécaniques à garder et nous répartir le travail.</p></li>
+  <li><div class="micro">Septembre 2024</div><h3>IUT Montpellier-Sète</h3><p>J’ai commencé mon BUT Informatique et mes premiers projets de développement en équipe à l’IUT.</p></li>
+ </ol>
+</section>
+<section class="interests">
+ <img src="Images/memory-layer/foret-riviere.webp" loading="lazy" alt="Un personnage au bord de la rivière dans Memory Layer">
+ <div>
+  <div class="edition micro">Hors du clavier</div>
+  <h2>Image et son<span>.</span></h2>
+  <p>La photographie et le piano me permettent de raconter quelque chose sans passer par les mots. Dans un jeu, je peux travailler les deux ensemble.</p>
+  <p>Pour <em>Memory Layer</em>, j’ai participé à la création des décors 3D et des cinématiques. J’ai aussi composé la musique originale.</p>
+  <a class="pill" href="project-memory-layer.html">Découvrir le jeu <svg><use href="#arrow"/></svg></a>
+ </div>
+</section>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="maquette-orbites.html?v=portrait-3">Accueil</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="orbites-ui.js?v=motion1"></script>
+<script src="eclipse-profil.js?v=1"></script>
+</body>
+</html>
