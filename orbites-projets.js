@@ -1,3 +1,4 @@
+const EN = document.documentElement.lang === 'en';
 const filters = document.querySelectorAll('[data-filter]');
 function filterProjects(category) {
   for (const button of filters) button.setAttribute('aria-pressed', button.dataset.filter === category);
@@ -11,7 +12,7 @@ filterProjects('all');
 const pictures = document.querySelectorAll('.opening img, .reading img');
 if (pictures.length) {
   const viewer = document.createElement('dialog');
-  viewer.innerHTML = '<div class="zoom-area"><img alt="" tabindex="0" role="button" aria-label="Zoom" aria-pressed="false"></div><button class="pill">Fermer ×</button>';
+  viewer.innerHTML = '<div class="zoom-area"><img alt="" tabindex="0" role="button" aria-label="Zoom" aria-pressed="false"></div><button class="pill">' + (EN ? 'Close ×' : 'Fermer ×') + '</button>';
   document.body.append(viewer);
   const preview = viewer.querySelector('img');
   const area = viewer.querySelector('.zoom-area');
@@ -39,7 +40,7 @@ if (pictures.length) {
     if (!picture.alt) picture.alt = document.querySelector('h1').textContent;
     picture.tabIndex = 0;
     picture.setAttribute('role','button');
-    picture.setAttribute('aria-label','Agrandir — ' + picture.alt);
+    picture.setAttribute('aria-label',(EN ? 'Enlarge — ' : 'Agrandir — ') + picture.alt);
     picture.onclick = () => {
       preview.classList.remove('expanded');
       preview.setAttribute('aria-pressed','false');

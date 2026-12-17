@@ -6,9 +6,11 @@
 <link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#101116">
 <title>À propos — Nathan Dabonneville</title>
-<link rel="stylesheet" href="orbites-base.css?v=load">
+<link rel="stylesheet" href="orbites-base.css?v=lang2">
 <link rel="stylesheet" href="orbites.css?v=motion1">
 <link rel="stylesheet" href="orbites-profil.css?v=eclipse3">
+<link rel="alternate" hreflang="fr" href="about.html">
+<link rel="alternate" hreflang="en" href="en/about.html">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -18,7 +20,11 @@
 <main>
 <section class="hero profile" id="accueil">
  <header class="row">
-  <nav id="nav"><a href="index.html#accueil">Accueil</a><a href="index.html#projets">Projets</a><a href="competences.html">Compétences</a><a href="#accueil" aria-current="page">À propos</a></nav>
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Langue : français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="about.html" hreflang="fr" lang="fr" aria-current="true"><span>FR</span>Français</a></li><li><a href="en/about.html" hreflang="en" lang="en"><span>EN</span>English</a></li></ul>
+  </div>
+  <nav id="nav"><a href="index.html#accueil">Accueil</a><a href="work.html">Projets</a><a href="competences.html">Compétences</a><a href="#accueil" aria-current="page">À propos</a></nav>
   <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
  </header>
@@ -112,7 +118,7 @@
 </section>
 </main>
 <footer><span>© 2026 Nathan Dabonneville</span><a href="index.html">Accueil</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
-<script src="orbites-ui.js?v=motion1"></script>
+<script src="orbites-ui.js?v=lang2"></script>
 <script src="eclipse-profil.js?v=3"></script>
 </body>
 </html>

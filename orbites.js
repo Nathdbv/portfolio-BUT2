@@ -11,7 +11,7 @@
   const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:false});
   function fallback() {
     // Affiche la référence uniquement si le navigateur ne peut pas rendre la scène.
-    canvas.style.background = 'url("Images/orbites/prisme.jpg") 50% 50% / cover';
+    canvas.style.background = 'url("' + (document.documentElement.dataset.root || '') + 'Images/orbites/prisme.jpg") 50% 50% / cover';
     orbit.style.translate = '';
     reveal();
   }

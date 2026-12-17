@@ -6,10 +6,12 @@
 <link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#101116">
 <title>Projets — Nathan Dabonneville</title>
-<link rel="stylesheet" href="orbites-base.css?v=load">
+<link rel="stylesheet" href="orbites-base.css?v=lang2">
 <link rel="stylesheet" href="orbites.css?v=motion2">
-<link rel="stylesheet" href="orbites-projets.css?v=4">
+<link rel="stylesheet" href="orbites-index.css?v=4">
 <meta name="description" content="Jeux vidéo, applications web et cybersécurité. Les projets de Nathan Dabonneville.">
+<link rel="alternate" hreflang="fr" href="work.html">
+<link rel="alternate" hreflang="en" href="en/work.html">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -17,21 +19,103 @@
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
 </svg>
 <main id="main">
-<section class="hero" id="accueil">
-<header class="row">
+<section class="hero index-hero" id="accueil">
+ <div class="comet" aria-hidden="true"><canvas></canvas></div>
+ <header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Langue : français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="work.html" hreflang="fr" lang="fr" aria-current="true"><span>FR</span>Français</a></li><li><a href="en/work.html" hreflang="en" lang="en"><span>EN</span>English</a></li></ul>
+  </div>
   <nav id="nav"><a href="index.html">Accueil</a><a href="work.html" aria-current="page">Projets</a><a href="competences.html">Compétences</a><a href="about.html">À propos</a></nav>
   <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
  </header>
-<div class="catalog"><div class="edition micro">Portfolio / 01 — 06</div><h1>Projets</h1>
-<div class="filter-bar"><button data-filter="all">Tous</button><button data-filter="gamedesign">Jeux vidéo</button><button data-filter="backend">Web</button><button data-filter="security">Sécurité</button></div>
-<div class="tiles"><a href="project-memory-layer.html" data-category="gamedesign" class="memory-layer"><div class="print"><img src="Images/memory-layer/chapelle-brume.webp" alt="" /></div><div class="micro">01 / Jeu vidéo / Crazy Game Jam 2026</div><h2>Memory Layer <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
-<a href="project-noflyer.html" data-category="backend security" class="noflyer"><div class="print"><img src="Images/noflyer/page-voyageur.webp" alt="" /></div><div class="micro">02 / SaaS / Projet personnel</div><h2>NoFlyer <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
-<a href="project-annuaire-symfony.html" data-category="backend" class="annuaire"><div class="print"><img src="Images/annuaire/inscription-verification.webp" alt="" /></div><div class="micro">03 / Développement web / Symfony</div><h2>Annuaire <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
-<a href="project-ctf-case-404.html" data-category="security" class="ctf-case-404"><div class="print"><img src="Images/CTF/ctfHome.png" alt="" /></div><div class="micro">04 / Cybersécurité / SAÉ 3.01</div><h2>Case 404 <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
-<a href="project-code-game-jam.html" data-category="gamedesign" class="code-game-jam"><div class="print"><img src="Images/cgj1.png" alt="" /></div><div class="micro">05 / Jeu vidéo / Montpellier 2025</div><h2>Code Game Jam <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
-<a href="project-ecommerce-php.html" data-category="backend" class="ecommerce-php"><div class="print"><img src="Images/ecommerce/front.png" alt="" /></div><div class="micro">06 / Développement web / PHP & SQL</div><h2>E-commerce <svg aria-hidden="true"><use href="#arrow"/></svg></h2></a>
-</div></div></section>
+ <div class="intro">
+  <div class="edition micro">Portfolio / 2024 – 2026</div>
+  <h1>Projets</h1>
+  <p class="bio">Six projets, du premier site marchand en PHP à NoFlyer, que je développe seul. Des jeux vidéo, des applications web et de la cybersécurité.</p>
+ </div>
+ <div class="bottom row">
+  <span class="micro">06 projets</span>
+  <a class="scroll micro" href="#liste">Parcourir <svg><use href="#arrow"/></svg></a>
+ </div>
+</section>
+<section class="ledger-section" id="liste" aria-label="Liste des projets">
+ <div class="ledger-tools">
+  <div class="filter-bar" role="group" aria-label="Filtrer les projets"><button data-filter="all" aria-pressed="true">Tous</button><button data-filter="gamedesign" aria-pressed="false">Jeux vidéo</button><button data-filter="backend" aria-pressed="false">Web</button><button data-filter="security" aria-pressed="false">Sécurité</button></div>
+  <span class="count micro" aria-live="polite">06 projets</span>
+ </div>
+ <div class="ledger-head micro" aria-hidden="true"><span></span><span>Projet</span><span>Type</span><span>Mon rôle</span><span>Année</span></div>
+ <ol class="ledger">
+  <li data-category="gamedesign" style="--glow:#ff5a36">
+   <a href="project-memory-layer.html" data-image="Images/memory-layer/chapelle-brume.webp">
+    <span class="n micro">01</span>
+    <span class="name">Memory Layer<span class="badge">2ᵉ sur 24 équipes</span></span>
+    <span class="kind">Jeu vidéo / Crazy Game Jam</span>
+    <span class="role">3D, level design, cinématiques, musique</span>
+    <span class="year micro">2026</span>
+    <img class="thumb" src="Images/memory-layer/chapelle-brume.webp" alt="" loading="lazy">
+    <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+   </a>
+  </li>
+  <li data-category="backend" style="--glow:#ff9d52">
+   <a href="project-noflyer.html" data-image="Images/noflyer/dashboard-proprietaire.png?v=2">
+    <span class="n micro">02</span>
+    <span class="name">NoFlyer<span class="badge">En phase pilote</span></span>
+    <span class="kind">SaaS / projet personnel</span>
+    <span class="role">Conception et développement, seul</span>
+    <span class="year micro">2026</span>
+    <img class="thumb" src="Images/noflyer/dashboard-proprietaire.png?v=2" alt="" loading="lazy">
+    <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+   </a>
+  </li>
+  <li data-category="backend" style="--glow:#3fa4ad">
+   <a href="project-annuaire-symfony.html" data-image="Images/annuaire/inscription-verification.webp">
+    <span class="n micro">03</span>
+    <span class="name">Annuaire Symfony</span>
+    <span class="kind">Application web / BUT3</span>
+    <span class="role">Modèle de données, inscription, vérification en direct</span>
+    <span class="year micro">2026</span>
+    <img class="thumb" src="Images/annuaire/inscription-verification.webp" alt="" loading="lazy">
+    <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+   </a>
+  </li>
+  <li data-category="security" style="--glow:#e4201b">
+   <a href="project-ctf-case-404.html" data-image="Images/CTF/ctfHome.png">
+    <span class="n micro">04</span>
+    <span class="name">Case 404</span>
+    <span class="kind">Cybersécurité / SAÉ 3.01</span>
+    <span class="role">Déploiement Docker, extensions CTFd</span>
+    <span class="year micro">2025</span>
+    <img class="thumb" src="Images/CTF/ctfHome.png" alt="" loading="lazy">
+    <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+   </a>
+  </li>
+  <li data-category="gamedesign" style="--glow:#ffb36b">
+   <a href="project-code-game-jam.html" data-image="Images/cgj1.png">
+    <span class="n micro">05</span>
+    <span class="name">Code Game Jam</span>
+    <span class="kind">Jeu vidéo / Montpellier</span>
+    <span class="role">Game design, modélisation 3D, intégration</span>
+    <span class="year micro">2025</span>
+    <img class="thumb" src="Images/cgj1.png" alt="" loading="lazy">
+    <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+   </a>
+  </li>
+  <li data-category="backend" style="--glow:#6fc2c8">
+   <a href="project-ecommerce-php.html" data-image="Images/ecommerce/front.png">
+    <span class="n micro">06</span>
+    <span class="name">E-commerce</span>
+    <span class="kind">Site marchand / PHP et SQL</span>
+    <span class="role">Panier, commandes et historique</span>
+    <span class="year micro">2024</span>
+    <img class="thumb" src="Images/ecommerce/front.png" alt="" loading="lazy">
+    <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+   </a>
+  </li>
+ </ol>
+ <div class="lens" aria-hidden="true"><div class="lens-img"></div></div>
+</section>
 <section class="contact" id="contact">
  <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
  <div class="edition micro">Contact</div>
@@ -45,7 +129,8 @@
 </section>
 </main>
 <footer><span>© 2026 Nathan Dabonneville</span><a href="about.html">À propos</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
-<script src="orbites-ui.js?v=motion1"></script>
-<script src="orbites-projets.js"></script>
+<script src="orbites-ui.js?v=lang2"></script>
+<script src="projets-index.js?v=lang1"></script>
+<script src="comete.js?v=3"></script>
 </body>
 </html>

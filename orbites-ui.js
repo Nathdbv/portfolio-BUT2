@@ -1,3 +1,4 @@
+const EN=document.documentElement.lang==='en';
 const copy=document.querySelector('.copy');
 let resetCopy;
 copy.onclick=async()=>{
@@ -6,8 +7,8 @@ copy.onclick=async()=>{
  clearTimeout(resetCopy);
  try{
   await navigator.clipboard.writeText(address);
-  label.textContent='Adresse copiée !';
-  resetCopy=setTimeout(()=>label.textContent='Copier l’adresse',2200);
+  label.textContent=EN?'Address copied!':'Adresse copiée !';
+  resetCopy=setTimeout(()=>label.textContent=EN?'Copy address':'Copier l’adresse',2200);
  }catch{
   label.textContent=address;
   const range=document.createRange();
@@ -111,3 +112,13 @@ document.addEventListener('click',event=>{
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape' && nav.classList.contains('open')){toggleMenu(false);menu.focus()}
 });
+
+// Sélecteur de langue : menu déroulant ouvert par le bouton globe.
+const langButton=document.querySelector('.lang-btn'), langList=document.getElementById('langues');
+if(langButton){
+ const setLang=open=>{langList.hidden=!open;langButton.setAttribute('aria-expanded',open);};
+ langButton.onclick=()=>{setLang(langList.hidden);if(!langList.hidden)langList.querySelector('a:not([aria-current])').focus();};
+ document.addEventListener('click',event=>{if(!event.target.closest('.lang'))setLang(false);});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!langList.hidden){setLang(false);langButton.focus();}});
+ langList.addEventListener('focusout',event=>{if(!event.relatedTarget?.closest('.lang'))setLang(false);});
+}
