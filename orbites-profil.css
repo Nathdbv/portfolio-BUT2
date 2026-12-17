@@ -57,3 +57,8 @@
  .interests img,.interests:before{width:100%;height:60vw}
  .interests:before{background:linear-gradient(#101116,transparent 36%,#101116)}
 }
+
+.plans{padding-left:4vw;display:grid;gap:22px}
+.plans p{font-size:clamp(16px,1.22vw,22px);line-height:1.62;color:#cdcac7;max-width:46ch}
+.plans strong{color:var(--paper);font-weight:400}
+@media(max-width:850px){.plans{padding-left:0}}

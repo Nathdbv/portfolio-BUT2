@@ -1,239 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8" />
-  <title>Portfolio - À propos</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="En savoir plus sur mon parcours et ma façon de travailler." />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>À propos — Nathan Dabonneville</title>
+<link rel="stylesheet" href="orbites-base.css?v=load">
+<link rel="stylesheet" href="orbites.css?v=motion1">
+<link rel="stylesheet" href="orbites-profil.css?v=eclipse3">
 </head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main>
+<section class="hero profile" id="accueil">
+ <header class="row">
+  <nav id="nav"><a href="index.html#accueil">Accueil</a><a href="index.html#projets">Projets</a><a href="competences.html">Compétences</a><a href="#accueil" aria-current="page">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
 
-<body class="theme-dark page-about">
-  <a href="#main" class="skip-link">Passer au contenu</a>
-
-  <div class="page-wrapper">
-    <!-- Deep Glow Orbs -->
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-
-    <header class="site-header glass">
-      <div class="container header-inner">
-        <a href="index.html" class="logo">
-          <span class="logo-mark">P</span>
-          <span class="logo-text">Portfolio</span>
-        </a>
-
-        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-
-        <nav class="site-nav" aria-label="Navigation principale">
-          <ul>
-            <li><a href="index.html" class="nav-link">Accueil</a></li>
-            <li><a href="about.html" class="nav-link active">À propos</a></li>
-            <li><a href="apprentissage.html" class="nav-link">Apprentissage</a></li>
-            <li><a href="work.html" class="nav-link">Projets</a></li>
-            <li><a href="competences.html" class="nav-link">Compétences</a></li>
-            <li><a href="contact.html" class="nav-link">Contact</a></li>
-          </ul>
-        </nav>
-
-        <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
-          <span class="theme-toggle-icon"></span>
-        </button>
-      </div>
-    </header>
-
-    <main id="main">
-      <!-- Hero Section -->
-      <section class="about-hero container">
-        <div class="reveal">
-
-          <h1 class="about-title">
-            À propos de <br>
-            <span class="gradient-text">Nathan Dabonneville</span>
-          </h1>
-          <p class="about-pitch">
-            Je transforme des idées en prototypes jouables <br>
-            et en interfaces propres.
-          </p>
-
-          <p class="about-location">Saint-Brès (34670) — Montpellier & alentours</p>
-
-          <div class="about-cta-group" style="margin-top: 2rem;">
-            <a href="Ressources/CV/CV_Nathan_Dabonneville.pdf" class="btn primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                stroke-linejoin="round" style="width: 18px; height: 18px; margin-right: 4px;">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Télécharger mon CV
-            </a>
-
-            <a href="contact.html" class="btn ghost">
-              Me contacter
-            </a>
-          </div>
-
-          <div class="about-pills">
-            <span class="pill">HTML / CSS</span>
-            <span class="pill">Java</span>
-            <span class="pill">SQL</span>
-            <span class="pill">PHP</span>
-            <span class="pill">Python</span>
-            <span class="pill">Unity</span>
-            <span class="pill">UI / UX</span>
-            <span class="pill">Gestion de projet</span>
-            <span class="pill">Game design</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Content Grid -->
-      <section class="section container">
-        <div class="about-grid">
-          <!-- Main Content -->
-          <div class="about-main-content">
-            <div class="about-card glass reveal">
-              <h2 class="about-section-title">Qui je suis</h2>
-              <p>
-                Je m'appelle Nathan Dabonneville, et je fonctionne avant tout à la curiosité, à l'instinct et au besoin
-                de stimulation.
-                J'aime créer et comprendre, surtout quand il y a un skill gap à combler : apprendre, tester, rater,
-                recommencer.
-                C'est ce que je retrouve dans le développement de jeux vidéo, le game et level design ou la 3D,
-                où je peux construire des univers et donner forme à des idées qui n'existent pas encore.
-              </p>
-              <p>
-                À l'opposé mais avec la même logique, la moto et la voiture m'attirent pour l'adrénaline,
-                la progression technique et l'appartenance à une communauté dans laquelle je me sens à ma place.
-              </p>
-              <p>
-                J'ai aussi un rapport plus sensible à l'esthétique et à l'interprétation, notamment à travers le piano
-                et la photographie,
-                qui me permettent d'exprimer quelque chose de plus personnel, sans forcément passer par les mots.
-              </p>
-              <p>
-                Globalement, je suis rationnel mais très intuitif : j'aime la logique mais il m'arrive de me fier à mon
-                instinct
-                quitte à ne pas suivre le protocole précisément.
-                Je reste parfois impatient face à la répétition ou à la routine. J'ai du mal à rester enfermé dans une
-                seule voie
-                trop longtemps, parce que j'ai besoin d'explorer, de remettre en question et de sentir que j'avance.
-                L'échec ne me bloque pas spécialement : pour moi, c'est une étape normale du processus.
-              </p>
-              <p>
-                Ce qui me définit le plus, c'est cette envie constante de créer, ressentir et apprendre — tant que je ne
-                m'ennuie pas.
-              </p>
-            </div>
-
-            <div class="about-card glass reveal" style="margin-top: 2.5rem;">
-              <h2 class="about-section-title">Ce que je recherche</h2>
-              <ul class="mini-list">
-                <li>
-                  <strong>Aujourd'hui —</strong> en BUT3 Informatique (parcours IAMSI) en alternance à l'AMDM,
-                  où j'ai déjà fait mon stage de BUT2 sur le Portail Courtier (Java/JSP). En parallèle, je conçois et
-                  développe NoFlyer, un SaaS personnel en phase pilote.
-                </li>
-                <li>
-                  <strong>Ce qui me motive —</strong> créer des applications et résoudre des problèmes concrets :
-                  faire évoluer un logiciel existant, créer des fonctionnalités et vérifier qu'elles fonctionnent
-                  (tests, CI, revues). Je préfère les projets appliqués aux exercices très théoriques.
-                </li>
-                <li>
-                  <strong>Après le BUT —</strong> projet principal : un poste de développeur logiciel/web.
-                  Autre possibilité : un master informatique pour approfondir l'architecture logicielle.
-                  D'ici fin janvier 2027, je compare les masters et les offres d'emploi pour trancher.
-                </li>
-              </ul>
-              <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">
-                Langues — Français (natif) • Anglais B2 (certifié Cambridge, oral & écrit).
-              </p>
-            </div>
-          </div>
-
-          <!-- Secondary Column (Sidebar style) -->
-          <aside class="about-side-content">
-            <div class="about-card glass reveal">
-              <h2 class="about-section-title">Parcours</h2>
-              <div class="about-timeline">
-                <div class="about-timeline-item">
-                  <span class="about-timeline-date">Septembre 2024</span>
-                  <h3>IUT Montpellier-Sète</h3>
-                  <p>Début du BUT Informatique. Apprentissage des fondamentaux et projets concrets.</p>
-                </div>
-                <div class="about-timeline-item">
-                  <span class="about-timeline-date">Fin Janvier 2025</span>
-                  <h3>Code Game Jam 2025</h3>
-                  <p>Collaboration intensive et création de prototype sous contrainte de temps.</p>
-                </div>
-                <div class="about-timeline-item">
-                  <span class="about-timeline-date">Septembre 2025 - Janvier 2026</span>
-                  <h3>SAE 3.01 — Case 404 (CTF)</h3>
-                  <p>Déploiement d'une plateforme CTF complète avec Docker, Nginx et plugins personnalisés.</p>
-                </div>
-                <div class="about-timeline-item">
-                  <span class="about-timeline-date">Octobre-Novembre 2025</span>
-                  <h3>Projet E-commerce PHP</h3>
-                  <p>Site marchand complet : panier persistant, CRUD admin, architecture MVC.</p>
-                </div>
-                <div class="about-timeline-item">
-                  <span class="about-timeline-date">Avril 2026</span>
-                  <h3>Stage de BUT2 — AMDM</h3>
-                  <p>Évolutions du Portail Courtier (Java, JSP), notamment les règles d'accès. Lot 1 mis en production en juin 2026.</p>
-                </div>
-                <div class="about-timeline-item">
-                  <span class="about-timeline-date">Juillet 2026</span>
-                  <h3>Crazy Game Jam 2026 — Memory Layer</h3>
-                  <p>Jeu d'ambiance créé à trois en 48 h : 2e du classement sur 24 équipes.</p>
-                </div>
-                <div class="about-timeline-item">
-                  <span class="about-timeline-date">Septembre 2026</span>
-                  <h3>BUT3 en alternance — AMDM</h3>
-                  <p>Troisième année du BUT Informatique (parcours IAMSI) en alternance.</p>
-                </div>
-                <div class="about-timeline-item">
-                  <span class="about-timeline-date">2026</span>
-                  <h3>NoFlyer — SaaS personnel</h3>
-                  <p>Conception et développement complet (React, TypeScript, tests, CI), en phase pilote.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="about-featured-card glass reveal" style="margin-top: 2.5rem;">
-              <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; opacity: 0.7;">Projet Phare</h3>
-              <h4 style="font-size: 1.4rem; color: var(--accent-strong); margin-bottom: 1rem;">SAE 3.01 — Case 404 (CTF)
-              </h4>
-              <p style="font-size: 0.95rem; margin-bottom: 1rem;">
-                Plateforme CTF complète déployée sur VPS avec Docker, Nginx et plugins personnalisés.
-                Note technique : <strong style="color: #00f2fe;">19.5/20</strong>
-              </p>
-              <img src="Images/CTF/ctfHome.png" alt="Plateforme CTF Case 404"
-                style="width: 100%; border-radius: 0.75rem; margin-bottom: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1);">
-              <a href="project-ctf-case-404.html" class="btn ghost full-width" style="justify-content: center;">
-                Voir le projet
-              </a>
-            </div>
-          </aside>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner text-center">
-        <p>© 2026 Nathan Dabonneville — Portfolio</p>
-      </div>
-    </footer>
+ <div class="profile-layout">
+  <div class="sky" aria-hidden="true">
+   <div class="eclipse"><i></i></div>
+   <canvas class="gravity"></canvas>
+   <svg class="shuttle" viewBox="0 0 64 48">
+    <defs><linearGradient id="wake"><stop stop-color="#b5ecff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+    <path fill="url(#wake)" opacity=".6" d="M-112 28 14 23v6Z"/>
+    <path fill="url(#wake)" d="M-82 27 15 25v2Z"/>
+    <path fill="#e1e6e9" d="M42 20 9 8l-6 1 16 15Z"/>
+    <path fill="#bac5cb" d="M13 21 63 23 49 28 16 31Z"/>
+    <path fill="#fffef9" d="M12 21 36 17Q49 16 63 23L24 27 13 25Z"/>
+    <path fill="#8397a1" d="M39 18q7-3 15 3l-13-1Z"/>
+    <path fill="#fff" d="M17 22 10 5l5 1 16 15ZM45 24 16 40 4 41l18-16Z"/>
+    <path fill="#c6d0d5" d="M4 41 26 29 45 24 16 40Z"/>
+    <path fill="#fff" d="m10 22 13 1 1 7-14-1Z"/>
+    <ellipse cx="11" cy="25.5" rx="3" ry="4" fill="#62757c"/>
+    <ellipse cx="10" cy="25.5" rx="2" ry="3" fill="white"/>
+   </svg>
   </div>
+  <div class="profile-copy">
+   <div class="edition micro">Nathan Dabonneville</div>
+   <h1>À propos</h1>
+   <p class="lead">Je développe des applications web et je crée des jeux vidéo.</p>
+   <p>Je suis en troisième année de BUT Informatique à Montpellier, en alternance à l’AMDM. En parallèle, je développe <a href="project-noflyer.html">NoFlyer</a>, un livret d’accueil numérique pour les voyageurs.</p>
+   <div class="actions">
+    <a class="pill primary" href="#parcours">Mon parcours <svg style="transform:rotate(45deg)"><use href="#arrow"/></svg></a>
+    <a class="cv" href="Ressources/CV/CV_Nathan_Dabonneville.pdf" download>Mon CV <svg viewBox="0 0 24 24"><path d="M12 2V16M6 10l6 6 6-6M3 15v6h18v-6"/></svg></a>
+   </div>
+  </div>
+ </div>
+ <div class="bottom row">
+  <div class="location micro"><svg viewBox="0 0 24 24" stroke="currentColor" style="stroke-width:1.2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg>Montpellier, France</div>
+  <a class="scroll micro" href="#parcours">Défiler <svg><use href="#arrow"/></svg></a>
+ </div>
+</section>
 
-  <button class="scroll-top" aria-label="Retour en haut">
-    ↑
-  </button>
-
-  <script src="main.js" defer></script>
+<section class="journey" id="parcours">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="journey-heading">
+  <div class="edition micro">2024 — 2026</div>
+  <h2>Mon <br>parcours</h2>
+  <a class="pill" href="index.html#projets">Voir mes projets <svg><use href="#arrow"/></svg></a>
+ </div>
+ <ol>
+  <li><div class="micro">Septembre — décembre 2026</div><h3><a href="project-annuaire-symfony.html">Annuaire Symfony <svg><use href="#arrow"/></svg></a></h3><p>À trois, nous avons construit un annuaire de profils avec Symfony. J’ai posé les bases du projet : modèle de données, inscription et vérification en direct.</p></li>
+  <li><div class="micro">Depuis septembre 2026</div><h3>Alternance à l’AMDM</h3><p>Après mon stage, j’ai rejoint la même entreprise en alternance pour ma troisième année de BUT, dans le parcours IAMSI.</p></li>
+  <li><div class="micro">Depuis mai 2026</div><h3><a href="project-noflyer.html">NoFlyer <svg><use href="#arrow"/></svg></a></h3><p>Je conçois seul un livret d’accueil numérique pour les logements de voyageurs, aujourd’hui en phase pilote avec un premier hôtel partenaire.</p></li>
+  <li><div class="micro">Juillet 2026</div><h3><a href="project-memory-layer.html">Memory Layer <svg><use href="#arrow"/></svg></a></h3><p>À trois, nous avons créé un jeu d’exploration en 48 heures. Il a terminé deuxième sur 24 à la Crazy Game Jam.</p></li>
+  <li><div class="micro">Avril 2026</div><h3>Stage à l’AMDM</h3><p>J’ai fait évoluer les règles d’accès du Portail Courtier en Java et JSP. La première série de modifications a été mise en production en juin.</p></li>
+  <li><div class="micro">Septembre 2025 — Janvier 2026</div><h3><a href="project-ctf-case-404.html">Case 404 <svg><use href="#arrow"/></svg></a></h3><p>Avec mon équipe, j’ai déployé une plateforme de défis de cybersécurité avec Docker et Nginx et développé des extensions pour CTFd.</p></li>
+  <li><div class="micro">Janvier 2025</div><h3><a href="project-code-game-jam.html">Code Game Jam <svg><use href="#arrow"/></svg></a></h3><p>Pour livrer un prototype jouable dans le temps imparti, nous avons dû choisir les mécaniques à garder et nous répartir le travail.</p></li>
+  <li><div class="micro">Septembre 2024</div><h3>IUT Montpellier-Sète</h3><p>J’ai commencé mon BUT Informatique et mes premiers projets de développement en équipe à l’IUT.</p></li>
+ </ol>
+</section>
+<section class="journey" id="apres-le-but">
+ <div class="journey-heading">
+  <div class="edition micro">Projet professionnel</div>
+  <h2>Après <br>le BUT</h2>
+ </div>
+ <div class="plans">
+  <p><strong>Ce qui me motive :</strong> créer des applications qui résolvent des problèmes concrets. J’aime faire évoluer un logiciel existant, ajouter des fonctionnalités et vérifier qu’elles fonctionnent avec des tests, la CI et les revues de code. Je préfère les projets appliqués aux exercices très théoriques.</p>
+  <p><strong>Mon projet principal :</strong> un poste de développeur logiciel ou web à la sortie du BUT.</p>
+  <p><strong>L’autre piste :</strong> un master en informatique, pour approfondir l’architecture logicielle.</p>
+  <p>D’ici fin janvier 2027, je compare les masters et les offres d’emploi pour choisir.</p>
+ </div>
+</section>
+<section class="interests">
+ <img src="Images/memory-layer/foret-riviere.webp" loading="lazy" alt="Un personnage au bord de la rivière dans Memory Layer">
+ <div>
+  <div class="edition micro">Hors du clavier</div>
+  <h2>Image et son</h2>
+  <p>La photographie et le piano me permettent de raconter quelque chose sans passer par les mots. Dans un jeu, je peux travailler les deux ensemble.</p>
+  <p>Pour <em>Memory Layer</em>, j’ai participé à la création des décors 3D et des cinématiques. J’ai aussi composé la musique originale.</p>
+  <a class="pill" href="project-memory-layer.html">Découvrir le jeu <svg><use href="#arrow"/></svg></a>
+ </div>
+</section>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="index.html">Accueil</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="orbites-ui.js?v=motion1"></script>
+<script src="eclipse-profil.js?v=3"></script>
 </body>
-
 </html>

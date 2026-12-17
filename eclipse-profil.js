@@ -1,5 +1,7 @@
 (() => {
   const canvas = document.querySelector('.gravity');
+  // Le décor reste masqué jusqu'à la première image ; sans rendu, l'éclipse CSS s'affiche quand même.
+  setTimeout(()=>canvas.parentElement.classList.add('on'),2500);
   const gl = canvas.getContext('webgl', { alpha:false, antialias:false, depth:false });
   if (!gl) return;
   const vertex = `
@@ -122,7 +124,7 @@
     gl.uniform1f(time,motion.matches?0:elapsed);
     gl.uniform1f(focus,motion.matches?0:cursor);
     gl.drawArrays(gl.TRIANGLES,0,3);
-    sky.classList.add('rendering');
+    sky.classList.add('rendering','on');
   }
   function refresh(){
     cancelAnimationFrame(frame);

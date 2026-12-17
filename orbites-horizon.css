@@ -98,3 +98,8 @@ details[open] i{rotate:45deg;background:var(--hot);color:#171414;border-color:tr
  .description li{padding:4px 10px}
 }
 @media(max-width:370px){.jump a{font-size:15px}.heading h2{font-size:36px}}
+
+.examples{display:grid;gap:14px}
+.examples:has(.example+.example){grid-template-columns:repeat(2,minmax(0,1fr))}
+.examples:has(.example+.example+.example) .example:first-child{grid-column:1/-1}
+.examples:has(.example+.example) .example span{font-size:.7em}

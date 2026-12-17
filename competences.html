@@ -1,439 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8" />
-    <title>Portfolio - Compétences</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Mes 6 compétences acquises durant mon BUT Informatique." />
-    <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Compétences — Nathan Dabonneville</title>
+
+<link rel="stylesheet" href="orbites-base.css?v=load">
+<link rel="stylesheet" href="orbites.css?v=motion1">
+<link rel="stylesheet" href="orbites-horizon.css?v=8">
 </head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main>
+<section class="hero dawn" id="accueil">
+ <header class="row">
+  <nav id="nav"><a href="index.html#accueil">Accueil</a><a href="index.html#projets">Projets</a><a href="#accueil" aria-current="page">Compétences</a><a href="about.html">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
 
-<body class="theme-dark page-competences">
-    <a href="#main" class="skip-link">Passer au contenu</a>
-
-    <div class="page-wrapper">
-        <header class="site-header glass">
-            <div class="container header-inner">
-                <a href="index.html" class="logo">
-                    <span class="logo-mark">P</span>
-                    <span class="logo-text">Portfolio</span>
-                </a>
-
-                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-                    <span></span><span></span>
-                </button>
-
-                <nav class="site-nav" aria-label="Navigation principale">
-                    <ul>
-                        <li><a href="index.html" class="nav-link">Accueil</a></li>
-                        <li><a href="about.html" class="nav-link">À propos</a></li>
-                        <li><a href="apprentissage.html" class="nav-link">Apprentissage</a></li>
-                        <li><a href="work.html" class="nav-link">Projets</a></li>
-                        <li><a href="competences.html" class="nav-link active">Compétences</a></li>
-                        <li><a href="contact.html" class="nav-link">Contact</a></li>
-                    </ul>
-                </nav>
-
-                <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
-                    <span class="theme-toggle-icon"></span>
-                </button>
-            </div>
-        </header>
-
-        <main id="main">
-            <section class="section hero home-hero-dense" style="padding-bottom: 2rem;">
-                <div class="container text-center">
-                    <h1 class="hero-title reveal" style="margin-bottom: 1rem;">
-                        Mes <span class="accent-gradient">Compétences</span>
-                    </h1>
-                    <p class="hero-subtitle reveal mx-auto" style="margin-bottom: 2rem; max-width: 650px;">
-                        Une vue détaillée des 6 compétences clés développées et consolidées durant mon B.U.T.
-                        Informatique. Ce que je sais faire, comment je le fais, et l'application concrète dans mes
-                        projets.
-                    </p>
-                </div>
-            </section>
-
-            <!-- BENTO GRID SYSTEM -->
-            <section class="section home-section-dense" style="padding-top: 1rem;">
-                <div class="container bento-grid">
-
-                    <!-- Compétence 1 : Développement (Carte Large - span 2) -->
-                    <article class="bento-card glass reveal bento-wide">
-                        <div class="bento-icon-wrapper color-green">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <polyline points="16 18 22 12 16 6"></polyline>
-                                <polyline points="8 6 2 12 8 18"></polyline>
-                            </svg>
-                        </div>
-
-                        <div class="bento-content">
-                            <div class="bento-header">
-                                <h2>1. Réaliser un développement d'application</h2>
-                                <div class="comp-badge active-green">Développement</div>
-                            </div>
-
-                            <div class="bento-body-split">
-                                <div class="bento-text">
-                                    <p class="comp-desc">
-                                        Concevoir et développer des applications web ou logicielles fonctionnelles,
-                                        sécurisées et maintenables en partant de zéro, en respectant les standards de
-                                        l'industrie.
-                                    </p>
-
-                                    <div class="comp-progress-container">
-                                        <div class="comp-progress-header">
-                                            <span>Acquisition (UE 3.1)</span>
-                                            <span style="color: #4ade80;">74.3% (14.86/20) —
-                                                <strong>Solide</strong></span>
-                                        </div>
-                                        <div class="comp-progress-bar">
-                                            <div class="comp-progress-fill" style="width: 74.3%; background: #4ade80;">
-                                            </div>
-                                        </div>
-                                        <p
-                                            style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; line-height: 1.5;">
-                                            Très à l'aise avec la logique backend et la structuration (MVC, OOP), je
-                                            continue d'affûter mes réflexes sur les gros frameworks modernes.
-                                        </p>
-                                    </div>
-                                    <div class="comp-skills">
-                                        <strong>Ce que je maîtrise :</strong>
-                                        <ul>
-                                            <li>Architecture logicielle robuste (Modèle <strong>MVC</strong>, orienté
-                                                objet)</li>
-                                            <li>Gestion sécurisée des états utilisateurs (<strong>Sessions, Cookies
-                                                    PHP</strong>)</li>
-                                            <li>Fonctionnalités avancées (ex: système de panier dynamique)</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <a href="project-ecommerce-php.html" class="bento-proof-link glass-hover">
-                                    <div class="proof-meta">
-                                        <span class="proof-label">Validation</span>
-                                        <span class="proof-project">E-commerce PHP</span>
-                                    </div>
-                                    <div class="proof-visual"
-                                        style="background-image: url('Images/ecommerce/front.png');"></div>
-                                    <div class="proof-cta">Voir le cas d'étude →</div>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Compétence 2 : Optimisation (Carte Standard) -->
-                    <article class="bento-card glass reveal">
-                        <div class="bento-icon-wrapper color-yellow">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                            </svg>
-                        </div>
-
-                        <div class="bento-content">
-                            <div class="bento-header">
-                                <h2>2. Optimiser des applications</h2>
-                                <div class="comp-badge active-yellow">Performance</div>
-                            </div>
-
-                            <p class="comp-desc">
-                                Analyser, identifier les goulets d'étranglement et améliorer significativement les
-                                performances applicatives ou d'infrastructure.
-                            </p>
-
-                            <div class="comp-progress-container">
-                                <div class="comp-progress-header">
-                                    <span>Acquisition (UE 3.2)</span>
-                                    <span style="color: #fbbf24;">71.6% (14.31/20) —
-                                        <strong>Satisfaisant</strong></span>
-                                </div>
-                                <div class="comp-progress-bar">
-                                    <div class="comp-progress-fill" style="width: 71.6%; background: #fbbf24;"></div>
-                                </div>
-                                <p
-                                    style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; line-height: 1.5;">
-                                    Je comprends les enjeux de performance et sais isoler les problèmes (requêtes
-                                    lourdes), même si l'optimisation réseau très bas niveau reste à approfondir.
-                                </p>
-                            </div>
-
-                            <div class="comp-skills">
-                                <strong>Savoir-faire :</strong>
-                                <ul>
-                                    <li>Optimisation des <strong>requêtes SQL</strong> (indexes, jointures)</li>
-                                    <li>Chargement conditionnel et asynchrone des médias</li>
-                                    <li>Réglages réseau (reverse proxy <strong>Nginx/Traefik</strong>)</li>
-                                </ul>
-                            </div>
-
-                            <a href="project-ecommerce-php.html" class="bento-proof-compact">
-                                <span>Preuve : <strong>E-commerce PHP</strong></span>
-                                <span class="arrow">→</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Compétence 3 : Système (Carte Standard) -->
-                    <article class="bento-card glass reveal">
-                        <div class="bento-icon-wrapper color-blue">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                            </svg>
-                        </div>
-
-                        <div class="bento-content">
-                            <div class="bento-header">
-                                <h2>3. Administrer des systèmes</h2>
-                                <div class="comp-badge active-blue">Infrastructure</div>
-                            </div>
-
-                            <p class="comp-desc">
-                                Déployer, configurer, superviser et sécuriser une architecture système distribuée,
-                                capable de tenir la charge en production.
-                            </p>
-
-                            <div class="comp-progress-container">
-                                <div class="comp-progress-header">
-                                    <span>Acquisition (UE 3.3)</span>
-                                    <span style="color: #60a5fa;">78.6% (15.72/20) — <strong>Avancé</strong></span>
-                                </div>
-                                <div class="comp-progress-bar">
-                                    <div class="comp-progress-fill" style="width: 78.6%; background: #60a5fa;"></div>
-                                </div>
-                                <p
-                                    style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; line-height: 1.5;">
-                                    Un de mes points forts : je maîtrise bien Docker, le déploiement sous Linux, et je
-                                    prends un vrai plaisir à concevoir des architectures résilientes.
-                                </p>
-                            </div>
-
-                            <div class="comp-skills">
-                                <strong>Savoir-faire :</strong>
-                                <ul>
-                                    <li>Déploiement sur serveur <strong>Linux (Debian/Ubuntu)</strong></li>
-                                    <li>Conteneurisation et isolation avec <strong>Docker & Compose</strong></li>
-                                    <li>Filtrage réseau et sécurité (Zero-trust, allow-lists IP)</li>
-                                </ul>
-                            </div>
-
-                            <a href="project-ctf-case-404.html" class="bento-proof-compact">
-                                <span>Preuve : <strong>CTF Case 404</strong></span>
-                                <span class="arrow">→</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Compétence 4 : Données (Carte Standard) -->
-                    <article class="bento-card glass reveal">
-                        <div class="bento-icon-wrapper color-orange">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                            </svg>
-                        </div>
-
-                        <div class="bento-content">
-                            <div class="bento-header">
-                                <h2>4. Gérer des données</h2>
-                                <div class="comp-badge active-orange">Data & SQL</div>
-                            </div>
-
-                            <p class="comp-desc">
-                                Modéliser, manipuler et sécuriser les informations vitales d'un système via des bases de
-                                données relationnelles complexes.
-                            </p>
-
-                            <div class="comp-progress-container">
-                                <div class="comp-progress-header">
-                                    <span>Acquisition (UE 3.4)</span>
-                                    <span style="color: #fb923c;">76.4% (15.27/20) — <strong>Maîtrisé</strong></span>
-                                </div>
-                                <div class="comp-progress-bar">
-                                    <div class="comp-progress-fill" style="width: 76.4%; background: #fb923c;"></div>
-                                </div>
-                                <p
-                                    style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; line-height: 1.5;">
-                                    J'ai une très bonne rigueur sur la conception de BDD (MCD/MLD) ainsi que sur
-                                    l'écriture de requêtes SQL fiables pour garantir l'intégrité des données.
-                                </p>
-                            </div>
-
-                            <div class="comp-skills">
-                                <strong>Savoir-faire :</strong>
-                                <ul>
-                                    <li>Modélisation stricte (MCD, MLD) sous <strong>MySQL</strong></li>
-                                    <li>Intégrité référentielle (commandes, historique, stock)</li>
-                                    <li>Conception de <strong>Back-Office (CRUD)</strong> sécurisé</li>
-                                </ul>
-                            </div>
-
-                            <a href="project-ecommerce-php.html" class="bento-proof-compact">
-                                <span>Preuve : <strong>E-commerce PHP</strong></span>
-                                <span class="arrow">→</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Compétence 5 : Projet (Carte Standard) -->
-                    <article class="bento-card glass reveal">
-                        <div class="bento-icon-wrapper color-red">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                                <polyline points="10 9 9 9 8 9"></polyline>
-                            </svg>
-                        </div>
-
-                        <div class="bento-content">
-                            <div class="bento-header">
-                                <h2>5. Conduire un projet</h2>
-                                <div class="comp-badge active-red">Management</div>
-                            </div>
-
-                            <p class="comp-desc">
-                                Mener à bien un projet informatique de l'expression du besoin client à sa livraison en
-                                production en appliquant les méthodes agiles.
-                            </p>
-
-                            <div class="comp-progress-container">
-                                <div class="comp-progress-header">
-                                    <span>Acquisition (UE 3.5)</span>
-                                    <span style="color: #f87171;">71.0% (14.20/20) —
-                                        <strong>Opérationnel</strong></span>
-                                </div>
-                                <div class="comp-progress-bar">
-                                    <div class="comp-progress-fill" style="width: 71.0%; background: #f87171;"></div>
-                                </div>
-                                <p
-                                    style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; line-height: 1.5;">
-                                    Je sais structurer le travail d'une équipe en suivant les principes agiles, même si
-                                    j'ai parfois tendance à prioriser rapidement l'action face à un blocage.
-                                </p>
-                            </div>
-
-                            <div class="comp-skills">
-                                <strong>Savoir-faire :</strong>
-                                <ul>
-                                    <li>Méthodologie <strong>Scrum</strong> (Sprints, Dailies)</li>
-                                    <li>Gestion de Backlog (organisation sur <strong>Trello</strong>)</li>
-                                    <li>Recueil et analyse des feedbacks utilisateurs finaux</li>
-                                </ul>
-                            </div>
-
-                            <a href="project-ctf-case-404.html" class="bento-proof-compact">
-                                <span>Preuve : <strong>CTF Case 404</strong></span>
-                                <span class="arrow">→</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Compétence 6 : Équipe (Carte Large - span 2 inversé) -->
-                    <article class="bento-card glass reveal bento-wide">
-                        <div class="bento-icon-wrapper color-purple">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                        </div>
-
-                        <div class="bento-content">
-                            <div class="bento-header">
-                                <h2>6. Collaborer au sein d'une équipe</h2>
-                                <div class="comp-badge active-purple">Agilité & Humain</div>
-                            </div>
-
-                            <div class="bento-body-split reverse">
-                                <div class="bento-text">
-                                    <p class="comp-desc">
-                                        S'intégrer efficacement au sein d'une équipe technique hétérogène, communiquer
-                                        clairement, et assurer une gestion de version fluide sans bloquer les autres
-                                        développeurs.
-                                    </p>
-
-                                    <div class="comp-progress-container">
-                                        <div class="comp-progress-header">
-                                            <span>Acquisition (UE 3.6)</span>
-                                            <span style="color: #c084fc;">75.2% (15.03/20) — <strong>Très
-                                                    bon</strong></span>
-                                        </div>
-                                        <div class="comp-progress-bar">
-                                            <div class="comp-progress-fill" style="width: 75.2%; background: #c084fc;">
-                                            </div>
-                                        </div>
-                                        <p
-                                            style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; line-height: 1.5;">
-                                            La versioning collaborative (Git) et la coordination de workflow sont
-                                            naturelles pour moi. J'apprécie particulièrement l'émulation d'une équipe
-                                            soudée.
-                                        </p>
-                                    </div>
-                                    <div class="comp-skills">
-                                        <strong>Ce que je maîtrise :</strong>
-                                        <ul>
-                                            <li>Gestion de version avancée sous <strong>Git / GitHub</strong> (gestion
-                                                des conflits de merge)</li>
-                                            <li>Prise de décision rapide sous <strong>très forte contrainte de
-                                                    temps</strong></li>
-                                            <li>Répartition asynchrone des tâches techniques et artistiques</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <a href="project-code-game-jam.html" class="bento-proof-link glass-hover">
-                                    <div class="proof-meta">
-                                        <span class="proof-label">Validation</span>
-                                        <span class="proof-project">Game Jam (30h)</span>
-                                    </div>
-                                    <div class="proof-visual" style="background-image: url('Images/cgj1.png');"></div>
-                                    <div class="proof-cta">Voir le cas d'étude →</div>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
-            </section>
-
-
-
-            <section class="section home-section-dense" style="padding-bottom: 5rem;">
-                <div class="container text-center reveal">
-                    <a href="work.html" class="btn primary">Découvrir les projets en détail</a>
-                </div>
-            </section>
-        </main>
-
-        <footer class="site-footer">
-            <div class="container footer-inner text-center">
-                <p>© 2026 Nathan Dabonneville — Portfolio</p>
-            </div>
-        </footer>
-    </div>
-
-    <button class="scroll-top" aria-label="Retour en haut">↑</button>
-
-    <script src="main.js" defer></script>
+ <div class="sunrise" aria-hidden="true"><div class="sun"></div><div class="planet"></div><div class="beam"></div><canvas></canvas><div class="starscape"></div></div>
+ <div class="headline"><div class="edition micro">BUT Informatique &nbsp; / &nbsp; Montpellier</div><h1>Compétences</h1></div>
+ <div class="jump" aria-label="Accès direct aux compétences" role="navigation">
+  <a href="#ue1"><span class="micro">01</span>Développement</a>
+  <a href="#ue2"><span class="micro">02</span>Optimisation</a>
+  <a href="#ue3"><span class="micro">03</span>Systèmes</a>
+  <a href="#ue4"><span class="micro">04</span>Données</a>
+  <a href="#ue5"><span class="micro">05</span>Gestion de projet</a>
+  <a href="#ue6"><span class="micro">06</span>Équipe</a>
+ </div>
+ <a href="#savoir-faire" class="explore micro">Explorer <svg><use href="#arrow"/></svg></a>
+</section>
+<section id="savoir-faire">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Projets de BUT2 et BUT3 / notes du semestre 3</div>
+ <div class="row heading"><h2>En pratique</h2><button class="pill expand" hidden>Tout déplier</button></div>
+ <details id="ue1" open>
+  <summary><span class="micro">01</span>Réaliser une application<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>Sur le site marchand, j’ai séparé la logique du panier, les vues et l’accès aux données. Les sessions et les cookies permettent de retrouver son panier entre deux visites. En BUT3, j’ai retrouvé cette architecture avec Symfony pour l’annuaire, cette fois avec un framework.</p>
+    <ul><li>PHP</li><li>MVC</li><li>Symfony</li></ul>
+    <div class="result"><span class="micro">UE 3.1</span><meter min="0" max="20" value="14.86" aria-label="Note de UE 3.1"></meter>14,86/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-ecommerce-php.html"><img loading="lazy" src="Images/ecommerce/front.png" alt=""><span>E-commerce PHP <svg><use href="#arrow"/></svg></span></a><a class="example" href="project-annuaire-symfony.html"><img loading="lazy" src="Images/annuaire/inscription-verification.webp" alt=""><span>Annuaire Symfony <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue2">
+  <summary><span class="micro">02</span>Optimiser des applications<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>Sur NoFlyer, chaque évolution est vérifiée par environ 360 fichiers de tests automatisés et des tests de bout en bout, lancés par la CI à chaque pull request. Je peux ainsi retravailler le code sans casser ce qui fonctionne.</p>
+    <ul><li>Tests automatisés</li><li>Playwright</li><li>Intégration continue</li></ul>
+    <div class="result"><span class="micro">UE 3.2</span><meter min="0" max="20" value="14.31" aria-label="Note de UE 3.2"></meter>14,31/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-noflyer.html"><img loading="lazy" src="Images/noflyer/dashboard-proprietaire.png?v=2" alt=""><span>NoFlyer <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue3">
+  <summary><span class="micro">03</span>Administrer des systèmes<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>Pour Case 404, nous avons déployé la plateforme sur un serveur Linux. Docker isole les services et Nginx distribue les requêtes.</p>
+    <ul><li>Linux</li><li>Docker Compose</li><li>Nginx</li></ul>
+    <div class="result"><span class="micro">UE 3.3</span><meter min="0" max="20" value="15.72" aria-label="Note de UE 3.3"></meter>15,72/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-ctf-case-404.html"><img loading="lazy" src="Images/CTF/ctfHome.png" alt=""><span>Case 404 <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue4">
+  <summary><span class="micro">04</span>Gérer des données<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>Du modèle de données au back-office, je veille à la cohérence des commandes, de leur historique et des stocks. Sur l’annuaire, les entités Doctrine et leurs migrations font évoluer la base au fil des fonctionnalités.</p>
+    <ul><li>MySQL</li><li>MCD et MLD</li><li>Doctrine</li></ul>
+    <div class="result"><span class="micro">UE 3.4</span><meter min="0" max="20" value="15.27" aria-label="Note de UE 3.4"></meter>15,27/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-ecommerce-php.html"><img loading="lazy" src="Images/ecommerce/front.png" alt=""><span>E-commerce PHP <svg><use href="#arrow"/></svg></span></a><a class="example" href="project-annuaire-symfony.html"><img loading="lazy" src="Images/annuaire/inscription-verification.webp" alt=""><span>Annuaire Symfony <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue5">
+  <summary><span class="micro">05</span>Conduire un projet<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>Sur Case 404, nous avons organisé les tâches par sprint dans Trello et utilisé les retours des joueurs pour définir les priorités.</p>
+    <ul><li>Scrum</li><li>Trello</li><li>Retours utilisateurs</li></ul>
+    <div class="result"><span class="micro">UE 3.5</span><meter min="0" max="20" value="14.20" aria-label="Note de UE 3.5"></meter>14,20/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-ctf-case-404.html"><img loading="lazy" src="Images/CTF/ctfEnquetes.png" alt=""><span>Case 404 <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue6">
+  <summary><span class="micro">06</span>Collaborer en équipe<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>En game jam, il faut décider vite de ce qu’on garde dans le prototype : à six pour la Code Game Jam, à trois pour Memory Layer, où chacun cumulait plusieurs rôles. Sur Case 404, le suivi quotidien et GitLab nous ont permis d’avancer à plusieurs sur la même plateforme.</p>
+    <ul><li>Git</li><li>Répartition des rôles</li><li>Travail en équipe</li></ul>
+    <div class="result"><span class="micro">UE 3.6</span><meter min="0" max="20" value="15.03" aria-label="Note de UE 3.6"></meter>15,03/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-code-game-jam.html"><img loading="lazy" src="Images/cgj1.png" alt=""><span>Code Game Jam <svg><use href="#arrow"/></svg></span></a><a class="example" href="project-memory-layer.html"><img loading="lazy" src="Images/memory-layer/chapelle-brume.webp" alt=""><span>Memory Layer <svg><use href="#arrow"/></svg></span></a><a class="example" href="project-ctf-case-404.html"><img loading="lazy" src="Images/CTF/ctfHome.png" alt=""><span>Case 404 <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+</section>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="index.html">Accueil</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="orbites-ui.js?v=motion1"></script>
+<script src="horizon.js?v=7"></script>
+<script>
+const units=[...document.querySelectorAll('details')];
+const expand=document.querySelector('.expand');
+function update(){
+ expand.textContent=units.every(unit=>unit.open)?'Tout replier':'Tout déplier';
+}
+expand.hidden=false;
+expand.onclick=()=>{
+ const open=!units.every(unit=>unit.open);
+ units.forEach(unit=>unit.open=open);
+};
+units.forEach(unit=>unit.addEventListener('toggle',update));
+function openUnit(hash){
+ const unit=units.find(item=>'#'+item.id===hash);
+ if(unit) unit.open=true;
+}
+document.querySelectorAll('.jump a').forEach(link=>link.onclick=()=>openUnit(link.hash));
+window.addEventListener('hashchange',()=>openUnit(location.hash));
+openUnit(location.hash);
+</script>
 </body>
-
 </html>

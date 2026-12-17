@@ -4,11 +4,16 @@
   const orbit = document.querySelector('.orbit');
   const hero = document.querySelector('.hero');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const art = canvas.parentElement;
+  // Le décor reste masqué jusqu'à la première image ; sans rendu, la référence s'affiche quand même.
+  const reveal = () => art.classList.add('on');
+  setTimeout(reveal, 2500);
   const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:false});
   function fallback() {
     // Affiche la référence uniquement si le navigateur ne peut pas rendre la scène.
     canvas.style.background = 'url("Images/orbites/prisme.jpg") 50% 50% / cover';
     orbit.style.translate = '';
+    reveal();
   }
   if (!gl) return fallback();
 
@@ -136,6 +141,7 @@
     gl.uniform2f(mouse,x,y);
     gl.uniform1f(time,t);
     gl.drawArrays(gl.TRIANGLES,0,3);
+    reveal();
     if (!still) frame=requestAnimationFrame(draw);
   }
   function refresh(){

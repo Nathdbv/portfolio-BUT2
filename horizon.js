@@ -1,6 +1,8 @@
 // Le repÃ¨re du shader est centrÃ© sur le point culminant de lâ€™horizon.
 (() => {
   const canvas = document.querySelector('.sunrise canvas');
+  // Le décor reste masqué jusqu'à la première image ; sans rendu, le dégradé CSS s'affiche quand même.
+  setTimeout(()=>canvas.parentElement.classList.add('on'),2500);
   const gl = canvas.getContext('webgl', { alpha:false, antialias:false, depth:false });
   if (!gl) return;
   const vertex = `
@@ -98,6 +100,7 @@
     gl.uniform1f(focus,motion.matches?0:cursor);
     gl.drawArrays(gl.TRIANGLES,0,3);
     canvas.classList.add('ready');
+    canvas.parentElement.classList.add('on');
   }
   function refresh(){
     cancelAnimationFrame(frame);
