@@ -1,4 +1,4 @@
-/* Page Projets : comète en ouverture, puis un index typographique éclairé au survol. */
+/* Page Projets : comète en ouverture, puis une grille de projets. */
 
 /* Ouverture */
 .index-hero{min-height:max(88svh,640px)}
@@ -14,72 +14,38 @@
 
 /* Barre d’outils */
 .ledger-section{position:relative;isolation:isolate;padding:clamp(40px,6vw,110px) var(--edge) clamp(80px,9vw,160px);background:var(--ink)}
-.ledger-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:clamp(36px,4vw,64px)}
+.ledger-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:clamp(24px,3vw,48px)}
 .filter-bar{display:flex;flex-wrap:wrap;gap:10px}
 .filter-bar button{padding:9px 20px;border:1px solid #fff4;border-radius:30px;font-size:16px;min-height:44px}
 .filter-bar button:is(:hover,[aria-pressed=true]){color:var(--ink);background:var(--paper);border-color:var(--paper)}
 .filter-bar button:focus-visible,.ledger a:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
 .count{color:var(--hot)}
 
-/* Colonnes partagées par l’en-tête et les lignes */
-.ledger-head,.ledger a{display:grid;grid-template-columns:3.2em minmax(0,2.1fr) minmax(0,1fr) minmax(0,1.1fr) 4em 2.4em;column-gap:2vw;align-items:center}
-.ledger-head{color:#8d8a86;padding-bottom:16px}
-.ledger{list-style:none;margin:0;padding:0;position:relative;z-index:2;border-bottom:1px solid #ffffff1f}
-.ledger li{position:relative;border-top:1px solid #ffffff1f;transition:opacity .45s}
-.ledger li:after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--glow) 30%,var(--glow) 70%,transparent);transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 14px var(--glow)}
-.ledger a{padding:clamp(22px,2.3vw,40px) 0;color:var(--paper)}
-.ledger a:hover{color:var(--paper)}
-.ledger .n{color:var(--glow)}
-.ledger .name{white-space:nowrap;font-size:clamp(38px,4.5vw,92px);line-height:.92;letter-spacing:-.045em;transition:transform .55s cubic-bezier(.2,.7,.2,1),text-shadow .55s;display:flex;align-items:flex-start;gap:.3em}
-.badge{flex:none;font-size:12px;letter-spacing:.04em;font-weight:600;line-height:1;padding:6px 10px;border-radius:20px;border:1px solid var(--glow);color:var(--glow);margin-top:.5em}
-.ledger .kind,.ledger .role{font-size:clamp(15px,1.12vw,19px);line-height:1.35;color:#b9b5b0}
-.ledger .year{color:#d8d4cf;text-align:right}
-.ledger .go{width:1.6em;height:1.6em;justify-self:end;color:var(--glow);transform:rotate(-45deg);opacity:.5;transition:transform .45s,opacity .45s}
-.ledger .thumb{display:none}
+/* Cartes de projets */
+.ledger{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(42px,5vw,90px) 3vw}
+.ledger a{display:block;height:100%;color:var(--paper);overflow-wrap:anywhere;border-radius:12px}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;outline:1px solid #ffffff24;outline-offset:-1px;transition:outline-color .2s}
+.badge{padding:3px 8px;border-radius:5px;background:color-mix(in srgb,var(--glow) 10%,var(--ink));color:color-mix(in srgb,var(--glow) 80%,white);font-size:14px;font-weight:600;line-height:1.3}
+.ledger .meta{display:flex;align-items:center;gap:12px;margin:18px 0 7px;color:#d8d4cf;font-size:16px;line-height:1.3}
+.ledger .n{color:color-mix(in srgb,var(--glow) 75%,white);border-right:1px solid #ffffff42;padding-right:12px}
+.ledger .year{margin-left:auto}
+.project-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding-right:42px;position:relative}
+.ledger .name{font-size:clamp(36px,3.8vw,76px);line-height:1.05}
+.project-arrow{position:absolute;right:5px;top:50%;width:clamp(22px,2.4vw,36px);height:auto;aspect-ratio:1;translate:0 -50%;color:var(--glow);transform:rotate(-45deg)}
+.ledger .role{display:block;margin-top:8px;color:#bbb9b6;font-size:clamp(16px,1.35vw,21px);line-height:1.4;font-weight:450}
+.ledger a:is(:hover,:focus-visible) .thumb{outline-color:var(--glow)}
+.ledger a:is(:hover,:focus-visible) .name{text-decoration:underline;text-decoration-color:var(--glow);text-underline-offset:.12em;text-decoration-thickness:2px}
 
-/* Une ligne s’allume, les autres s’effacent */
-.ledger.focusing li:not(.current){opacity:.26}
-.ledger li.current:after,.ledger li:has(a:focus-visible):after{transform:scaleX(1)}
-.ledger li.current .name{transform:translateX(1.6vw);text-shadow:0 0 28px #101116,0 0 60px color-mix(in srgb,var(--glow) 40%,transparent)}
-.ledger li.current .go{transform:rotate(0);opacity:1}
-
-/* Arrivée des lignes après un filtre */
-@media(prefers-reduced-motion:no-preference){
- .ledger.sorted li{animation:rise .55s cubic-bezier(.2,.7,.2,1) calc(var(--order,0) * 55ms) both}
- @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-}
-
-/* Lentille : l’image du projet comme une planète éclairée par sa couleur */
-.lens{position:fixed;left:0;top:0;z-index:1;pointer-events:none;width:clamp(230px,24vw,400px);aspect-ratio:1;margin:calc(clamp(230px,24vw,400px) / -2) 0 0 calc(clamp(230px,24vw,400px) / -2);--glow:#ff8248}
-.lens-img{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0d1013;scale:.2;opacity:0;
- transition:scale .5s cubic-bezier(.2,.8,.2,1),opacity .35s,box-shadow .5s;
- box-shadow:0 0 0 1px #fff2e055,0 0 26px 3px var(--glow),0 0 110px 28px color-mix(in srgb,var(--glow) 38%,transparent)}
-.lens.open .lens-img{scale:1;opacity:1}
-.lens-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:brightness(.8) saturate(1.1);scale:1.18;transition:opacity .45s,scale .9s cubic-bezier(.2,.8,.2,1)}
-.lens-img img.shown{opacity:1;scale:1}
-.lens-img:before,.lens-img:after{content:"";position:absolute;inset:0;border-radius:50%;z-index:1}
-.lens-img:before{background:radial-gradient(circle at 34% 28%,transparent 38%,#0a0c10a8 78%,#06070a 100%)}
-.lens-img:after{background:var(--grain);opacity:.2;mix-blend-mode:overlay}
-
-/* Toucher et petits écrans : vignette dans chaque ligne, pas de lentille */
-@media(hover:none),(pointer:coarse){
- .lens{display:none}
- .ledger .thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px #fff2,0 0 24px -6px var(--glow)}
- .ledger .go{display:none}
- .ledger-head,.ledger a{grid-template-columns:3.2em minmax(0,2.1fr) minmax(0,1fr) minmax(0,1.1fr) 4em minmax(90px,9vw)}
-}
 @media(max-width:850px){
  .index-hero .intro{max-width:none;padding:52vw 0 40px}
  .index-hero h1{font-size:23vw}
  .comet:after{background:linear-gradient(0deg,#101116 8%,#101116aa 40%,transparent 70%)}
- .ledger-head{display:none}
- .ledger a{grid-template-columns:2.4em minmax(0,1fr) 104px;grid-template-areas:"n name thumb" "n kind thumb" "n role thumb";column-gap:14px;row-gap:6px;align-items:start}
- .ledger .n{grid-area:n;padding-top:.6em}
- .ledger .name{grid-area:name;white-space:normal;font-size:clamp(34px,10vw,52px);flex-wrap:wrap;gap:.2em .4em}
- .badge{margin-top:.35em}
- .ledger .kind{grid-area:kind;color:#d8d4cf}
- .ledger .role{grid-area:role;font-size:14px}
- .ledger .year{display:none}
- .ledger .thumb{grid-area:thumb;display:block;width:104px;aspect-ratio:1;border-radius:50%;object-fit:cover;filter:brightness(.82) saturate(1.1);box-shadow:0 0 0 1px #fff3,0 0 22px -2px var(--glow)}
- .ledger .go{display:none}
+ .ledger{grid-template-columns:minmax(0,1fr)}
+ .ledger .name{font-size:clamp(32px,8.5vw,54px)}
+}
+@media(max-width:540px){
+ .filter-bar{width:100%;gap:6px}
+ .filter-bar button{flex:1 0 auto;padding:8px;font-size:15px}
+ .ledger .meta{gap:9px;margin-top:14px}
+ .ledger .n{padding-right:9px}
 }
