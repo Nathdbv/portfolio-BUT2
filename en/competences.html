@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="../Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Skills — Nathan Dabonneville</title>
+
+<link rel="stylesheet" href="../orbites-base.css?v=lang2">
+<link rel="stylesheet" href="../orbites.css?v=motion1">
+<link rel="stylesheet" href="../orbites-horizon.css?v=8">
+<link rel="alternate" hreflang="fr" href="../competences.html">
+<link rel="alternate" hreflang="en" href="competences.html">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main>
+<section class="hero dawn" id="accueil">
+ <header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Language: English"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="../competences.html" hreflang="fr" lang="fr"><span>FR</span>Français</a></li><li><a href="competences.html" hreflang="en" lang="en" aria-current="true"><span>EN</span>English</a></li></ul>
+  </div>
+  <nav id="nav"><a href="index.html#accueil">Home</a><a href="work.html">Projects</a><a href="#accueil" aria-current="page">Skills</a><a href="about.html">About</a></nav>
+  <a href="#contact" class="pill">Get in touch <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+
+ <div class="sunrise" aria-hidden="true"><div class="sun"></div><div class="planet"></div><div class="beam"></div><canvas></canvas><div class="starscape"></div></div>
+ <div class="headline"><div class="edition micro">Computer Science degree / Montpellier</div><h1>Skills</h1></div>
+ <div class="jump" aria-label="Jump to a skill" role="navigation">
+  <a href="#ue1"><span class="micro">01</span>Development</a>
+  <a href="#ue2"><span class="micro">02</span>Optimisation</a>
+  <a href="#ue3"><span class="micro">03</span>Systems</a>
+  <a href="#ue4"><span class="micro">04</span>Data</a>
+  <a href="#ue5"><span class="micro">05</span>Project management</a>
+  <a href="#ue6"><span class="micro">06</span>Teamwork</a>
+ </div>
+ <a href="#savoir-faire" class="explore micro">Explore <svg><use href="#arrow"/></svg></a>
+</section>
+<section id="savoir-faire">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Second- and third-year projects / semester 3 grades</div>
+ <div class="row heading"><h2>In practice</h2><button class="pill expand" hidden>Expand all</button></div>
+ <details id="ue1" open>
+  <summary><span class="micro">01</span>Building an application<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>On the online shop, I separated the cart logic, the views and the data access. Sessions and cookies keep the cart between two visits. In third year, I found the same architecture in the Symfony directory, this time with a framework.</p>
+    <ul><li>PHP</li><li>MVC</li><li>Symfony</li></ul>
+    <div class="result"><span class="micro">Unit 3.1</span><meter min="0" max="20" value="14.86" aria-label="Unit 3.1 grade"></meter>14,86/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-ecommerce-php.html"><img loading="lazy" src="../Images/ecommerce/front.png" alt=""><span>PHP online shop <svg><use href="#arrow"/></svg></span></a><a class="example" href="project-annuaire-symfony.html"><img loading="lazy" src="../Images/annuaire/inscription-verification.webp" alt=""><span>Symfony Directory <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue2">
+  <summary><span class="micro">02</span>Optimising applications<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>On NoFlyer, every change is checked by around 360 automated test files and end-to-end tests, run by CI on every pull request. That way I can rework the code without breaking what already works.</p>
+    <ul><li>Automated tests</li><li>Playwright</li><li>Continuous integration</li></ul>
+    <div class="result"><span class="micro">Unit 3.2</span><meter min="0" max="20" value="14.31" aria-label="Unit 3.2 grade"></meter>14,31/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-noflyer.html"><img loading="lazy" src="../Images/noflyer/dashboard-proprietaire.png?v=2" alt=""><span>NoFlyer <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue3">
+  <summary><span class="micro">03</span>Administering systems<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>For Case 404, we deployed the platform on a Linux server. Docker isolates the services and Nginx routes the requests.</p>
+    <ul><li>Linux</li><li>Docker Compose</li><li>Nginx</li></ul>
+    <div class="result"><span class="micro">Unit 3.3</span><meter min="0" max="20" value="15.72" aria-label="Unit 3.3 grade"></meter>15,72/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-ctf-case-404.html"><img loading="lazy" src="../Images/CTF/ctfHome.png" alt=""><span>Case 404 <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue4">
+  <summary><span class="micro">04</span>Managing data<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>From the data model to the back office, I keep orders, their history and stock consistent. In the directory, Doctrine entities and their migrations evolve the database feature by feature.</p>
+    <ul><li>MySQL</li><li>Conceptual and logical models</li><li>Doctrine</li></ul>
+    <div class="result"><span class="micro">Unit 3.4</span><meter min="0" max="20" value="15.27" aria-label="Unit 3.4 grade"></meter>15,27/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-ecommerce-php.html"><img loading="lazy" src="../Images/ecommerce/front.png" alt=""><span>PHP online shop <svg><use href="#arrow"/></svg></span></a><a class="example" href="project-annuaire-symfony.html"><img loading="lazy" src="../Images/annuaire/inscription-verification.webp" alt=""><span>Symfony Directory <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue5">
+  <summary><span class="micro">05</span>Leading a project<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>On Case 404, we organised tasks by sprint in Trello and used player feedback to set priorities.</p>
+    <ul><li>Scrum</li><li>Trello</li><li>User feedback</li></ul>
+    <div class="result"><span class="micro">Unit 3.5</span><meter min="0" max="20" value="14.20" aria-label="Unit 3.5 grade"></meter>14,20/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-ctf-case-404.html"><img loading="lazy" src="../Images/CTF/ctfEnquetes.png" alt=""><span>Case 404 <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+ <details id="ue6">
+  <summary><span class="micro">06</span>Working as a team<i aria-hidden="true"></i></summary>
+  <div class="proof">
+   <div class="description">
+    <p>In a game jam, you have to decide quickly what stays in the prototype: six of us at the Code Game Jam, three for Memory Layer, where everyone held several roles. On Case 404, daily check-ins and GitLab let several of us move forward on the same platform.</p>
+    <ul><li>Git</li><li>Role sharing</li><li>Teamwork</li></ul>
+    <div class="result"><span class="micro">Unit 3.6</span><meter min="0" max="20" value="15.03" aria-label="Unit 3.6 grade"></meter>15,03/20</div>
+   </div>
+   <div class="examples"><a class="example" href="project-code-game-jam.html"><img loading="lazy" src="../Images/cgj1.png" alt=""><span>Code Game Jam <svg><use href="#arrow"/></svg></span></a><a class="example" href="project-memory-layer.html"><img loading="lazy" src="../Images/memory-layer/chapelle-brume.webp" alt=""><span>Memory Layer <svg><use href="#arrow"/></svg></span></a><a class="example" href="project-ctf-case-404.html"><img loading="lazy" src="../Images/CTF/ctfHome.png" alt=""><span>Case 404 <svg><use href="#arrow"/></svg></span></a></div>
+  </div>
+ </details>
+</section>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>Let’s talk<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">Email me <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copy address</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="index.html">Home</a><a href="../apprentissage.html">Work-study (FR)</a><a href="#accueil">Back to top ↑</a></footer>
+<script src="../orbites-ui.js?v=lang2"></script>
+<script src="../horizon.js?v=7"></script>
+<script>
+const units=[...document.querySelectorAll('details')];
+const expand=document.querySelector('.expand');
+function update(){
+ expand.textContent=units.every(unit=>unit.open)?'Collapse all':'Expand all';
+}
+expand.hidden=false;
+expand.onclick=()=>{
+ const open=!units.every(unit=>unit.open);
+ units.forEach(unit=>unit.open=open);
+};
+units.forEach(unit=>unit.addEventListener('toggle',update));
+function openUnit(hash){
+ const unit=units.find(item=>'#'+item.id===hash);
+ if(unit) unit.open=true;
+}
+document.querySelectorAll('.jump a').forEach(link=>link.onclick=()=>openUnit(link.hash));
+window.addEventListener('hashchange',()=>openUnit(location.hash));
+openUnit(location.hash);
+</script>
+</body>
+</html>

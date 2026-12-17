@@ -1,607 +1,296 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8" />
-    <title>SAE 3.01 — Case 404 (CTF) | Portfolio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description"
-        content="Développement et déploiement d'une plateforme de Capture The Flag (CTF) complète. Infra Docker, Nginx et intégration plugins." />
-    <link rel="stylesheet" href="style.css" />
-    <style>
-        /* 
-       =========================================================
-       CTF ULTRA - PAGE SPECIFIC STYLES 
-       Focus: High Density & Premium Ergonomics
-       =========================================================
-    */
-
-        :root {
-            --ctf-primary: #00f2fe;
-            --ctf-accent: #7000ff;
-            --ctf-surface: rgba(255, 255, 255, 0.03);
-            --ctf-border: rgba(255, 255, 255, 0.08);
-            --ctf-text-dim: rgba(255, 255, 255, 0.6);
-        }
-
-        body.theme-light {
-            --ctf-surface: rgba(0, 0, 0, 0.02);
-            --ctf-border: rgba(0, 0, 0, 0.1);
-            --ctf-text-dim: #555555;
-        }
-
-        /* Page Wrapper Fix */
-        .ctf-ultra-page {
-            background-color: var(--bg-page, #0a0a0a) !important;
-        }
-
-        /* Dense Hero */
-        .ctf-hero-split {
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            padding: 4rem 0 2rem;
-        }
-
-        .ctf-hero-badge {
-            display: inline-flex;
-            padding: 4px 12px;
-            background: rgba(0, 242, 254, 0.1);
-            border: 1px solid var(--ctf-primary);
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--ctf-primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1.5rem;
-        }
-
-        .ctf-hero-title {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            line-height: 1;
-            margin-bottom: 1.5rem;
-        }
-
-        .ctf-hero-pitch {
-            font-size: 1.15rem;
-            opacity: 0.9;
-            max-width: 600px;
-            line-height: 1.6;
-        }
-
-        /* Project Identity Card (Density Focus) */
-        .ctf-id-card {
-            background: var(--ctf-surface);
-            border: 1px solid var(--ctf-border);
-            border-radius: 1.5rem;
-            padding: 2rem;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-        }
-
-        .ctf-id-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-        }
-
-        .ctf-id-item h4 {
-            font-size: 0.75rem;
-            color: var(--ctf-primary);
-            text-transform: uppercase;
-            margin-bottom: 0.25rem;
-            letter-spacing: 0.5px;
-        }
-
-        .ctf-id-item p {
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        /* Bento Stats Row */
-        .ctf-bento-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 4rem;
-        }
-
-        .ctf-stat-box {
-            background: var(--ctf-surface);
-            border: 1px solid var(--ctf-border);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .ctf-stat-box:hover {
-            border-color: var(--ctf-primary);
-            transform: translateY(-5px);
-        }
-
-        .ctf-stat-value {
-            display: block;
-            font-size: 2rem;
-            font-weight: 900;
-            color: #fff;
-            line-height: 1;
-        }
-
-        body.theme-light .ctf-stat-value {
-            color: #111;
-        }
-
-        .ctf-stat-label {
-            font-size: 0.8rem;
-            opacity: 0.6;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Narrative Cards */
-        .ctf-section-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .ctf-glass-card {
-            background: var(--ctf-surface);
-            border: 1px solid var(--ctf-border);
-            border-radius: 1.5rem;
-            padding: 2.5rem;
-            height: 100%;
-        }
-
-        .ctf-glass-card h2,
-        .ctf-glass-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--ctf-primary);
-        }
-
-        /* Skill Matrix Table */
-        .ctf-skill-matrix {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-        }
-
-        .ctf-skill-matrix th {
-            text-align: left;
-            padding: 1rem;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            border-bottom: 2px solid var(--ctf-border);
-            color: var(--ctf-primary);
-        }
-
-        .ctf-skill-matrix td {
-            padding: 1.25rem 1rem;
-            border-bottom: 1px solid var(--ctf-border);
-        }
-
-        .ctf-skill-tag {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            margin-right: 0.5rem;
-        }
-
-        /* Gallery (Preserved) */
-        .ctf-gallery-section {
-            margin-top: 6rem;
-            padding-top: 4rem;
-            border-top: 1px solid var(--ctf-border);
-        }
-
-        @media (max-width: 992px) {
-            .ctf-hero-split {
-                grid-template-columns: 1fr;
-            }
-
-            .ctf-section-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Case 404 — Nathan Dabonneville</title>
+<link rel="stylesheet" href="orbites-base.css?v=lang2">
+<link rel="stylesheet" href="orbites.css?v=motion2">
+<link rel="stylesheet" href="orbites-projets.css?v=4">
+<meta name="description" content="Une plateforme de capture de drapeau pour Yggame, avec 30 défis à résoudre en équipe dans des environnements isolés.">
+<link rel="alternate" hreflang="fr" href="project-ctf-case-404.html">
+<link rel="alternate" hreflang="en" href="en/project-ctf-case-404.html">
 </head>
-
-<body class="theme-dark page-project ctf-ultra-page">
-    <div class="page-wrapper">
-        <!-- Deep Glow Orbs -->
-        <div class="bg-orb bg-orb-1"></div>
-        <div class="bg-orb bg-orb-2"></div>
-
-        <header class="site-header glass">
-            <div class="container header-inner">
-                <a href="index.html" class="logo">
-                    <span class="logo-mark">P</span>
-                    <span class="logo-text">Portfolio</span>
-                </a>
-                <button class="nav-toggle" aria-label="Ouvrir le menu">
-                    <span></span><span></span>
-                </button>
-                <nav class="site-nav">
-                    <ul>
-                        <li><a href="index.html" class="nav-link">Accueil</a></li>
-                        <li><a href="about.html" class="nav-link">À propos</a></li>
-                        <li><a href="apprentissage.html" class="nav-link">Apprentissage</a></li>
-                        <li><a href="work.html" class="nav-link active">Projets</a></li>
-                        <li><a href="competences.html" class="nav-link">Compétences</a></li>
-                        <li><a href="contact.html" class="nav-link">Contact</a></li>
-                    </ul>
-                </nav>
-                <button id="themeToggle" class="theme-toggle">
-                    <span class="theme-toggle-icon"></span>
-                </button>
-            </div>
-        </header>
-
-        <main id="main">
-            <div class="container">
-                <!-- PREMIUM HERO -->
-                <section class="ctf-hero-split reveal">
-                    <div>
-                        <span class="ctf-hero-badge">SAE 3.01 • Mission Cyber</span>
-                        <h1 class="ctf-hero-title">SAE 3.01 — <span class="accent-gradient">Case 404 (CTF)</span></h1>
-                        <p class="ctf-hero-pitch">
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main id="main">
+<section class="hero" id="accueil">
+<header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Langue : français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="project-ctf-case-404.html" hreflang="fr" lang="fr" aria-current="true"><span>FR</span>Français</a></li><li><a href="en/project-ctf-case-404.html" hreflang="en" lang="en"><span>EN</span>English</a></li></ul>
+  </div>
+  <nav id="nav"><a href="index.html">Accueil</a><a href="work.html" aria-current="page">Projets</a><a href="competences.html">Compétences</a><a href="about.html">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+<div class="opening ctf-case-404">
+<div class="summary"><a href="work.html" class="edition micro">Projet 04 / 06</a>
+<h1>Case 404</h1><p>Une plateforme de capture de drapeau pour Yggame, avec 30 défis à résoudre en équipe dans des environnements isolés.</p>
+<div class="actions"><a class="pill primary" href="https://ctf-eq2.yggame.fr/" target="_blank" rel="noopener">Voir la plateforme ↗</a><a class="pill" href="#recit">Le projet ↓</a></div></div>
+<div class="planet-print"><div class="print"><img src="Images/CTF/ctfHome.png" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
+</div><div class="folio micro"><span>Cybersécurité / SAÉ 3.01</span><a href="#preuves">En images ↓</a></div></section>
+<div class="reading" id="recit"><section class="context"><div><p class="ctf-hero-pitch">
                             Conception et mise en production d’une plateforme CTF pour l’association Yggame :
                             déploiement sur VPS Debian, isolation des défis par conteneurs Docker, sécurisation via
                             reverse proxy Nginx et intégration de plugins CTFd.
-                        </p>
-                        <div class="hero-actions" style="margin-top: 2rem;">
-                            <a href="https://ctf-eq2.yggame.fr/" target="_blank" rel="noopener noreferrer"
-                                class="btn primary">🎯 Accéder à la plateforme CTF en ligne</a>
-                            <a href="work.html" class="btn ghost">← Retour projets</a>
-                        </div>
-                    </div>
-
-                    <div class="ctf-id-card">
-                        <div class="ctf-id-grid">
-                            <div class="ctf-id-item">
-                                <h4>Client</h4>
-                                <p>Association Yggame</p>
-                            </div>
-                            <div class="ctf-id-item">
-                                <h4>Livrable</h4>
-                                <p>Plateforme & Défis</p>
-                            </div>
-                            <div class="ctf-id-item">
-                                <h4>Équipe</h4>
-                                <p>4 Personnes (Scrum)</p>
-                            </div>
-                            <div class="ctf-id-item">
-                                <h4>Status</h4>
-                                <p>5 Sprints + Livraison</p>
-                            </div>
-                            <div class="ctf-id-item" style="grid-column: span 2;">
-                                <h4>Stack Core</h4>
-                                <p>CTFd • Python • Docker • Nginx</p>
-                            </div>
-                            <div class="ctf-id-item"
-                                style="grid-column: span 2; border-top: 2px solid var(--ctf-primary); padding-top: 0.75rem; margin-top: 0.25rem;">
-                                <h4 style="color: var(--ctf-primary);">Note Technique</h4>
-                                <p style="font-size: 1.5rem; font-weight: 900; color: var(--ctf-primary);">19.5 / 20</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BENTO STATS -->
-                <section class="ctf-bento-stats reveal">
-                    <div class="ctf-stat-box">
-                        <span class="ctf-stat-value">CTFd</span>
-                        <span class="ctf-stat-label">Plateforme en ligne</span>
-                    </div>
-                    <div class="ctf-stat-box">
-                        <span class="ctf-stat-value">Docker</span>
-                        <span class="ctf-stat-label">Isolation par équipe</span>
-                    </div>
-                    <div class="ctf-stat-box">
-                        <span class="ctf-stat-value">Nginx</span>
-                        <span class="ctf-stat-label">Proxy Sécurisé</span>
-                    </div>
-                    <div class="ctf-stat-box">
-                        <span class="ctf-stat-value">30</span>
-                        <span class="ctf-stat-label">Défis déployés</span>
-                    </div>
-                </section>
-
-                <!-- CONTEXTE & ROLE -->
-                <section class="ctf-section-grid reveal">
-                    <article class="ctf-glass-card">
-                        <h2>Contexte & mission</h2>
-                        <p>Dans le cadre de la SAE 3.01, nous avons répondu à un besoin client réel : disposer d’une
+                        </p></div><div class="ctf-id-card">
+<div class="ctf-id-grid">
+<div class="ctf-id-item">
+<h4>Client</h4>
+<p>Association Yggame</p>
+</div>
+<div class="ctf-id-item">
+<h4>Livrable</h4>
+<p>Plateforme &amp; Défis</p>
+</div>
+<div class="ctf-id-item">
+<h4>Équipe</h4>
+<p>4 Personnes (Scrum)</p>
+</div>
+<div class="ctf-id-item">
+<h4>Status</h4>
+<p>5 Sprints + Livraison</p>
+</div>
+<div class="ctf-id-item">
+<h4>Stack Core</h4>
+<p>CTFd • Python • Docker • Nginx</p>
+</div>
+<div class="ctf-id-item">
+<h4>Note Technique</h4>
+<p>19.5 / 20</p>
+</div>
+</div>
+</div></section><section class="ctf-bento-stats reveal">
+<div class="ctf-stat-box">
+<span class="ctf-stat-value">CTFd</span>
+<span class="ctf-stat-label">Plateforme en ligne</span>
+</div>
+<div class="ctf-stat-box">
+<span class="ctf-stat-value">Docker</span>
+<span class="ctf-stat-label">Isolation par équipe</span>
+</div>
+<div class="ctf-stat-box">
+<span class="ctf-stat-value">Nginx</span>
+<span class="ctf-stat-label">Proxy Sécurisé</span>
+</div>
+<div class="ctf-stat-box">
+<span class="ctf-stat-value">30</span>
+<span class="ctf-stat-label">Défis déployés</span>
+</div>
+</section>
+<section class="ctf-section-grid reveal">
+<article class="ctf-glass-card">
+<h2>Contexte &amp; mission</h2>
+<p>Dans le cadre de la SAE 3.01, nous avons répondu à un besoin client réel : disposer d’une
                             plateforme CTF stable et exploitable, capable d’accueillir des participants en parallèle
                             tout en garantissant une séparation fiable entre les environnements de défis.</p>
-                        <p style="margin-top: 1rem;"><strong>Contexte de réalisation :</strong> Ce projet s'est déroulé
+<p><strong>Contexte de réalisation :</strong> Ce projet s'est déroulé
                             sur une <strong>durée de 5 semaines</strong> (5 sprints Scrum) au sein d'une <strong>équipe
                                 de 4 étudiants</strong>.</p>
-                        <p style="margin-top: 1rem;">L’objectif était de partir d’un VPS Debian et d’une base CTFd, puis
+<p>L’objectif était de partir d’un VPS Debian et d’une base CTFd, puis
                             d’aboutir à un environnement complet : déploiement orchestré, supervision, sécurisation des
                             accès (allow-list IPv4) et intégration fonctionnelle (plugins, thème, expérience
                             utilisateur).</p>
-                    </article>
-
-                    <article class="ctf-glass-card" style="border-left: 4px solid var(--ctf-primary);">
-                        <h2>Mon rôle (contributions personnelles)</h2>
-                        <ul class="mini-list">
-                            <li><strong>Infra & déploiement :</strong> orchestration Docker (compose global), volumes
+</article>
+<article class="ctf-glass-card">
+<h2>Mon rôle</h2>
+<ul class="mini-list">
+<li><strong>Infra &amp; déploiement :</strong> orchestration Docker (compose global), volumes
                                 persistants, mise en place et suivi via Portainer.</li>
-                            <li><strong>Sécurité réseau :</strong> configuration d’un reverse proxy Nginx et restriction
+<li><strong>Sécurité réseau :</strong> configuration d’un reverse proxy Nginx et restriction
                                 des accès par allow-list IPv4.</li>
-                            <li><strong>Plugins CTFd :</strong> intégration et adaptation de plugins Python (rôles
+<li><strong>Plugins CTFd :</strong> intégration et adaptation de plugins Python (rôles
                                 personnalisés, multi-flags, QCM, défis flash, annonces, webhook Discord).</li>
-                            <li><strong>UI / UX :</strong> intégration et ajustements du thème “Case 404”, avec
+<li><strong>UI / UX :</strong> intégration et ajustements du thème “Case 404”, avec
                                 corrections ciblées quand certains plugins entraient en conflit avec le style.</li>
-                        </ul>
-                    </article>
-                </section>
-
-                <!-- INFRA & TECH -->
-                <section class="ctf-glass-card reveal" style="margin-bottom: 3rem;">
-                    <div class="grid-2" style="align-items: center;">
-                        <div>
-                            <h3>Écosystème Docker & Sécurité</h3>
-                            <p>Chaque défi (Web, Forensic, OSINT, etc.) est isolé dans son propre conteneur afin de
+</ul>
+</article>
+</section>
+<section class="ctf-glass-card reveal">
+<div class="grid-2">
+<div>
+<h3>Écosystème Docker &amp; Sécurité</h3>
+<p>Chaque défi (Web, Forensic, OSINT, etc.) est isolé dans son propre conteneur afin de
                                 limiter les impacts et d’éviter toute fuite entre challenges ou vers l’hôte.
                                 L’orchestration est assurée par Docker Compose, et la supervision par Portainer.</p>
-                            <ul class="mini-list" style="margin-top: 1.5rem;">
-                                <li>Orchestration via <strong>Docker Compose</strong></li>
-                                <li>Isolation et contrôle des processus</li>
-                                <li>Filtrage des accès via <strong>Nginx (allow-list IPv4)</strong></li>
-                                <li>Persistance maîtrisée via volumes Docker</li>
-                            </ul>
-                        </div>
-                        <div class="code-block-wrapper" style="margin:0;">
-                            <p class="code-label">nginx / allow-list.conf</p>
-                            <pre class="glass-code"><code># Filtrage des accès
+<ul class="mini-list">
+<li>Orchestration via <strong>Docker Compose</strong></li>
+<li>Isolation et contrôle des processus</li>
+<li>Filtrage des accès via <strong>Nginx (allow-list IPv4)</strong></li>
+<li>Persistance maîtrisée via volumes Docker</li>
+</ul>
+</div>
+<div class="code-block-wrapper">
+<p class="code-label">nginx / allow-list.conf</p>
+<pre class="glass-code"><code># Filtrage des accès
 allow 192.168.x.x; # Jury
 allow 10.x.x.x;    # Equipe Dev
 deny all;          # Zero Trust</code></pre>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- DEFIS & GESTION -->
-                <section class="ctf-section-grid reveal">
-                    <article class="ctf-glass-card">
-                        <h3>Défis & Thématiques</h3>
-                        <p>La plateforme embarque 30 défis prêts, répartis sur plusieurs catégories afin d’assurer une
+</div>
+</div>
+</section>
+<section class="ctf-section-grid reveal">
+<article class="ctf-glass-card">
+<h3>Défis &amp; Thématiques</h3>
+<p>La plateforme embarque 30 défis prêts, répartis sur plusieurs catégories afin d’assurer une
                             progression variée et cohérente :</p>
-                        <div class="skill-pill-stack" style="margin-top: 1rem;">
-                            <span class="pill">Enquêtes spéciales</span>
-                            <span class="pill">Téléphone</span>
-                            <span class="pill">Forensique</span>
-                            <span class="pill">Cryptographie</span>
-                            <span class="pill">OSINT</span>
-                            <span class="pill">Stéganographie</span>
-                            <span class="pill">Application</span>
-                            <span class="pill">Web</span>
-                            <span class="pill">Shell</span>
-                        </div>
-                        <p class="note" style="margin-top: 1.5rem;"><em>Remarque : les intitulés détaillés et contenus
+<div class="skill-pill-stack">
+<span class="fact">Enquêtes spéciales</span>
+<span class="fact">Téléphone</span>
+<span class="fact">Forensique</span>
+<span class="fact">Cryptographie</span>
+<span class="fact">OSINT</span>
+<span class="fact">Stéganographie</span>
+<span class="fact">Application</span>
+<span class="fact">Web</span>
+<span class="fact">Shell</span>
+</div>
+<p class="note"><em>Remarque : les intitulés détaillés et contenus
                                 des défis ne sont pas affichés ici afin d’éviter tout spoil et de conserver la sécurité
                                 de l’évènement.</em></p>
-                    </article>
-
-                    <article class="ctf-glass-card">
-                        <h3>Collaboration & organisation</h3>
-                        <p>Le projet a été piloté en 5 sprints, avec gestion du backlog et des sprints via Trello,
+</article>
+<article class="ctf-glass-card">
+<h3>Collaboration &amp; organisation</h3>
+<p>Le projet a été piloté en 5 sprints, avec gestion du backlog et des sprints via Trello,
                             versioning et documentation sur GitLab, et un suivi régulier via Discord (dailies). Le rôle
                             de Scrum Master tournait selon les sprints pour maintenir une dynamique d’équipe et une
                             responsabilité partagée.</p>
-                        <div class="stats-bar" style="margin-top: 1rem; border: none; padding: 0;">
-                            <span class="pill">Trello</span>
-                            <span class="pill">GitLab</span>
-                            <span class="pill">Discord</span>
-                        </div>
-                    </article>
-                </section>
-
-                <!-- DIFFICULTÉ (FOCUS ERGONOMIE) -->
-                <section class="ctf-glass-card reveal" style="border-right: 4px solid #ffbd2e; margin-bottom: 3rem;">
-                    <h3>Difficulté marquante</h3>
-                    <p>Un point bloquant a été l’intégration du plugin QCM : certains styles du thème entraient en
+<div class="stats-bar">
+<span class="fact">Trello</span>
+<span class="fact">GitLab</span>
+<span class="fact">Discord</span>
+</div>
+</article>
+</section>
+<section class="ctf-glass-card reveal">
+<h3>Difficulté marquante</h3>
+<p>Un point bloquant a été l’intégration du plugin QCM : certains styles du thème entraient en
                         conflit avec l’UI du plugin (collisions CSS).</p>
-                    <div class="grid-3"
-                        style="margin-top: 1.5rem; gap: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
-                        <div>
-                            <h4 style="font-size: 0.9rem; color: #ffbd2e; text-transform: uppercase;">Diagnostic</h4>
-                            <p style="font-size: 0.9rem;">Identification des sélecteurs problématiques via DevTools</p>
-                        </div>
-                        <div>
-                            <h4 style="font-size: 0.9rem; color: #27c93f; text-transform: uppercase;">Correction</h4>
-                            <p style="font-size: 0.9rem;">Ajustements CSS ciblés + adaptation des templates pour isoler
+<div class="grid-3">
+<div>
+<h4>Diagnostic</h4>
+<p>Identification des sélecteurs problématiques via DevTools</p>
+</div>
+<div>
+<h4>Correction</h4>
+<p>Ajustements CSS ciblés + adaptation des templates pour isoler
                                 les styles</p>
-                        </div>
-                        <div>
-                            <h4 style="font-size: 0.9rem; color: var(--ctf-primary); text-transform: uppercase;">
+</div>
+<div>
+<h4>
                                 Validation</h4>
-                            <p style="font-size: 0.9rem;">Tests de non-régression sur le thème et sur les autres plugins
+<p>Tests de non-régression sur le thème et sur les autres plugins
                             </p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- COMPETENCES -->
-                <section class="ctf-glass-card reveal">
-                    <h2>Matrice de compétences (BUT) — formulation conseillée</h2>
-                    <table class="ctf-skill-matrix">
-                        <thead>
-                            <tr>
-                                <th>Compétence</th>
-                                <th>Actions réalisées</th>
-                                <th>Preuve</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><span class="ctf-skill-tag">C3</span> Administration & déploiement</td>
-                                <td>VPS Debian, Docker Compose, Portainer, reverse proxy Nginx, filtrage réseau.</td>
-                                <td><a href="#preuves" style="color: var(--ctf-primary);">Voir Screenshots</a></td>
-                            </tr>
-                            <tr>
-                                <td><span class="ctf-skill-tag">C1</span> Développement / intégration</td>
-                                <td>adaptations plugins Python, intégration UI, correctifs CSS/templates.</td>
-                                <td><a href="#preuves" style="color: var(--ctf-primary);">Voir Rendu Final</a></td>
-                            </tr>
-                            <tr>
-                                <td><span class="ctf-skill-tag">C5</span> Gestion de projet</td>
-                                <td>sprints, backlogs, priorisation, préparation de la présentation finale.</td>
-                                <td><a href="#preuves" style="color: var(--ctf-primary);">Voir Trello</a></td>
-                            </tr>
-                            <tr>
-                                <td><span class="ctf-skill-tag">C6</span> Collaboration</td>
-                                <td>organisation d’équipe, suivi quotidien, versioning GitLab, entraide technique.</td>
-                                <td><a href="#preuves" style="color: var(--ctf-primary);">Voir Historique</a></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <!-- PREUVES VISUELLES (PRESERVED) -->
-                <section id="preuves" class="ctf-gallery-section reveal">
-                    <h2 class="section-title text-center">Preuves Visuelles</h2>
-
-                    <div class="filter-bar flex-center" style="margin-bottom: 3rem;">
-                        <button class="filter-button active" data-filter="all">Tous</button>
-                        <button class="filter-button" data-filter="ui">Interface</button>
-                        <button class="filter-button" data-filter="infra">Infrastucture</button>
-                        <button class="filter-button" data-filter="plugins">Plugins</button>
-                        <button class="filter-button" data-filter="gestion">Gestion</button>
-                    </div>
-
-                    <div class="ctf-gallery-grid" id="ctfGallery">
-                        <!-- UI -->
-                        <div class="gallery-item glass" data-category="ui">
-                            <img src="Images/CTF/ctfHome.png" alt="Accueil Case 404" class="ctf-gallery-img">
-                            <div class="gallery-caption">Interface Home</div>
-                        </div>
-                        <div class="gallery-item glass" data-category="ui">
-                            <img src="Images/CTF/ctfEnquetes.png" alt="Page challenges" class="ctf-gallery-img">
-                            <div class="gallery-caption">Challenges</div>
-                        </div>
-                        <!-- Infra -->
-                        <div class="gallery-item glass" data-category="infra">
-                            <img src="Images/CTF/Portainer.png" alt="Dashboard Portainer" class="ctf-gallery-img">
-                            <div class="gallery-caption">Portainer</div>
-                        </div>
-                        <!-- Plugins -->
-                        <div class="gallery-item glass" data-category="plugins">
-                            <img src="Images/CTF/QCMAdmin.png" alt="QCM Create Plugin" class="ctf-gallery-img">
-                            <div class="gallery-caption">Création Défi QCM Admin</div>
-                        </div>
-                        <div class="gallery-item glass" data-category="plugins">
-                            <img src="Images/CTF/QCMExemple.png" alt="QCM InGame" class="ctf-gallery-img">
-                            <div class="gallery-caption">Exemple Défi QCM</div>
-                        </div>
-
-                        <div class="gallery-item glass" data-category="plugins">
-                            <img src="Images/CTF/multiExemple.png" alt="Création Défi Multi-flags Admin"
-                                class="ctf-gallery-img">
-                            <div class="gallery-caption">Création défi multi-étapes</div>
-                        </div>
-                        <div class="gallery-item glass" data-category="plugins">
-                            <img src="Images/CTF/multiAdmin.png" alt="Exemple Défi Multi-flags" class="ctf-gallery-img">
-                            <div class="gallery-caption">Exemple défi multi-étapes</div>
-                        </div>
-                        <!-- Gestion -->
-                        <div class="gallery-item glass" data-category="gestion">
-                            <img src="Images/CTF/Trello.png" alt="Tableau Trello Sprints" class="ctf-gallery-img">
-                            <div class="gallery-caption">Backlog Scrum</div>
-                        </div>
-                        <!-- Extra -->
-                        <div class="gallery-item glass" data-category="plugins">
-                            <img src="Images/CTF/Webhook.png" alt="Notifications Discord" class="ctf-gallery-img">
-                            <div class="gallery-caption">Webhook Discord</div>
-                        </div>
-                    </div>
-                </section>
-
-                <div class="hero-actions flex-center section">
-                    <a href="work.html" class="btn primary">← Retour au portfolio</a>
-                    <a href="https://ctf-eq2.yggame.fr/" target="_blank" rel="noopener noreferrer" class="btn ghost"
-                        style="display:flex; align-items:center; gap:0.5rem;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10" />
-                            <circle cx="12" cy="12" r="6" />
-                            <circle cx="12" cy="12" r="2" />
-                        </svg>
-                        Voir le CTF live
-                    </a>
-                </div>
-            </div>
-        </main>
-
-        <!-- LIGHTBOX -->
-        <div id="ctfLightbox" class="ctf-lightbox">
-            <span class="ctf-lightbox-close">&times;</span>
-            <img class="ctf-lightbox-content" id="ctfLightboxImg">
-            <div id="ctfLightboxCaption" class="ctf-lightbox-caption"></div>
-        </div>
-
-        <footer class="site-footer">
-            <div class="container footer-inner text-center">
-                <p>© 2026 Nathan Dabonneville — Portfolio</p>
-            </div>
-        </footer>
-    </div>
-
-    <button class="scroll-top">↑</button>
-    <script src="main.js"></script>
-
-    <!-- INLINE PAGE LOGIC -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Lightbox
-            const lb = document.getElementById('ctfLightbox');
-            const lbImg = document.getElementById('ctfLightboxImg');
-            const lbCap = document.getElementById('ctfLightboxCaption');
-            const close = document.querySelector('.ctf-lightbox-close');
-
-            document.querySelectorAll('.ctf-gallery-img').forEach(img => {
-                img.onclick = () => {
-                    lb.style.display = "block";
-                    lbImg.src = img.src;
-                    lbCap.innerHTML = img.alt;
-                }
-            });
-
-            const closeLb = () => lb.style.display = "none";
-            close.onclick = closeLb;
-            lb.onclick = (e) => { if (e.target === lb) closeLb(); }
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
-
-            // Filters
-            const btns = document.querySelectorAll('.filter-button');
-            const items = document.querySelectorAll('.gallery-item');
-
-            btns.forEach(btn => {
-                btn.onclick = () => {
-                    btns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    const filter = btn.dataset.filter;
-                    items.forEach(item => {
-                        if (filter === 'all' || item.dataset.category === filter) {
-                            item.style.display = 'block';
-                        } else {
-                            item.style.display = 'none';
-                        }
-                    });
-                }
-            });
-        });
-    </script>
+</div>
+</div>
+</section>
+<section class="ctf-glass-card reveal">
+<h2>Compétences BUT</h2>
+<table class="ctf-skill-matrix">
+<thead>
+<tr>
+<th>Compétence</th>
+<th>Actions réalisées</th>
+<th>Preuve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="ctf-skill-tag">C3</span> Administration &amp; déploiement</td>
+<td>VPS Debian, Docker Compose, Portainer, reverse proxy Nginx, filtrage réseau.</td>
+<td><a href="#preuves">Voir les captures</a></td>
+</tr>
+<tr>
+<td><span class="ctf-skill-tag">C1</span> Développement / intégration</td>
+<td>adaptations plugins Python, intégration UI, correctifs CSS/templates.</td>
+<td><a href="#preuves">Voir Rendu Final</a></td>
+</tr>
+<tr>
+<td><span class="ctf-skill-tag">C5</span> Gestion de projet</td>
+<td>sprints, backlogs, priorisation, préparation de la présentation finale.</td>
+<td><a href="#preuves">Voir Trello</a></td>
+</tr>
+<tr>
+<td><span class="ctf-skill-tag">C6</span> Collaboration</td>
+<td>organisation d’équipe, suivi quotidien, versioning GitLab, entraide technique.</td>
+<td><a href="#preuves">Voir Historique</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="ctf-gallery-section reveal" id="preuves">
+<h2 class="section-title text-center">En images</h2>
+<div class="filter-bar flex-center">
+<button class="filter-button active" data-filter="all">Tous</button>
+<button class="filter-button" data-filter="ui">Interface</button>
+<button class="filter-button" data-filter="infra">Infrastructure</button>
+<button class="filter-button" data-filter="plugins">Plugins</button>
+<button class="filter-button" data-filter="gestion">Gestion</button>
+</div>
+<div class="ctf-gallery-grid" id="ctfGallery">
+<!-- UI -->
+<div class="gallery-item glass" data-category="ui">
+<img alt="Accueil Case 404" class="ctf-gallery-img" loading="lazy" src="Images/CTF/ctfHome.png"/>
+<div class="gallery-caption">Interface Home</div>
+</div>
+<div class="gallery-item glass" data-category="ui">
+<img alt="Page challenges" class="ctf-gallery-img" loading="lazy" src="Images/CTF/ctfEnquetes.png"/>
+<div class="gallery-caption">Challenges</div>
+</div>
+<!-- Infra -->
+<div class="gallery-item glass" data-category="infra">
+<img alt="Dashboard Portainer" class="ctf-gallery-img" loading="lazy" src="Images/CTF/Portainer.png"/>
+<div class="gallery-caption">Portainer</div>
+</div>
+<!-- Plugins -->
+<div class="gallery-item glass" data-category="plugins">
+<img alt="QCM Create Plugin" class="ctf-gallery-img" loading="lazy" src="Images/CTF/QCMAdmin.png"/>
+<div class="gallery-caption">Création Défi QCM Admin</div>
+</div>
+<div class="gallery-item glass" data-category="plugins">
+<img alt="QCM InGame" class="ctf-gallery-img" loading="lazy" src="Images/CTF/QCMExemple.png"/>
+<div class="gallery-caption">Exemple Défi QCM</div>
+</div>
+<div class="gallery-item glass" data-category="plugins">
+<img alt="Création Défi Multi-flags Admin" class="ctf-gallery-img" loading="lazy" src="Images/CTF/multiExemple.png"/>
+<div class="gallery-caption">Création défi multi-étapes</div>
+</div>
+<div class="gallery-item glass" data-category="plugins">
+<img alt="Exemple Défi Multi-flags" class="ctf-gallery-img" loading="lazy" src="Images/CTF/multiAdmin.png"/>
+<div class="gallery-caption">Exemple défi multi-étapes</div>
+</div>
+<!-- Gestion -->
+<div class="gallery-item glass" data-category="gestion">
+<img alt="Tableau Trello Sprints" class="ctf-gallery-img" loading="lazy" src="Images/CTF/Trello.png"/>
+<div class="gallery-caption">Backlog Scrum</div>
+</div>
+<!-- Extra -->
+<div class="gallery-item glass" data-category="plugins">
+<img alt="Notifications Discord" class="ctf-gallery-img" loading="lazy" src="Images/CTF/Webhook.png"/>
+<div class="gallery-caption">Webhook Discord</div>
+</div>
+</div>
+</section><a class="next" href="project-code-game-jam.html"><div class="edition micro">Projet suivant</div>Code Game Jam <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="about.html">À propos</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="orbites-ui.js?v=lang2"></script>
+<script src="orbites-projets.js?v=lang2"></script>
 </body>
-
 </html>

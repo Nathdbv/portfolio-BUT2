@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="../Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Case 404 — Nathan Dabonneville</title>
+<link rel="stylesheet" href="../orbites-base.css?v=lang2">
+<link rel="stylesheet" href="../orbites.css?v=motion2">
+<link rel="stylesheet" href="../orbites-projets.css?v=4">
+<meta name="description" content="A capture-the-flag platform for Yggame, with 30 challenges to solve as a team in isolated environments.">
+<link rel="alternate" hreflang="fr" href="../project-ctf-case-404.html">
+<link rel="alternate" hreflang="en" href="project-ctf-case-404.html">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main id="main">
+<section class="hero" id="accueil">
+<header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Language: English"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="../project-ctf-case-404.html" hreflang="fr" lang="fr"><span>FR</span>Français</a></li><li><a href="project-ctf-case-404.html" hreflang="en" lang="en" aria-current="true"><span>EN</span>English</a></li></ul>
+  </div>
+  <nav id="nav"><a href="index.html">Home</a><a href="work.html" aria-current="page">Projects</a><a href="competences.html">Skills</a><a href="about.html">About</a></nav>
+  <a href="#contact" class="pill">Get in touch <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+<div class="opening ctf-case-404">
+<div class="summary"><a href="work.html" class="edition micro">Project 04 / 06</a>
+<h1>Case 404</h1><p>A capture-the-flag platform for Yggame, with 30 challenges to solve as a team in isolated environments.</p>
+<div class="actions"><a class="pill primary" href="https://ctf-eq2.yggame.fr/" target="_blank" rel="noopener">See the platform ↗</a><a class="pill" href="#recit">The project ↓</a></div></div>
+<div class="planet-print"><div class="print"><img src="../Images/CTF/ctfHome.png" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
+</div><div class="folio micro"><span>Cybersecurity / SAÉ 3.01 team project</span><a href="#preuves">In pictures ↓</a></div></section>
+<div class="reading" id="recit"><section class="context"><div><p class="ctf-hero-pitch">
+                            Design and production rollout of a CTF platform for the Yggame association: deployment on a Debian VPS, challenge isolation with Docker containers, hardening with an Nginx reverse proxy and CTFd plugin integration.
+                        </p></div><div class="ctf-id-card">
+<div class="ctf-id-grid">
+<div class="ctf-id-item">
+<h4>Client</h4>
+<p>Yggame association</p>
+</div>
+<div class="ctf-id-item">
+<h4>Deliverable</h4>
+<p>Platform &amp; challenges</p>
+</div>
+<div class="ctf-id-item">
+<h4>Teamwork</h4>
+<p>4 people (Scrum)</p>
+</div>
+<div class="ctf-id-item">
+<h4>Status</h4>
+<p>5 sprints + delivery</p>
+</div>
+<div class="ctf-id-item">
+<h4>Core stack</h4>
+<p>CTFd • Python • Docker • Nginx</p>
+</div>
+<div class="ctf-id-item">
+<h4>Technical grade</h4>
+<p>19.5 / 20</p>
+</div>
+</div>
+</div></section><section class="ctf-bento-stats reveal">
+<div class="ctf-stat-box">
+<span class="ctf-stat-value">CTFd</span>
+<span class="ctf-stat-label">Platform online</span>
+</div>
+<div class="ctf-stat-box">
+<span class="ctf-stat-value">Docker</span>
+<span class="ctf-stat-label">Per-team isolation</span>
+</div>
+<div class="ctf-stat-box">
+<span class="ctf-stat-value">Nginx</span>
+<span class="ctf-stat-label">Secured proxy</span>
+</div>
+<div class="ctf-stat-box">
+<span class="ctf-stat-value">30</span>
+<span class="ctf-stat-label">Challenges deployed</span>
+</div>
+</section>
+<section class="ctf-section-grid reveal">
+<article class="ctf-glass-card">
+<h2>Context &amp; mission</h2>
+<p>As part of the SAE 3.01 team project, we answered a real client need: a stable, usable CTF platform able to host participants in parallel while keeping challenge environments reliably separated.</p>
+<p><strong>Project setting:</strong> The project ran over <strong>5 weeks</strong> (5 Scrum sprints) within a <strong>team of 4 students</strong>.</p>
+<p>The goal was to start from a Debian VPS and a CTFd base and end up with a complete environment: orchestrated deployment, monitoring, access hardening (IPv4 allow-list) and functional integration (plugins, theme, user experience).</p>
+</article>
+<article class="ctf-glass-card">
+<h2>My role</h2>
+<ul class="mini-list">
+<li><strong>Infrastructure &amp; deployment:</strong> Docker orchestration (global compose), persistent volumes, setup and monitoring with Portainer.</li>
+<li><strong>Network security:</strong> configuring an Nginx reverse proxy and restricting access with an IPv4 allow-list.</li>
+<li><strong>CTFd plugins:</strong> integrating and adapting Python plugins (custom roles, multi-flag challenges, quizzes, flash challenges, announcements, Discord webhook).</li>
+<li><strong>UI / UX:</strong> integrating and tuning the “Case 404” theme, with targeted fixes when some plugins clashed with the styling.</li>
+</ul>
+</article>
+</section>
+<section class="ctf-glass-card reveal">
+<div class="grid-2">
+<div>
+<h3>Docker ecosystem &amp; security</h3>
+<p>Each challenge (Web, Forensics, OSINT, etc.) is isolated in its own container to limit impact and prevent any leak between challenges or to the host. Docker Compose handles orchestration and Portainer handles monitoring.</p>
+<ul class="mini-list">
+<li>Orchestration with <strong>Docker Compose</strong></li>
+<li>Process isolation and control</li>
+<li>Access filtering with <strong>Nginx (allow-list IPv4)</strong></li>
+<li>Controlled persistence with Docker volumes</li>
+</ul>
+</div>
+<div class="code-block-wrapper">
+<p class="code-label">nginx / allow-list.conf</p>
+<pre class="glass-code"><code># Filtrage des accès
+allow 192.168.x.x; # Jury
+allow 10.x.x.x;    # Equipe Dev
+deny all;          # Zero Trust</code></pre>
+</div>
+</div>
+</section>
+<section class="ctf-section-grid reveal">
+<article class="ctf-glass-card">
+<h3>Challenges &amp; themes</h3>
+<p>The platform ships 30 ready challenges across several categories for a varied, consistent progression:</p>
+<div class="skill-pill-stack">
+<span class="fact">Special investigations</span>
+<span class="fact">Phone</span>
+<span class="fact">Forensics</span>
+<span class="fact">Cryptography</span>
+<span class="fact">OSINT</span>
+<span class="fact">Steganography</span>
+<span class="fact">Application</span>
+<span class="fact">Web</span>
+<span class="fact">Shell</span>
+</div>
+<p class="note"><em>Note: detailed challenge titles and contents aren’t shown here, to avoid spoilers and keep the event secure.</em></p>
+</article>
+<article class="ctf-glass-card">
+<h3>Collaboration &amp; organisation</h3>
+<p>The project ran in 5 sprints, with backlog and sprint management in Trello, versioning and documentation on GitLab, and regular check-ins on Discord (dailies). The Scrum Master role rotated each sprint to keep the team engaged and share responsibility.</p>
+<div class="stats-bar">
+<span class="fact">Trello</span>
+<span class="fact">GitLab</span>
+<span class="fact">Discord</span>
+</div>
+</article>
+</section>
+<section class="ctf-glass-card reveal">
+<h3>Key challenge</h3>
+<p>One blocker was integrating the quiz plugin: some theme styles clashed with the plugin’s UI (CSS collisions).</p>
+<div class="grid-3">
+<div>
+<h4>Diagnosis</h4>
+<p>Finding the problematic selectors with DevTools</p>
+</div>
+<div>
+<h4>Fix</h4>
+<p>Targeted CSS adjustments + template changes to isolate the styles</p>
+</div>
+<div>
+<h4>
+                                Validation</h4>
+<p>Regression tests on the theme and the other plugins
+                            </p>
+</div>
+</div>
+</section>
+<section class="ctf-glass-card reveal">
+<h2>Degree skills</h2>
+<table class="ctf-skill-matrix">
+<thead>
+<tr>
+<th>Skill</th>
+<th>What I did</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="ctf-skill-tag">C3</span> Administration &amp; deployment</td>
+<td>Debian VPS, Docker Compose, Portainer, Nginx reverse proxy, network filtering.</td>
+<td><a href="#preuves">See screenshots</a></td>
+</tr>
+<tr>
+<td><span class="ctf-skill-tag">C1</span> Development / integration</td>
+<td>Python plugin adaptations, UI integration, CSS/template fixes.</td>
+<td><a href="#preuves">See final result</a></td>
+</tr>
+<tr>
+<td><span class="ctf-skill-tag">C5</span> Project management</td>
+<td>sprints, backlogs, prioritisation, preparing the final presentation.</td>
+<td><a href="#preuves">See Trello</a></td>
+</tr>
+<tr>
+<td><span class="ctf-skill-tag">C6</span> Collaboration</td>
+<td>team organisation, daily check-ins, GitLab versioning, mutual technical help.</td>
+<td><a href="#preuves">See history</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="ctf-gallery-section reveal" id="preuves">
+<h2 class="section-title text-center">In pictures</h2>
+<div class="filter-bar flex-center">
+<button class="filter-button active" data-filter="all">All</button>
+<button class="filter-button" data-filter="ui">Interface</button>
+<button class="filter-button" data-filter="infra">Infrastructure</button>
+<button class="filter-button" data-filter="plugins">Plugins</button>
+<button class="filter-button" data-filter="gestion">Management</button>
+</div>
+<div class="ctf-gallery-grid" id="ctfGallery">
+<!-- UI -->
+<div class="gallery-item glass" data-category="ui">
+<img alt="Case 404 home" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/ctfHome.png"/>
+<div class="gallery-caption">Home screen</div>
+</div>
+<div class="gallery-item glass" data-category="ui">
+<img alt="Challenges page" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/ctfEnquetes.png"/>
+<div class="gallery-caption">Challenges</div>
+</div>
+<!-- Infra -->
+<div class="gallery-item glass" data-category="infra">
+<img alt="Dashboard Portainer" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/Portainer.png"/>
+<div class="gallery-caption">Portainer</div>
+</div>
+<!-- Plugins -->
+<div class="gallery-item glass" data-category="plugins">
+<img alt="Quiz creation plugin" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/QCMAdmin.png"/>
+<div class="gallery-caption">Creating a quiz challenge (admin)</div>
+</div>
+<div class="gallery-item glass" data-category="plugins">
+<img alt="Quiz in game" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/QCMExemple.png"/>
+<div class="gallery-caption">Quiz challenge example</div>
+</div>
+<div class="gallery-item glass" data-category="plugins">
+<img alt="Creating a multi-flag challenge (admin)" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/multiExemple.png"/>
+<div class="gallery-caption">Creating a multi-step challenge</div>
+</div>
+<div class="gallery-item glass" data-category="plugins">
+<img alt="Multi-flag challenge example" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/multiAdmin.png"/>
+<div class="gallery-caption">Multi-step challenge example</div>
+</div>
+<!-- Gestion -->
+<div class="gallery-item glass" data-category="gestion">
+<img alt="Trello sprint board" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/Trello.png"/>
+<div class="gallery-caption">Backlog Scrum</div>
+</div>
+<!-- Extra -->
+<div class="gallery-item glass" data-category="plugins">
+<img alt="Notifications Discord" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/Webhook.png"/>
+<div class="gallery-caption">Webhook Discord</div>
+</div>
+</div>
+</section><a class="next" href="project-code-game-jam.html"><div class="edition micro">Next project</div>Code Game Jam <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>Let’s talk<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">Email me <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copy address</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="about.html">About</a><a href="../apprentissage.html">Work-study (FR)</a><a href="#accueil">Back to top ↑</a></footer>
+<script src="../orbites-ui.js?v=lang2"></script>
+<script src="../orbites-projets.js?v=lang2"></script>
+</body>
+</html>

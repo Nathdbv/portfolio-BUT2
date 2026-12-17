@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="../Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>NoFlyer — Nathan Dabonneville</title>
+<link rel="stylesheet" href="../orbites-base.css?v=lang2">
+<link rel="stylesheet" href="../orbites.css?v=motion2">
+<link rel="stylesheet" href="../orbites-projets.css?v=4">
+<meta name="description" content="A digital welcome guide for holiday rentals and small hotels, opened from a simple QR code.">
+<link rel="alternate" hreflang="fr" href="../project-noflyer.html">
+<link rel="alternate" hreflang="en" href="project-noflyer.html">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main id="main">
+<section class="hero" id="accueil">
+<header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Language: English"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="../project-noflyer.html" hreflang="fr" lang="fr"><span>FR</span>Français</a></li><li><a href="project-noflyer.html" hreflang="en" lang="en" aria-current="true"><span>EN</span>English</a></li></ul>
+  </div>
+  <nav id="nav"><a href="index.html">Home</a><a href="work.html" aria-current="page">Projects</a><a href="competences.html">Skills</a><a href="about.html">About</a></nav>
+  <a href="#contact" class="pill">Get in touch <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+<div class="opening noflyer">
+<div class="summary"><a href="work.html" class="edition micro">Project 02 / 06</a>
+<h1>NoFlyer</h1><p>A digital welcome guide for holiday rentals and small hotels, opened from a simple QR code.</p>
+<div class="actions"><a class="pill primary" href="#recit">The project ↓</a></div></div>
+<div class="planet-print"><div class="print"><img src="../Images/noflyer/page-voyageur.webp" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
+</div><div class="folio micro"><span>SaaS / Personal project</span><a href="#preuves">In pictures ↓</a></div></section>
+<div class="reading" id="recit"><section class="context"><div><div class="hero-subtitle mx-auto">
+<p>
+                NoFlyer is a <strong>B2B SaaS</strong> for short-term rental owners, property managers and, since November 2026, <strong>small hotels</strong>. The owner creates a welcome page for the property or for each room; guests open it by scanning a <strong>QR code</strong> : practical information, house rules, Wi-Fi, local tips and an <strong>AI assistant</strong> that answers only from the property’s public information.
+              </p>
+<p>
+                The project is currently in a <strong>pilot phase</strong> with a first partner hotel: it isn’t on sale yet (online payment not enabled).
+              </p>
+</div><div class="stats-bar reveal flex-center">
+<span class="fact">Solo project</span>
+<span class="fact">TypeScript • Next.js • Fastify</span>
+<span class="fact">PostgreSQL • Prisma • Redis</span>
+<span class="fact">Docker • CI GitHub Actions</span>
+<span class="fact highlight">In pilot — v0.3.0</span>
+</div></div><aside class="overview-sidebar display-flex-col">
+<div class="sidebar-block bento-card glass">
+<h3>Project context</h3>
+<p><strong>Type:</strong> personal project, outside my studies.</p>
+<p><strong>Duration:</strong> since May 2026 (about 7 months), alongside my work-study.</p>
+<p><strong>Team:</strong> solo (design, development, deployment, operations).</p>
+<p><strong>Constraints:</strong> guests’ personal data (GDPR), a Wi-Fi password to protect, AI costs to keep under control, and a single developer maintaining everything.</p>
+</div>
+</aside></section>
+<div class="container project-detail-grid">
+<article class="project-detail-card glass reveal">
+<h2>My role</h2>
+<p>I carried the project alone, from idea to production:</p>
+<ul class="mini-list">
+<li><strong>Product:</strong> defining needs, prioritising features and scoping the pilot.</li>
+<li><strong>Architecture:</strong> a monorepo with four web apps (guest, owner, admin, marketing site) and two separate APIs (public and private).</li>
+<li><strong>Development:</strong> Next.js front end, Fastify back end, PostgreSQL with Prisma, Stripe payments (test mode), AI assistant.</li>
+<li><strong>Operations:</strong> deployment on a VPS, backups, monitoring and fixes.</li>
+</ul>
+<p>I use AI coding assistants (Claude Code in particular). I set the project rules, review the changes and remain responsible for technical choices and deployments.</p>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Ways of working</h2>
+<ul class="mini-list">
+<li><strong>Ticket tracking:</strong> every change goes through an issue and then a pull request on GitHub (over 1,200 commits since May 2026).</li>
+<li><strong>Tests and CI:</strong> around 360 automated test files, plus end-to-end tests with Playwright; GitHub Actions CI checks every pull request (tests, lint, secret scanning).</li>
+<li><strong>Three environments:</strong> development, staging and production, each deployed from a specific version, with rollback available.</li>
+<li><strong>Documentation:</strong> project status, decisions and runbooks written in the repository.</li>
+</ul>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Challenges and choices</h2>
+<ul class="mini-list">
+<li><strong>Separating public from private:</strong> the public API only returns data a guest may see; the Wi-Fi password only appears after an explicit action.</li>
+<li><strong>Keeping the AI in bounds:</strong> the assistant only sees the property’s public context, with per-visitor message limits and a capped daily budget.</li>
+<li><strong>Evolving without breaking:</strong> adding hotel mode (rooms, one QR code per room) changed the data model of an application already in production.</li>
+<li><strong>Security:</strong> authentication with token rotation, roles (owner, admin), validation of every input, and a log of sensitive actions.</li>
+</ul>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Results and takeaways</h2>
+<p>The application is live in production (version <strong>v0.3.0</strong>, December 2026) and in a pilot phase with a first hotel. Guest pages are available in five languages (French, English, Spanish, German, Italian).</p>
+<p>What’s left before a commercial launch: enabling real payments, final legal review and feedback from the pilot.</p>
+<p>This project taught me that a product is more than code: you also have to think about users, the legal framework, costs, backups and long-term maintenance.</p>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Skills involved (third year, IAMSI track)</h2>
+<ul class="mini-list">
+<li><strong>Build — AC31.01</strong> Choosing and implementing suitable architectures: monorepo, separate public and private APIs, route → controller → service → repository layering.</li>
+<li><strong>Build — AC31.02</strong> Evolving an existing application: adding hotel mode and new languages to an application in production.</li>
+<li><strong>Build — AC31.03</strong> Integrating solutions into a production environment: staging and production on a VPS, versioned deployments, backups and rollback.</li>
+<li><strong>Lead — AC35.01</strong> Assessing a project’s economic, social and technological impact: capped AI budget, subscription model, GDPR compliance.</li>
+</ul>
+</article>
+</div><section id="preuves"><h2>In pictures</h2><div class="hero-media-stack reveal noflyer-gallery">
+<figure>
+<img alt="NoFlyer guest page on a phone: Wi-Fi, check-in and check-out times, amenities, rules and the assistant button" class="large-project-img" loading="lazy" src="../Images/noflyer/page-voyageur.webp"/>
+<figcaption class="text-center">
+                Image 1 — Guest page on a phone (demo property). This is what guests see after scanning the QR code: the essentials of their stay at a glance, then the details in tabs. The Wi-Fi password stays hidden until the guest asks to show it; the blue bubble opens the AI assistant.
+              </figcaption>
+</figure>
+<figure>
+<img alt="NoFlyer AI assistant answering a check-in question in French, then in Spanish" class="large-project-img" loading="lazy" src="../Images/noflyer/assistant-ia.png"/>
+<figcaption class="text-center">
+                Image 2 — The property’s AI assistant. It answers only from the public information entered by the owner (here, self check-in) and follows the guest’s language: the second question, asked in Spanish, gets an answer in Spanish. Quick buttons (Summary, Arrival, Wi-Fi, Help) save typing.
+              </figcaption>
+</figure>
+<figure>
+<img alt="NoFlyer owner dashboard: to-do items, scans over the last 7 days and most viewed property" class="large-project-img" loading="lazy" src="../Images/noflyer/dashboard-proprietaire.png?v=2"/>
+<figcaption class="text-center">
+                Image 3 — Owner dashboard (demo account). It first shows what’s left to do, then QR code scans over 7 days and the most viewed property, so owners can see whether their pages are actually used.
+              </figcaption>
+</figure>
+</div></section><a class="next" href="project-annuaire-symfony.html"><div class="edition micro">Next project</div>Symfony Directory <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>Let’s talk<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">Email me <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copy address</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="about.html">About</a><a href="../apprentissage.html">Work-study (FR)</a><a href="#accueil">Back to top ↑</a></footer>
+<script src="../orbites-ui.js?v=lang2"></script>
+<script src="../orbites-projets.js?v=lang2"></script>
+</body>
+</html>

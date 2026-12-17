@@ -1,227 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8" />
-  <title>Nathan Dabonneville - Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Portfolio de Nathan Dabonneville - Développeur Informatique BUT2." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="shortcut icon" href="#" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Nathan Dabonneville — Développeur web & logiciel</title>
+<link rel="stylesheet" href="orbites-base.css?v=lang2">
+<link rel="stylesheet" href="orbites.css?v=motion2">
+<link rel="alternate" hreflang="fr" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
 </head>
-
-<body class="theme-dark page-home">
-  <a href="#main" class="skip-link">Passer au contenu</a>
-
-  <div class="page-wrapper">
-    <!-- Deep Glow Orbs -->
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-
-    <header class="site-header glass">
-      <div class="container header-inner">
-        <a href="index.html" class="logo">
-          <span class="logo-mark">P</span>
-          <span class="logo-text">Portfolio</span>
-        </a>
-
-        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-
-        <nav class="site-nav" aria-label="Navigation principale">
-          <ul>
-            <li><a href="index.html" class="nav-link active">Accueil</a></li>
-            <li><a href="about.html" class="nav-link">À propos</a></li>
-            <li><a href="apprentissage.html" class="nav-link">Apprentissage</a></li>
-            <li><a href="work.html" class="nav-link">Projets</a></li>
-            <li><a href="competences.html" class="nav-link">Compétences</a></li>
-            <li><a href="contact.html" class="nav-link">Contact</a></li>
-          </ul>
-        </nav>
-
-        <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
-          <span class="theme-toggle-icon"></span>
-        </button>
-      </div>
-    </header>
-
-    <main id="main">
-      <!-- HERO DENSE -->
-      <section class="section hero home-hero-dense">
-        <div class="container hero-grid" style="gap: 2.5rem;">
-          <div class="hero-text">
-            <h1 class="hero-title reveal" style="margin-bottom: 1rem;">
-              Je développe des <br /><span class="accent-gradient">expériences interactives</span><br />
-              avec un vrai souci du "feeling".
-            </h1>
-            <p class="hero-subtitle reveal" style="margin-bottom: 2rem; max-width: 600px;">
-              Développeur BUT2 Informatique : de l'intégration web propre au prototypage Unity,
-              en passant par l'analyse technique.
-            </p>
-            <div class="hero-actions reveal" style="margin-bottom: 0;">
-              <a href="work.html" class="btn primary">Voir mes projets</a>
-              <a href="about.html" class="btn ghost">À propos</a>
-            </div>
-
-            <div class="home-hero-mini-info reveal">
-              <span>Montpellier & alentours</span>
-              <span>BUT2 Info</span>
-              <span>Anglais B2 Cambridge</span>
-            </div>
-          </div>
-
-          <div class="hero-panel reveal">
-            <div class="home-cards-stack">
-              <!-- Card 1: Repères -->
-              <div class="glass home-mini-card">
-                <h2>Repères</h2>
-                <div class="home-reperes-mini-grid">
-                  <div class="home-reperes-item">
-                    <p>BUT Informatique — 2e année</p>
-                  </div>
-                  <div class="home-reperes-item">
-                    <p>Anglais B2 — Certifié Cambridge</p>
-                  </div>
-                  <div class="home-reperes-item">
-                    <p>Stack : Web • Java • Unity • Python</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 2: Alternance -->
-              <div class="glass home-mini-card">
-                <h3>Alternance</h3>
-                <p>Disponible dès le Semestre 4. </p>
-                <p>Immersion à 100% en entreprise à partir du 13 avril.</p>
-                <a href="contact.html" class="btn ghost full-width"
-                  style="margin-top: 1rem; min-height: 40px; font-size: 0.85rem; justify-content: center;">Me
-                  contacter</a>
-              </div>
-            </div>
-          </div>
-        </div>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main>
+<section class="hero" id="accueil">
+ <div class="art" aria-hidden="true">
+  <canvas></canvas>
+  <svg class="orbit" viewBox="-400 -125 800 250">
+   <g class="stars">
+    <use href="#flare" x="-221" y="-226" width="21" height="21"/>
+    <use href="#flare" x="-195" y="-230" width="8" height="8"/>
+    <use href="#flare" x="146" y="218" width="16" height="16"/>
+    <circle cx="-302" cy="-132" r="1.5" fill="currentColor"/>
+    <circle cx="92" cy="272" r="1.2" fill="currentColor"/>
+   </g>
+   <path opacity=".55" d="M-202 -107C-590 -41 -347 119 0 119S590 -41 202 -107"/>
+   <path fill="currentColor" stroke="none" d="M-323 42Q-322 64 -302 65Q-322 66 -323 88Q-324 66 -344 65Q-324 64 -323 42"/>
+   <circle cx="291" cy="-87" r="4" fill="currentColor"/>
+  </svg>
+ </div>
+ <header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Langue : français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="index.html" hreflang="fr" lang="fr" aria-current="true"><span>FR</span>Français</a></li><li><a href="en/index.html" hreflang="en" lang="en"><span>EN</span>English</a></li></ul>
   </div>
-  </section>
-
-  <!-- MARQUEE (Awwwards Style Infinite Scroll) -->
-  <section class="marquee-container">
-    <div class="marquee-content">
-      <span>Développeur BUT2 Informatique</span>
-      <span>•</span>
-      <span>Recherche Alternance Septembre 2025</span>
-      <span>•</span>
-      <span>Dev Fullstack</span>
-      <span>•</span>
-      <span>C# & Unity</span>
-      <span>•</span>
-      <span>PHP & SQL</span>
-      <span>•</span>
-      <span>Développeur BUT2 Informatique</span>
-      <span>•</span>
-      <span>Recherche Alternance Septembre 2025</span>
-      <span>•</span>
-      <span>Dev Fullstack</span>
-      <span>•</span>
-      <span>C# & Unity</span>
-      <span>•</span>
-      <span>PHP & SQL</span>
-      <span>•</span>
-    </div>
-  </section>
-
-  <!-- DÉCOUVRIR MES RÉALISATIONS (Glass Bar) -->
-  <section class="section home-section-dense">
-    <div class="container">
-      <div class="glass home-discovery-bar reveal">
-        <div class="text-side">
-          <p>
-            Retrouvez mes projets (IUT, <strong>Code Game Jam 2025</strong>, prototypes) avec analyse du contexte et
-            des compétences développées.
-          </p>
-        </div>
-        <div class="btn-group">
-          <a href="work.html" class="btn primary">Voir toutes mes réalisations</a>
-          <a href="about.html" class="btn ghost">En savoir plus sur moi</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPÉTENCES -->
-  <section class="section home-section-dense">
-    <div class="container section-header" style="margin-bottom: 2.5rem;">
-      <h2 class="section-title reveal" style="margin-bottom: 0.5rem;">Ce que je sais faire</h2>
-    </div>
-
-    <div class="container home-skills-grid-dense">
-      <div class="skill-card glass reveal home-skill-card-dense">
-        <h3>Gestion & Organisation</h3>
-        <p>
-          Coordonner le travail d'équipe, prioriser les tâches techniques
-          et assurer la fluidité des itérations.
-        </p>
-        <ul class="mini-list" style="margin-top: 1rem;">
-          <li>Git / GitHub (versioning)</li>
-          <li>Méthodes agiles</li>
-        </ul>
-      </div>
-
-      <div class="skill-card glass reveal home-skill-card-dense">
-        <h3>Prototypage & Expérience</h3>
-        <p>
-          Donner vie à des idées rapidement via des prototypes jouables
-          soignant le "game feel" et l'ergonomie.
-        </p>
-        <ul class="mini-list" style="margin-top: 1rem;">
-          <li>Intégration Unity & C#</li>
-          <li>UI/UX Design</li>
-        </ul>
-      </div>
-
-      <div class="skill-card glass reveal home-skill-card-dense">
-        <h3>Développement Web & Logiciel</h3>
-        <p>
-          Construire des solutions robustes, de la base de données relationnelle
-          à l'interface interactive.
-        </p>
-        <ul class="mini-list" style="margin-top: 1rem;">
-          <li>Front-end (HTML/CSS)</li>
-          <li>Back-end (PHP/SQL/Java)</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- CALL TO ACTION -->
-  <section class="section home-section-dense">
-    <div class="container cta-box glass reveal" style="padding: 2.5rem;">
-      <div style="flex: 1;">
-        <h2 style="margin-bottom: 0.5rem;">Envie de collaborer ?</h2>
-        <p style="margin-bottom: 0;">
-          Je suis à la recherche d'une alternance pour mettre mes compétences
-          au service de vos projets.
-        </p>
-      </div>
-      <div class="cta-actions" style="margin-top: 0;">
-        <a href="contact.html" class="btn primary">Me contacter</a>
-      </div>
-    </div>
-  </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner text-center">
-      <p>© 2026 Nathan Dabonneville — Portfolio</p>
-    </div>
-  </footer>
+  <nav id="nav"><a href="#accueil" aria-current="page">Accueil</a><a href="work.html">Projets</a><a href="competences.html">Compétences</a><a href="about.html">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+ <div class="intro">
+  <div class="edition micro">Portfolio &nbsp;/&nbsp; 2026</div>
+  <h1>Nathan<br>Dabonneville</h1>
+  <p class="role">Développeur web &amp; logiciel</p>
+  <p class="bio">Étudiant en BUT3 Informatique, en alternance à l’AMDM.</p>
+  <div class="actions">
+   <a class="pill primary" href="#projets">Voir mes projets <svg style="transform:rotate(45deg)"><use href="#arrow"/></svg></a>
+   <a class="cv" href="Ressources/CV/CV_Nathan_Dabonneville.pdf" download>Mon CV <svg viewBox="0 0 24 24"><path d="M12 2V16M6 10l6 6 6-6M3 15v6h18v-6"/></svg></a>
   </div>
-
-  <button class="scroll-top" aria-label="Retour en haut">
-    ↑
-  </button>
-
-  <script src="main.js" defer></script>
+ </div>
+ <div class="bottom row">
+  <div class="location micro"><svg viewBox="0 0 24 24" stroke="currentColor" style="stroke-width:1.2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg>Montpellier, France</div>
+  <a class="scroll micro" href="#projets">Défiler <svg><use href="#arrow"/></svg></a>
+ </div>
+</section>
+<section class="projects" id="projets" aria-labelledby="selection">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Sélection &nbsp;/&nbsp; 2025 – 2026</div>
+ <div class="row heading">
+  <h2 id="selection">Projets phares</h2>
+  <a class="pill" href="work.html">Tous les projets <svg><use href="#arrow"/></svg></a>
+ </div>
+ <article class="feature" aria-label="Memory Layer">
+  <div class="scenes">
+   <img loading="lazy" src="Images/memory-layer/chapelle-brume.webp" alt="La chapelle dans la brume" class="shown">
+   <img loading="lazy" src="Images/memory-layer/foret-riviere.webp" alt="La rivière dans la forêt" aria-hidden="true">
+   <img loading="lazy" src="Images/memory-layer/foret-tableau.webp" alt="Le tableau au milieu des arbres" aria-hidden="true">
+  </div>
+  <div class="micro index">01 <b>/</b> Jeu vidéo</div>
+  <div class="story">
+   <p class="award"><svg viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></svg>2ᵉ sur 24 équipes · Crazy Game Jam 2026</p>
+   <h3>Memory Layer</h3>
+   <p>Dans ce jeu d’exploration, les souvenirs prennent forme au fil des lieux traversés. J’ai travaillé sur les décors 3D, les cinématiques et la musique originale.</p>
+   <a class="pill primary" href="project-memory-layer.html">Découvrir le projet <svg><use href="#arrow"/></svg></a>
+  </div>
+  <div class="gallery">
+   <span class="caption">La chapelle</span>
+   <span class="micro" aria-live="polite" aria-atomic="true">01 / 03</span>
+   <button aria-label="Scène précédente"><svg><use href="#arrow"/></svg></button>
+   <button aria-label="Scène suivante"><svg><use href="#arrow"/></svg></button>
+  </div>
+ </article>
+ <div class="pair">
+  <a href="project-noflyer.html">
+   <div class="poster stay">
+    <div class="micro index">02 <b>/</b> SaaS</div>
+    <svg class="ribbon" viewBox="0 0 600 400" aria-hidden="true">
+     <path d="M-70 207 Q-31 468 253 309 T684 -39"/>
+     <path d="M-99 210 Q-22 498 263 330 T694 -4"/>
+     <use href="#flare" x="95" y="334" width="30" height="30"/>
+    </svg>
+    <div class="phone"><img loading="lazy" src="Images/noflyer/page-voyageur.webp" alt="Livret d’accueil NoFlyer sur mobile"></div>
+   </div>
+   <div class="row"><h3>NoFlyer</h3><span class="go"><svg><use href="#arrow"/></svg></span></div>
+   <p>Les voyageurs scannent un QR code pour accéder au livret d’accueil du logement. J’ai développé seul l’application et son assistant IA.</p>
+   <div class="meta micro">Next.js <b>✳</b> Fastify <b>✳</b> TypeScript</div>
+  </a>
+  <a href="project-ctf-case-404.html">
+   <div class="poster case">
+    <div class="micro index">03 <b>/</b> Cybersécurité</div>
+    <svg class="ribbon" viewBox="0 0 600 400" aria-hidden="true">
+     <path d="M-10 470 Q102 64 690 63"/>
+     <path d="M-30 470 Q90 38 695 50"/>
+     <use href="#flare" x="493" y="61" width="30" height="30"/>
+    </svg>
+    <div class="screen"><img loading="lazy" src="Images/CTF/ctfHome.png" alt="Bureau d’enquête de Case 404"></div>
+   </div>
+   <div class="row"><h3>Case 404</h3><span class="go"><svg><use href="#arrow"/></svg></span></div>
+   <p>Une enquête où chaque indice est un défi de cybersécurité. Avec mon équipe, j’ai adapté la plateforme CTFd et déployé les épreuves sous Docker.</p>
+   <div class="meta micro">CTFd <b>✳</b> Docker <b>✳</b> Plugins</div>
+  </a>
+ </div>
+</section>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="about.html">À propos</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script>
+const scenes = [...document.querySelectorAll('.scenes img')];
+let scene = 0;
+document.querySelectorAll('.gallery button').forEach((button,index)=>{
+ button.onclick=()=>{
+  scene=(scene+(index?1:-1)+scenes.length)%scenes.length;
+  scenes.forEach((image,i)=>{
+   image.classList.toggle('shown',i===scene);
+   image.setAttribute('aria-hidden',i!==scene);
+  });
+  const label=document.querySelector('.gallery .micro');
+  document.querySelector('.caption').textContent=['La chapelle','La rivière','Le tableau'][scene];
+  label.textContent='0'+(scene+1)+' / 03';
+  label.setAttribute('aria-label',label.textContent+' — '+scenes[scene].alt);
+ };
+});
+</script>
+<script src="orbites-ui.js?v=lang2"></script>
+<script src="orbites.js?v=lang1"></script>
 </body>
-
 </html>

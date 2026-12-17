@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="../Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Symfony Directory — Nathan Dabonneville</title>
+<link rel="stylesheet" href="../orbites-base.css?v=lang2">
+<link rel="stylesheet" href="../orbites.css?v=motion2">
+<link rel="stylesheet" href="../orbites-projets.css?v=4">
+<meta name="description" content="A profile directory in Symfony 7.4, built in third year: sign-up, profiles, security, live checks. Course R5.A.05.">
+<link rel="alternate" hreflang="fr" href="../project-annuaire-symfony.html">
+<link rel="alternate" hreflang="en" href="project-annuaire-symfony.html">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main id="main">
+<section class="hero" id="accueil">
+<header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Language: English"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="../project-annuaire-symfony.html" hreflang="fr" lang="fr"><span>FR</span>Français</a></li><li><a href="project-annuaire-symfony.html" hreflang="en" lang="en" aria-current="true"><span>EN</span>English</a></li></ul>
+  </div>
+  <nav id="nav"><a href="index.html">Home</a><a href="work.html" aria-current="page">Projects</a><a href="competences.html">Skills</a><a href="about.html">About</a></nav>
+  <a href="#contact" class="pill">Get in touch <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+<div class="opening annuaire">
+<div class="summary"><a href="work.html" class="edition micro">Project 03 / 06</a>
+<h1>Symfony Directory</h1><p>A directory app where everyone creates a profile and chooses who can see it. My first complete project with a PHP framework.</p>
+<div class="actions"><a class="pill primary" href="https://webinfo.iutmontp.univ-montp2.fr/~annarellim/annuaire/public/" target="_blank" rel="noopener">Open the app ↗</a><a class="pill" href="#recit">The project ↓</a></div></div>
+<div class="planet-print"><div class="print"><img src="../Images/annuaire/inscription-verification.webp" alt="Directory sign-up form: the username entered is flagged as already taken" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
+</div><div class="folio micro"><span>Web development / Symfony 7.4</span><a href="#code">The code ↓</a></div></section>
+<div class="reading" id="recit"><section class="context"><div>
+<p>Visitors sign up, fill in their profile (bio, city, LinkedIn and GitHub links…) and choose its visibility: public, unlisted or private. Each profile has a unique address that its owner can regenerate. An administrator moderates reports and can put the site into maintenance mode.</p>
+<p>The project follows the three Symfony tutorials of course R5.A.05. I completed all of them in class, so I practised every concept used in the app myself, even when my teammates integrated it into our shared submission.</p>
+<div class="stats-bar"><span class="fact">Third year · September – December 2026</span><span class="fact">Team of 3</span><span class="fact">PHP 8.2 · Symfony 7.4 · Doctrine · Twig</span><span class="fact">Stimulus · Bootstrap 5</span></div>
+</div>
+<aside><h3>Context</h3>
+<p><strong>Setting:</strong> course R5.A.05, third-year Computer Science, IUT Montpellier-Sète.</p>
+<p><strong>Team:</strong> Nathan Dabonneville, Adrien Elslander and Maxence Annarelli. My share of the shared submission: 35%, as agreed by the group.</p>
+<p><strong>Organisation:</strong> a GitLab repository, one branch per feature, merged through merge requests. I wrote 28 of the repository’s 46 commits, including the project setup.</p>
+</aside></section>
+
+<article class="project-detail-card">
+<h2>What I built</h2>
+<ul>
+<li><strong>Project setup</strong> in Symfony and the data model: the <code>Utilisateur</code> entity (hashed-password authentication) and its repository.</li>
+<li><strong>Sign-up:</strong> a form with password confirmation and validation constraints. A dedicated service hashes the password and generates the profile code (12 characters, unique).</li>
+<li><strong>Directory and profile:</strong> first versions of the profile list and of a profile page, looked up by its code.</li>
+<li><strong>Account management:</strong> regenerating the profile code and deleting one’s account, both protected by a CSRF token.</li>
+<li><strong>Live checks:</strong> while typing, the app shows whether the username or email is already taken.</li>
+<li><strong>Interface:</strong> Bootstrap 5 integration with AssetMapper, confirmation and error messages.</li>
+</ul>
+</article>
+<article class="project-detail-card">
+<h2>The rest of the app</h2>
+<p>My teammates integrated the other tutorial concepts into the shared submission, which I had also worked on in class: login and visibility rules, a <em>voter</em> that centralises the right to view a profile, a JSON version of profiles, reports and moderation, console commands (<code>user:create</code>, <code>admin:grant</code>…), maintenance mode and automatic last-modified and last-login dates.</p>
+</article>
+
+<section id="code"><h2>In the code</h2>
+<h3>Checking a username without reloading the page</h3>
+<p>A Stimulus controller waits 400 ms after the last keystroke so it doesn’t send one request per letter. It then calls a route that returns JSON, and ignores the answer if the field has changed in the meantime.</p>
+<div class="code-pair">
+<figure><pre><code><span class="t-fn">verifier</span>(event) {
+    <span class="t-fn">clearTimeout</span>(this.timeout);
+    <span class="t-kw">const</span> champ = event.target;
+    <span class="t-kw">const</span> valeur = champ.value.<span class="t-fn">trim</span>();
+    this.messageTarget.textContent = <span class="t-str">&#x27;&#x27;</span>;
+    <span class="t-kw">if</span> (valeur === <span class="t-str">&#x27;&#x27;</span>) <span class="t-kw">return</span>;
+
+    this.timeout = <span class="t-fn">setTimeout</span>(<span class="t-kw">async</span> () =&gt; {
+        <span class="t-kw">const</span> response = <span class="t-kw">await</span> <span class="t-fn">fetch</span>(
+            <span class="t-str">`${champ.dataset.url}?${champ.dataset.parametre}=${encodeURIComponent(valeur)}`</span>);
+        <span class="t-kw">const</span> resultat = <span class="t-kw">await</span> response.<span class="t-fn">json</span>();
+        <span class="t-kw">if</span> (champ.value.<span class="t-fn">trim</span>() !== valeur) <span class="t-kw">return</span>; <span class="t-com">// réponse périmée</span>
+
+        this.messageTarget.textContent = resultat.disponible
+            ? <span class="t-str">`${champ.dataset.libelle} disponible`</span>
+            : <span class="t-str">`${champ.dataset.libelle} déjà utilisé`</span>;
+    }, <span class="t-num">400</span>);
+}</code></pre><figcaption>The Stimulus controller <code>disponibilite_controller.js</code></figcaption></figure>
+<figure><pre><code><span class="t-attr">#[Route(&#x27;/verifier-login&#x27;, name: &#x27;verifier_login&#x27;, methods: [&#x27;GET&#x27;]</span>)]
+<span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">verifierLogin</span>(
+    <span class="t-type">Request</span> <span class="t-var">$request</span>,
+    <span class="t-type">UtilisateurRepository</span> <span class="t-var">$repository</span>
+): <span class="t-type">JsonResponse</span>
+{
+    <span class="t-var">$login</span> = <span class="t-var">$request</span>-&gt;query-&gt;<span class="t-fn">get</span>(<span class="t-str">&#x27;login&#x27;</span>, <span class="t-str">&#x27;&#x27;</span>);
+    <span class="t-var">$utilisateur</span> = <span class="t-var">$repository</span>-&gt;<span class="t-fn">findOneBy</span>([<span class="t-str">&#x27;login&#x27;</span> =&gt; <span class="t-var">$login</span>]);
+
+    <span class="t-kw">return</span> <span class="t-kw">new</span> <span class="t-type">JsonResponse</span>([<span class="t-str">&#x27;disponible&#x27;</span> =&gt; <span class="t-var">$login</span> !== <span class="t-str">&#x27;&#x27;</span> &amp;&amp; <span class="t-var">$utilisateur</span> === null]);
+}</code></pre><figcaption>The route it calls, in <code>UtilisateurController.php</code></figcaption></figure>
+</div>
+<figure><img loading="lazy" src="../Images/annuaire/inscription-verification.webp" alt="Sign-up form: under the Login field filled with admin, the message Login already taken"><figcaption>The result in the live app: the username is flagged as taken before the form is even submitted.</figcaption></figure>
+
+<h3>A unique profile code</h3>
+<p>A profile’s address relies on a random code rather than the database ID, which could be guessed. The service draws a new code as long as an identical one already exists, ignoring case.</p>
+<figure><pre><code><span class="t-kw">private</span> <span class="t-kw">function</span> <span class="t-fn">genererCodeProfil</span>(): string
+{
+    <span class="t-kw">do</span> {
+        <span class="t-var">$codeProfil</span> = <span class="t-fn">bin2hex</span>(<span class="t-fn">random_bytes</span>(<span class="t-num">6</span>));
+    } <span class="t-kw">while</span> (<span class="t-var">$this</span>-&gt;utilisateurRepository
+        -&gt;<span class="t-fn">findOneByCodeProfilCaseInsensitive</span>(<span class="t-var">$codeProfil</span>) !== null);
+
+    <span class="t-kw">return</span> <span class="t-var">$codeProfil</span>;
+}</code></pre><figcaption>Code generation, in the service <code>UtilisateurManager.php</code></figcaption></figure>
+</section>
+
+<section><h2>A problem I solved</h2>
+<p>Deleting your own account caused a 500 error. After the deletion, Symfony tried to reload from the session a user that no longer existed in the database. I fixed it by logging the user out before deleting the entity.</p>
+<figure><pre><code><span class="t-attr">#[Route(&#x27;/mon-profil/supprimer&#x27;, name: &#x27;supprimer_profil&#x27;, methods: [&#x27;POST&#x27;]</span>)]
+<span class="t-kw">public</span> <span class="t-kw">function</span> <span class="t-fn">supprimerCompte</span>(
+    <span class="t-type">Request</span> <span class="t-var">$request</span>,
+    <span class="t-type">EntityManagerInterface</span> <span class="t-var">$entityManager</span>,
+    <span class="t-type">Security</span> <span class="t-var">$security</span>
+): <span class="t-type">Response</span>
+{
+    <span class="t-var">$this</span>-&gt;<span class="t-fn">denyAccessUnlessGranted</span>(<span class="t-str">&#x27;ROLE_USER&#x27;</span>);
+    <span class="t-var">$utilisateur</span> = <span class="t-var">$this</span>-&gt;<span class="t-fn">getUser</span>();
+    <span class="t-kw">if</span> (!<span class="t-var">$this</span>-&gt;<span class="t-fn">isCsrfTokenValid</span>(<span class="t-str">&#x27;supprimer_compte&#x27;</span>, <span class="t-var">$request</span>-&gt;request-&gt;<span class="t-fn">get</span>(<span class="t-str">&#x27;_token&#x27;</span>))) {
+        <span class="t-kw">throw</span> <span class="t-var">$this</span>-&gt;<span class="t-fn">createAccessDeniedException</span>(<span class="t-str">&#x27;Jeton CSRF invalide.&#x27;</span>);
+    }
+
+    <span class="t-com">// Sans cette déconnexion, Symfony tente de recharger</span>
+    <span class="t-com">// l&#x27;utilisateur supprimé depuis la session : erreur 500.</span>
+    <span class="t-var">$security</span>-&gt;<span class="t-fn">logout</span>(false);
+
+    <span class="t-var">$entityManager</span>-&gt;<span class="t-fn">remove</span>(<span class="t-var">$utilisateur</span>);
+    <span class="t-var">$entityManager</span>-&gt;<span class="t-fn">flush</span>();
+    ...
+}</code></pre><figcaption>Account deletion, in <code>UtilisateurController.php</code></figcaption></figure>
+</section>
+
+<section><h2>Degree skills</h2>
+<table><thead><tr><th>Skill</th><th>What the project shows</th></tr></thead><tbody>
+<tr><td>Build (level 3)<br>AC31.01</td><td>Choosing and implementing a suitable architecture: MVC framework, injected services, Doctrine entities and migrations, server-side validated forms.</td></tr>
+<tr><td>Build (level 3)<br>AC31.02</td><td>Evolving an existing application: over the three tutorials, each new concept is added to the app through branches and merge requests, without breaking what already works.</td></tr>
+</tbody></table>
+<p>The project also taught me how to secure a web app: hashed passwords, CSRF tokens on sensitive actions, role-based access control.</p>
+</section>
+
+<section><h2>Takeaways</h2>
+<p>Last year, we had written an <a href="project-ecommerce-php.html">online shop</a> in PHP without a framework, with our own front controller. With Symfony, routing, forms, security and data access are handled by proven components. I could focus on the app’s logic, and I understood why these components matter because I had already had to code their equivalent by hand.</p>
+</section>
+<a class="next" href="project-ctf-case-404.html"><div class="edition micro">Next project</div>Case 404 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>Let’s talk<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">Email me <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copy address</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="about.html">About</a><a href="../apprentissage.html">Work-study (FR)</a><a href="#accueil">Back to top ↑</a></footer>
+<script src="../orbites-ui.js?v=lang2"></script>
+<script src="../orbites-projets.js?v=lang2"></script>
+</body>
+</html>

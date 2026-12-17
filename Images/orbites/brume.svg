@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 900" preserveAspectRatio="none">
+ <defs>
+  <filter id="blur" x="-80%" y="-50%" width="260%" height="200%" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation="30"/>
+  </filter>
+  <linearGradient id="plasma" x2=".18" y2="1">
+   <stop stop-color="#068d98" stop-opacity="0"/>
+   <stop offset=".35" stop-color="#068d98"/>
+   <stop offset=".59" stop-color="#ff9d47"/>
+   <stop offset=".74" stop-color="#ff3a12"/>
+   <stop offset=".95" stop-color="#ff4a18" stop-opacity="0"/>
+  </linearGradient>
+ </defs>
+ <g filter="url(#blur)">
+  <path fill="#007482" opacity=".8" d="M470 121C441 377 132 357 270 589S330 792 355 822C191 646 41 533 231 374Z"/>
+  <path fill="url(#plasma)" d="M472 32C427 346 120 262 300 560S343 755 334 834C539 581 133 528 412 305Z"/>
+  <path fill="url(#plasma)" d="M555 322Q388 556 489 792L579 709Z"/>
+ </g>
+</svg>

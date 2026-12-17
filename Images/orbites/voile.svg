@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 900" preserveAspectRatio="none">
+ <defs>
+  <filter id="mist" x="-60%" y="-50%" width="220%" height="200%" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation="42"/>
+  </filter>
+  <filter id="soft" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/></filter>
+  <filter id="edge"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <linearGradient id="heat" x2=".28" y2="1">
+   <stop stop-color="#006779" stop-opacity="0"/>
+   <stop offset=".35" stop-color="#0b9da7"/>
+   <stop offset=".56" stop-color="#ffa556"/>
+   <stop offset=".73" stop-color="#ff4815"/>
+   <stop offset="1" stop-color="#ff902a" stop-opacity="0"/>
+  </linearGradient>
+  <path id="fold" d="M-78 3C-22 250 259 314 178 483S-50 638 2 946L-102 860C-80 616 159 480 148 410S-92 255-78 3Z"/>
+  <linearGradient id="fade" x2="0" y2="1">
+   <stop stop-color="white" stop-opacity="0"/>
+   <stop offset=".22" stop-color="white"/>
+   <stop offset=".72" stop-color="white"/>
+   <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="ends"><rect width="500" height="900" fill="url(#fade)"/></mask>
+ </defs>
+ <g mask="url(#ends)">
+ <g fill="none" stroke="#068591" filter="url(#mist)">
+  <path stroke-width="112" d="M-25 16C-20 305 298 290 160 528S22 736 71 930"/>
+  <path stroke-width="66" d="M376 959Q34 579 88 219"/>
+ </g>
+ <use href="#fold" fill="url(#heat)" filter="url(#soft)"/>
+ <g fill="none" stroke="url(#heat)">
+  <path stroke-width="16" filter="url(#soft)" d="M-56 142C4 308 311 308 103 526S-60 780-24 902"/>
+  <path stroke-width="5" filter="url(#edge)" d="M-10 196C-6 329 325 297 100 539S-46 787-24 878"/>
+  <path stroke-width="2" d="M-21 185C28 357 343 293 109 547S-36 794-19 885"/>
+ </g>
+ </g>
+</svg>

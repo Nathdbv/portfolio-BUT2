@@ -1,207 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8" />
-  <title>Portfolio - Code Game Jam (Compétence 6)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description"
-    content="Compétence 6 : Collaborer au sein d’une équipe informatique — Code Game Jam 2025." />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>Code Game Jam — Nathan Dabonneville</title>
+<link rel="stylesheet" href="orbites-base.css?v=lang2">
+<link rel="stylesheet" href="orbites.css?v=motion2">
+<link rel="stylesheet" href="orbites-projets.css?v=4">
+<meta name="description" content="Dans Vivaldi’s Disorder, le décor change de saison toutes les trente secondes au rythme des Quatre Saisons en 8 bits.">
+<link rel="alternate" hreflang="fr" href="project-code-game-jam.html">
+<link rel="alternate" hreflang="en" href="en/project-code-game-jam.html">
 </head>
-
-<body class="theme-dark page-project page-code-game-jam">
-  <a href="#main" class="skip-link">Passer au contenu</a>
-
-  <div class="page-wrapper">
-    <!-- Deep Glow Orbs -->
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-
-    <header class="site-header glass">
-      <div class="container header-inner">
-        <a href="index.html" class="logo">
-          <span class="logo-mark">P</span>
-          <span class="logo-text">Portfolio</span>
-        </a>
-
-        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-
-        <nav class="site-nav" aria-label="Navigation principale">
-          <ul>
-            <li><a href="index.html" class="nav-link">Accueil</a></li>
-            <li><a href="about.html" class="nav-link">À propos</a></li>
-            <li><a href="apprentissage.html" class="nav-link">Apprentissage</a></li>
-            <li><a href="work.html" class="nav-link active">Projets</a></li>
-            <li><a href="competences.html" class="nav-link">Compétences</a></li>
-            <li><a href="contact.html" class="nav-link">Contact</a></li>
-          </ul>
-        </nav>
-
-        <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
-          <span class="theme-toggle-icon"></span>
-        </button>
-      </div>
-    </header>
-
-    <main id="main">
-      <!-- HERO : titre + images (2 preuves) -->
-      <section class="section hero">
-        <div class="container hero-vertical-layout">
-          <div class="reveal text-center">
-            <p class="eyebrow">Compétence 6 • 2025 • 9ème édition</p>
-            <h1 class="hero-title">
-              Code Game Jam
-              <br />
-              <span class="accent-gradient">Collaborer au sein d’une équipe informatique</span>
-            </h1>
-            <div class="hero-subtitle mx-auto">
-              <p>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main id="main">
+<section class="hero" id="accueil">
+<header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Langue : français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="project-code-game-jam.html" hreflang="fr" lang="fr" aria-current="true"><span>FR</span>Français</a></li><li><a href="en/project-code-game-jam.html" hreflang="en" lang="en"><span>EN</span>English</a></li></ul>
+  </div>
+  <nav id="nav"><a href="index.html">Accueil</a><a href="work.html" aria-current="page">Projets</a><a href="competences.html">Compétences</a><a href="about.html">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+<div class="opening code-game-jam">
+<div class="summary"><a href="work.html" class="edition micro">Projet 05 / 06</a>
+<h1>Code Game Jam</h1><p>Dans Vivaldi’s Disorder, le décor change de saison toutes les trente secondes au rythme des Quatre Saisons en 8 bits.</p>
+<div class="actions"><a class="pill primary" href="https://batpit-21.itch.io/vivaldis-disorder" target="_blank" rel="noopener">Jouer sur itch.io ↗</a><a class="pill" href="#recit">Le projet ↓</a></div></div>
+<div class="planet-print"><div class="print"><img src="Images/cgj1.png" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
+</div><div class="folio micro"><span>Jeu vidéo / Montpellier 2025</span><a href="#preuves">En images ↓</a></div></section>
+<div class="reading" id="recit"><section class="context"><div><div class="hero-subtitle mx-auto">
+<p>
                 Du 23 au 25 janvier 2025, j’ai participé à la <strong>Code Game Jam (30h)</strong> au Ob.i LAB (campus
                 de Montpellier).
                 Au sein d'une équipe de 6 personnes, nous avons relevé le défi du thème imposé :
                 <span class="accent-gradient">“Mélodie à l’Infini”</span>.
               </p>
-              <p>
-                <strong>Concept :</strong> Une réinterprétation des 4 Saisons de Vivaldi en 8-bits ;
+<p>
+<strong>Concept :</strong> Une réinterprétation des 4 Saisons de Vivaldi en 8-bits ;
                 la map évolue toutes les 30 secondes, au rythme des saisons.
-                <br>
+                <br/>
                 Développé sur une jam de 30 heures.
                 <a href="https://batpit-21.itch.io/vivaldis-disorder" target="_blank">Découvrez le jeu</a>
-              </p>
-            </div>
-
-            <!-- Chiffres clés -->
-            <div class="stats-bar reveal flex-center">
-              <span class="pill">30h Non-stop</span>
-              <span class="pill">Équipe de 6</span>
-              <span class="pill">GitHub • Blender • Unity</span>
-              <span class="pill highlight">🏆 Prix design global</span>
-              <span class="pill highlight">🥈 2ème local Montpellier</span>
-            </div>
-          </div>
-          <aside class="overview-sidebar display-flex-col" style="gap: 1.5rem; margin-top: 2rem;">
-            <div class="sidebar-block bento-card glass">
-              <h3>Contexte du projet</h3>
-              <p><strong>Durée :</strong> 30 heures (Hackathon)</p>
-              <p><strong>Équipe :</strong> 6 étudiants</p>
-              <p><strong>Contraintes :</strong> Thème imposé, délai très court, obligation de livrer un exécutable
+</p>
+</div><div class="stats-bar reveal flex-center">
+<span class="fact">30h Non-stop</span>
+<span class="fact">Équipe de 6</span>
+<span class="fact">GitHub • Blender • Unity</span>
+<span class="fact highlight">🏆 Prix design global</span>
+<span class="fact highlight">🥈 2ème local Montpellier</span>
+</div></div><aside class="overview-sidebar display-flex-col">
+<div class="sidebar-block bento-card glass">
+<h3>Contexte du projet</h3>
+<p><strong>Durée :</strong> 30 heures (Hackathon)</p>
+<p><strong>Équipe :</strong> 6 étudiants</p>
+<p><strong>Contraintes :</strong> Thème imposé, délai très court, obligation de livrer un exécutable
                 autonome.</p>
-            </div>
-          </aside>
-
-          <div class="hero-media-stack reveal">
-            <figure>
-              <img src="Images/cgj1.png" alt="Capture du gameplay" class="large-project-img" loading="lazy" />
-              <figcaption class="text-center">Image 1 — Capture du gameplay</figcaption>
-            </figure>
-
-            <figure>
-              <img src="Images/cgj2.png" alt="Photo de l’équipe durant la Code Game Jam" class="large-project-img"
-                loading="lazy" />
-              <figcaption class="text-center">Image 2 — Photo de l’équipe</figcaption>
-            </figure>
-
-            <figure>
-              <img src="Images/prix-cgj-2025.jpg" alt="Prix Code Game Jam 2025" class="large-project-img hero-award-img"
-                loading="lazy" />
-              <figcaption class="text-center">Image 3 — Prix CGJ 2025</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- ANALYSE DÉTAILLÉE (Grille 4 cartes) -->
-      <section class="section section-divider">
-        <div class="container project-detail-grid">
-          <!-- Carte A : Mon rôle -->
-          <article class="project-detail-card glass reveal">
-            <h2>Mon rôle</h2>
-            <p>Pendant la jam, j’ai contribué au projet sur plusieurs aspects complémentaires :</p>
-            <ul class="mini-list">
-              <li><strong>Game design :</strong> définition et ajustement des mécaniques principales pour garder un
+</div>
+</aside></section>
+<div class="container project-detail-grid">
+<!-- Carte A : Mon rôle -->
+<article class="project-detail-card glass reveal">
+<h2>Mon rôle</h2>
+<p>Pendant la jam, j’ai contribué au projet sur plusieurs aspects complémentaires :</p>
+<ul class="mini-list">
+<li><strong>Game design :</strong> définition et ajustement des mécaniques principales pour garder un
                 gameplay cohérent malgré la contrainte des 30h.</li>
-              <li><strong>Modélisation 3D (Blender) :</strong> création d’éléments visuels adaptés au concept et au
+<li><strong>Modélisation 3D (Blender) :</strong> création d’éléments visuels adaptés au concept et au
                 rythme du jeu.</li>
-              <li><strong>Intégration / implémentation in-game :</strong> mise en place des assets et des comportements
+<li><strong>Intégration / implémentation in-game :</strong> mise en place des assets et des comportements
                 dans le jeu afin de livrer un prototype jouable dans les délais.</li>
-            </ul>
-          </article>
-
-          <!-- Carte B : Organisation & collaboration -->
-          <article class="project-detail-card glass reveal">
-            <h2>Organisation & collaboration</h2>
-            <p>Nous étions une équipe de 6 et nous devions produire un résultat en 30h, ce qui impose de décider vite et
+</ul>
+</article>
+<!-- Carte B : Organisation & collaboration -->
+<article class="project-detail-card glass reveal">
+<h2>Organisation &amp; collaboration</h2>
+<p>Nous étions une équipe de 6 et nous devions produire un résultat en 30h, ce qui impose de décider vite et
               de prioriser.</p>
-            <p>Pour structurer le travail, nous avons utilisé <strong>GitHub</strong> pour centraliser le code et suivre
+<p>Pour structurer le travail, nous avons utilisé <strong>GitHub</strong> pour centraliser le code et suivre
               l’avancement.
               La collaboration reposait sur une répartition claire des tâches et une communication régulière pour
               synchroniser les décisions
               (idée, direction artistique/sonore, intégration, tests) et garantir une version jouable à la fin.</p>
-          </article>
-
-          <!-- Carte C : Problème rencontré & gestion de crise -->
-          <article class="project-detail-card glass reveal">
-            <h2>Gestion de crise</h2>
-            <p>La difficulté la plus marquante a été un <strong>gros conflit Git</strong> : à un moment, j’ai été le
+</article>
+<!-- Carte C : Problème rencontré & gestion de crise -->
+<article class="project-detail-card glass reveal">
+<h2>Gestion de crise</h2>
+<p>La difficulté la plus marquante a été un <strong>gros conflit Git</strong> : à un moment, j’ai été le
               seul à conserver une version viable,
               tandis que les autres membres avaient perdu la leur.</p>
-            <p>Cette situation m’a fait prendre conscience de l’importance d’une gestion de version rigoureuse
+<p>Cette situation m’a fait prendre conscience de l’importance d’une gestion de version rigoureuse
               (synchronisation fréquente, intégration progressive, vigilance sur les merges) et surtout de la nécessité
               de communiquer rapidement quand un blocage met en danger l’équipe.</p>
-          </article>
-
-          <!-- Carte D : Résultats & bilan -->
-          <article class="project-detail-card glass reveal">
-            <h2>Résultats & bilan</h2>
-            <p>Le projet final est resté un prototype jouable : nous n’avons pas eu assez de temps pour tout terminer,
+</article>
+<!-- Carte D : Résultats & bilan -->
+<article class="project-detail-card glass reveal">
+<h2>Résultats &amp; bilan</h2>
+<p>Le projet final est resté un prototype jouable : nous n’avons pas eu assez de temps pour tout terminer,
               mais nous avons pu présenter un concept clair récompensé par le jury avec le
-              <strong><svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  style="vertical-align:-0.2em; margin-right:4px;">
-                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-                  <path d="M4 22h16" />
-                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-                </svg> Prix design global</strong> ainsi que la <strong><svg xmlns="http://www.w3.org/2000/svg"
-                  width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.2em; margin-right:4px;">
-                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-                  <path d="M4 22h16" />
-                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-                </svg> 2ème place locale</strong> (site
+              <strong><svg fill="none" height="1.2em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="1.2em" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+<path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+<path d="M4 22h16"></path>
+<path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+<path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+<path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+</svg> Prix design global</strong> ainsi que la <strong><svg fill="none" height="1.2em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="1.2em" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+<path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+<path d="M4 22h16"></path>
+<path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+<path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+<path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+</svg> 2ème place locale</strong> (site
               Montpellier).
             </p>
-            <p>Sur le plan personnel, je retiens surtout l’importance de prioriser, itérer vite,
+<p>Sur le plan personnel, je retiens surtout l’importance de prioriser, itérer vite,
               et maintenir une communication efficace pour livrer quelque chose de solide en équipe, sous contrainte de
               temps.</p>
-          </article>
-        </div>
-      </section>
-
-      <div class="hero-actions flex-center">
-        <a href="work.html" class="btn ghost">← Retour aux projets</a>
-        <!--<a href="contact.html" class="btn primary">Me contacter</a>-->
-      </div>
-
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner text-center">
-        <p>© 2026 Nathan Dabonneville — Portfolio</p>
-      </div>
-    </footer>
-  </div>
-
-  <button class="scroll-top" aria-label="Retour en haut">↑</button>
-  <script src="main.js" defer></script>
+</article>
+</div><section id="preuves"><h2>En images</h2><div class="hero-media-stack reveal">
+<figure>
+<img alt="Capture du gameplay" class="large-project-img" loading="lazy" src="Images/cgj1.png"/>
+<figcaption class="text-center">Image 1 — Capture du gameplay</figcaption>
+</figure>
+<figure>
+<img alt="Photo de l’équipe durant la Code Game Jam" class="large-project-img" loading="lazy" src="Images/cgj2.png"/>
+<figcaption class="text-center">Image 2 — Photo de l’équipe</figcaption>
+</figure>
+<figure>
+<img alt="Prix Code Game Jam 2025" class="large-project-img hero-award-img" loading="lazy" src="Images/prix-cgj-2025.jpg"/>
+<figcaption class="text-center">Image 3 — Prix CGJ 2025</figcaption>
+</figure>
+</div></section><a class="next" href="project-ecommerce-php.html"><div class="edition micro">Projet suivant</div>E-commerce <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="about.html">À propos</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="orbites-ui.js?v=lang2"></script>
+<script src="orbites-projets.js?v=lang2"></script>
 </body>
-
 </html>

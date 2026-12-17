@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101116">
+<title>NoFlyer — Nathan Dabonneville</title>
+<link rel="stylesheet" href="orbites-base.css?v=lang2">
+<link rel="stylesheet" href="orbites.css?v=motion2">
+<link rel="stylesheet" href="orbites-projets.css?v=4">
+<meta name="description" content="Un livret d’accueil numérique pour les locations de vacances et les petits hôtels, accessible depuis un simple QR code.">
+<link rel="alternate" hreflang="fr" href="project-noflyer.html">
+<link rel="alternate" hreflang="en" href="en/project-noflyer.html">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="flare" viewBox="-20 -20 40 40"><path fill="currentColor" stroke="none" d="M0 -20Q1 -1 20 0Q1 1 0 20Q-1 1 -20 0Q-1 -1 0 -20"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+</svg>
+<main id="main">
+<section class="hero" id="accueil">
+<header class="row">
+  <div class="lang">
+   <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Langue : français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <ul id="langues" hidden><li><a href="project-noflyer.html" hreflang="fr" lang="fr" aria-current="true"><span>FR</span>Français</a></li><li><a href="en/project-noflyer.html" hreflang="en" lang="en"><span>EN</span>English</a></li></ul>
+  </div>
+  <nav id="nav"><a href="index.html">Accueil</a><a href="work.html" aria-current="page">Projets</a><a href="competences.html">Compétences</a><a href="about.html">À propos</a></nav>
+  <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
+ </header>
+<div class="opening noflyer">
+<div class="summary"><a href="work.html" class="edition micro">Projet 02 / 06</a>
+<h1>NoFlyer</h1><p>Un livret d’accueil numérique pour les locations de vacances et les petits hôtels, accessible depuis un simple QR code.</p>
+<div class="actions"><a class="pill primary" href="#recit">Le projet ↓</a></div></div>
+<div class="planet-print"><div class="print"><img src="Images/noflyer/page-voyageur.webp" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
+</div><div class="folio micro"><span>SaaS / Projet personnel</span><a href="#preuves">En images ↓</a></div></section>
+<div class="reading" id="recit"><section class="context"><div><div class="hero-subtitle mx-auto">
+<p>
+                NoFlyer est un <strong>SaaS B2B</strong> destiné aux propriétaires de locations courte durée,
+                aux conciergeries et, depuis novembre 2026, aux <strong>petits hôtels</strong>.
+                Le propriétaire crée une page d'accueil pour son logement ou pour chaque chambre ; le voyageur y accède
+                en scannant un <strong>QR code</strong> : informations pratiques, règles, Wi-Fi, recommandations
+                locales et un <strong>assistant IA</strong> qui répond uniquement à partir des informations publiques
+                du logement.
+              </p>
+<p>
+                Le projet est aujourd'hui en <strong>phase pilote</strong> avec un premier hôtel partenaire :
+                il n'est pas encore commercialisé (paiement en ligne non activé).
+              </p>
+</div><div class="stats-bar reveal flex-center">
+<span class="fact">Projet solo</span>
+<span class="fact">TypeScript • Next.js • Fastify</span>
+<span class="fact">PostgreSQL • Prisma • Redis</span>
+<span class="fact">Docker • CI GitHub Actions</span>
+<span class="fact highlight">En pilote — v0.3.0</span>
+</div></div><aside class="overview-sidebar display-flex-col">
+<div class="sidebar-block bento-card glass">
+<h3>Contexte du projet</h3>
+<p><strong>Type :</strong> projet personnel, hors cadre académique.</p>
+<p><strong>Durée :</strong> depuis mai 2026 (environ 7 mois), en parallèle de l'alternance.</p>
+<p><strong>Équipe :</strong> seul (conception, développement, déploiement, exploitation).</p>
+<p><strong>Contraintes :</strong> données personnelles de voyageurs (RGPD), mot de passe Wi-Fi à
+                protéger, coûts de l'IA à maîtriser, un seul développeur pour tout maintenir.</p>
+</div>
+</aside></section>
+<div class="container project-detail-grid">
+<article class="project-detail-card glass reveal">
+<h2>Mon rôle</h2>
+<p>J'ai porté le projet seul, de l'idée à la production :</p>
+<ul class="mini-list">
+<li><strong>Produit :</strong> définition des besoins, priorisation des fonctionnalités et choix du
+                périmètre du pilote.</li>
+<li><strong>Architecture :</strong> monorepo avec quatre applications web (voyageur, propriétaire,
+                administration, site vitrine) et deux API séparées (publique et privée).</li>
+<li><strong>Développement :</strong> front-end Next.js, back-end Fastify, base PostgreSQL avec Prisma,
+                paiement Stripe (en mode test), assistant IA.</li>
+<li><strong>Exploitation :</strong> déploiement sur un VPS, sauvegardes, supervision et corrections.</li>
+</ul>
+<p>J'utilise des assistants d'IA pour coder (Claude Code notamment). Je définis les règles du projet,
+              relis les changements et reste responsable des choix techniques et des déploiements.</p>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Méthodes de travail</h2>
+<ul class="mini-list">
+<li><strong>Suivi par tickets :</strong> chaque évolution passe par une issue puis une pull request
+                sur GitHub (plus de 1 200 commits depuis mai 2026).</li>
+<li><strong>Tests et CI :</strong> environ 360 fichiers de tests automatisés, plus des tests de bout en
+                bout avec Playwright ; la CI GitHub Actions vérifie chaque pull request (tests, lint, recherche de
+                secrets).</li>
+<li><strong>Trois environnements :</strong> développement, préproduction (staging) et production,
+                déployés à partir d'une version précise, avec un retour arrière possible.</li>
+<li><strong>Documentation :</strong> état du projet, décisions et procédures d'exploitation écrits
+                dans le dépôt.</li>
+</ul>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Difficultés et choix</h2>
+<ul class="mini-list">
+<li><strong>Séparer le public du privé :</strong> l'API publique ne renvoie que des données
+                affichables au voyageur ; le mot de passe Wi-Fi n'apparaît qu'après une action explicite.</li>
+<li><strong>Encadrer l'IA :</strong> l'assistant n'a accès qu'au contexte public du logement, avec des
+                limites de messages par visiteur et un budget quotidien plafonné.</li>
+<li><strong>Faire évoluer sans casser :</strong> l'ajout du mode hôtel (chambres, un QR code par
+                chambre) a modifié le modèle de données d'une application déjà en production.</li>
+<li><strong>Sécurité :</strong> authentification avec rotation des jetons, rôles (propriétaire,
+                administrateur), validation de chaque entrée, journal des actions sensibles.</li>
+</ul>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Résultats et bilan</h2>
+<p>L'application est déployée en production (version <strong>v0.3.0</strong>, décembre 2026) et en
+              phase pilote avec un premier hôtel. Les pages voyageur sont disponibles en cinq langues (français,
+              anglais, espagnol, allemand, italien).</p>
+<p>Ce qui reste avant un lancement commercial : l'activation du paiement réel, la validation juridique
+              finale et les retours du pilote.</p>
+<p>Ce projet m'a appris qu'un produit ne se limite pas au code : il faut aussi penser aux utilisateurs,
+              au cadre légal, aux coûts, aux sauvegardes et à la maintenance dans la durée.</p>
+</article>
+<article class="project-detail-card glass reveal">
+<h2>Compétences mobilisées (BUT3, parcours IAMSI)</h2>
+<ul class="mini-list">
+<li><strong>Réaliser — AC31.01</strong> Choisir et implémenter les architectures adaptées :
+                monorepo, API publique et privée séparées, découpage route → contrôleur → service → dépôt.</li>
+<li><strong>Réaliser — AC31.02</strong> Faire évoluer une application existante : ajout du mode hôtel
+                et de nouvelles langues sur une application en production.</li>
+<li><strong>Réaliser — AC31.03</strong> Intégrer des solutions dans un environnement de production :
+                staging et production sur VPS, déploiement par version, sauvegardes et retour arrière.</li>
+<li><strong>Conduire — AC35.01</strong> Mesurer les impacts économiques, sociétaux et technologiques
+                d'un projet : budget de l'IA plafonné, modèle d'abonnement, conformité RGPD.</li>
+</ul>
+</article>
+</div><section id="preuves"><h2>En images</h2><div class="hero-media-stack reveal noflyer-gallery">
+<figure>
+<img alt="Page voyageur NoFlyer sur mobile : Wi-Fi, horaires d'arrivée et de départ, équipements, règles et bouton de l'assistant" class="large-project-img" loading="lazy" src="Images/noflyer/page-voyageur.webp"/>
+<figcaption class="text-center">
+                Image 1 — Page voyageur sur mobile (logement de démonstration). C'est ce que voit le voyageur après
+                avoir scanné le QR code : l'essentiel du séjour en un coup d'œil, puis le détail par onglets. Le mot de
+                passe Wi-Fi reste masqué tant que le voyageur ne demande pas à l'afficher ; la bulle bleue ouvre
+                l'assistant IA.
+              </figcaption>
+</figure>
+<figure>
+<img alt="Assistant IA de NoFlyer répondant en français puis en espagnol à une question sur l'arrivée" class="large-project-img" loading="lazy" src="Images/noflyer/assistant-ia.png"/>
+<figcaption class="text-center">
+                Image 2 — Assistant IA du logement. Il répond uniquement à partir des informations publiques saisies
+                par le propriétaire (ici l'arrivée autonome) et suit la langue du voyageur : la deuxième question,
+                posée en espagnol, reçoit une réponse en espagnol. Les boutons rapides (Résumé, Arrivée, Wi-Fi, Aide)
+                évitent d'avoir à écrire.
+              </figcaption>
+</figure>
+<figure>
+<img alt="Tableau de bord propriétaire NoFlyer : tâches à faire, scans des 7 derniers jours et logement le plus consulté" class="large-project-img" loading="lazy" src="Images/noflyer/dashboard-proprietaire.png?v=2"/>
+<figcaption class="text-center">
+                Image 3 — Tableau de bord propriétaire (compte de démonstration). L'accueil montre d'abord ce qu'il
+                reste à faire, puis le nombre de scans des QR codes sur 7 jours et le logement le plus consulté, pour
+                que le propriétaire voie si ses pages sont réellement utilisées.
+              </figcaption>
+</figure>
+</div></section><a class="next" href="project-annuaire-symfony.html"><div class="edition micro">Projet suivant</div>Annuaire Symfony <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<section class="contact" id="contact">
+ <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
+ <div class="edition micro">Contact</div>
+ <h2>On en parle<span> ?</span></h2>
+ <a href="mailto:nathandabonneville.pro@gmail.com" class="pill primary">M’écrire <svg><use href="#arrow"/></svg></a>
+ <button class="copy" aria-label="Copier l’adresse e-mail"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span aria-live="polite">Copier l’adresse</span></button>
+ <div class="social">
+  <a href="https://github.com/Nathdbv">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Nathan Dabonneville</span><a href="about.html">À propos</a><a href="apprentissage.html">Apprentissage</a><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="orbites-ui.js?v=lang2"></script>
+<script src="orbites-projets.js?v=lang2"></script>
+</body>
+</html>
