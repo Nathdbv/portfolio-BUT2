@@ -1,0 +1,60 @@
+/* Sillage : titres qui s'allument, traînée d'étoiles, orbite de retour en haut. */
+
+/* Lettres du titre : une lueur chaude suit la graisse quand la lumière passe. */
+h1.allume .astre{
+ --lueur:0;
+ color:color-mix(in oklab,currentColor,#ffc79f calc(var(--lueur) * 70%));
+ text-shadow:0 0 calc(var(--lueur) * .32em) rgb(255 130 72 / calc(var(--lueur) * .42));
+}
+h1.allume{-webkit-tap-highlight-color:transparent}
+
+/* Ciel commun, au-dessus de tout mais jamais cliquable. */
+.sillage{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000;mix-blend-mode:screen}
+
+/* L'orbite de retour en haut : un anneau qui se remplit, une lune qui fait le tour. */
+.orbite-haut{
+ --p:0;
+ position:fixed;z-index:40;
+ right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));
+ width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+ background:#16171cc9;border:1px solid #fff7eb2e;color:var(--paper,#faf6ed);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ box-shadow:0 10px 30px #0007,0 0 0 0 #ff824800;
+ opacity:0;visibility:hidden;translate:0 14px;scale:.9;
+ transition:opacity .3s,translate .45s cubic-bezier(.22,1,.36,1),scale .45s cubic-bezier(.22,1,.36,1),visibility 0s .3s,border-color .25s,box-shadow .35s;
+}
+.orbite-haut.visible{opacity:1;visibility:visible;translate:0 0;scale:1;transition-delay:0s}
+.orbite-haut svg{width:48px;height:48px;stroke-width:1.4;overflow:visible}
+.orbite-haut .piste{stroke:#fff7eb24}
+.orbite-haut .trace{
+ stroke:#ff8248;stroke-linecap:round;
+ stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p) * 100);
+ transform:rotate(-90deg);transform-origin:24px 24px;
+ filter:drop-shadow(0 0 3px #ff6a2a99);
+}
+.orbite-haut .lune{transform:rotate(calc(var(--p) * 360deg));transform-origin:24px 24px}
+.orbite-haut .lune circle{fill:#ffe2c4;stroke:none;filter:drop-shadow(0 0 4px #ff8248)}
+.orbite-haut .fleche{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s cubic-bezier(.22,1,.36,1)}
+.orbite-haut:hover{border-color:#ff824899;box-shadow:0 10px 30px #0007,0 0 26px #ff72271f;color:var(--paper,#faf6ed)}
+.orbite-haut:hover .fleche{translate:0 -2px}
+@media(max-width:900px){
+ .orbite-haut{width:46px;height:46px;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
+ .orbite-haut svg{width:42px;height:42px}
+}
+
+/* Message de la pluie d'étoiles. */
+.sillage-toast{
+ position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));z-index:2147483001;margin:0;
+ translate:-50% 20px;opacity:0;pointer-events:none;
+ padding:13px 22px;border-radius:99px;font-size:16px;letter-spacing:.01em;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;
+ background:#16171ce6;border:1px solid #ff82485c;color:#ffe2c4;box-shadow:0 14px 40px #000a,0 0 30px #ff72271a;
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ transition:opacity .4s,translate .5s cubic-bezier(.22,1,.36,1);
+}
+.sillage-toast.visible{opacity:1;translate:-50% 0}
+
+@media(prefers-reduced-motion:reduce){
+ .sillage{display:none}
+ .orbite-haut,.sillage-toast{transition:opacity .01s,visibility 0s!important}
+}
+@media print{.sillage,.orbite-haut,.sillage-toast{display:none}}

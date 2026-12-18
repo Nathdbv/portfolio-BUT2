@@ -24,6 +24,7 @@ Le site est en HTML, CSS et JavaScript, sans framework ni étape de compilation.
 
 - Les pages françaises sont à la racine, les pages anglaises dans `en/`.
 - Les styles et scripts sont dans les fichiers `orbites-*`, les images dans `Images/`.
+- `orbites-sillage.css` et `orbites-sillage.js` sont communs à toutes les pages : titres qui s’allument, traînée d’étoiles sous la souris et retour en haut. `404.html` est la page des liens perdus.
 - Mon CV est dans `Ressources/CV/`.
 
 Pour le lancer en local :
