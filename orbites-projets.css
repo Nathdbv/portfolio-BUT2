@@ -9,25 +9,11 @@
 .summary .pill{height:50px}
 .folio,.tiles h2{display:flex;align-items:center;justify-content:space-between}
 .folio{padding-bottom:5vh}
-.planet-print{position:relative;isolation:isolate}
-.planet-print:before,.noflyer .print:before{
- content:"";position:absolute;inset:-50%;z-index:-1;
- background:radial-gradient(ellipse at 68% 32%,#ff8b38 0%,#f44318aa 12%,transparent 40%),radial-gradient(ellipse at 35% 68%,#087e88 0%,transparent 45%);
- filter:blur(2vw)
-}
-.planet-print>svg{position:absolute;width:135%;height:auto;left:-17.5%;top:50%;transform:translateY(-50%) rotate(-24deg);stroke-width:.7;stroke:#fff8e683;z-index:-1}
-.print{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#111216}
-.print img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s}
-.planet-print .print{box-shadow:0 24px 60px #0008,0 0 0 1px #fff3;transform:rotate(-4deg)}
-.noflyer .print{background:transparent;box-shadow:none;overflow:visible}
-.noflyer .print img{width:37%;height:auto;position:absolute;top:50%;left:31.5%;translate:0 -50%;border:5px solid #222328;border-radius:14% / 7%;box-shadow:0 15px 40px #0009}
-.opening.noflyer .print{transform:rotate(9deg)}
-.opening.noflyer .print:before{display:none}
+.opening{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.shot img{display:block;width:auto;height:auto;max-width:100%;max-height:68svh;margin-left:auto;border-radius:10px;outline:1px solid #ffffff2e;box-shadow:0 20px 50px #0006;cursor:zoom-in}
+.noflyer .shot img{max-height:56svh;margin:auto;border-radius:24px}
 .catalog{padding:7vw 0}
 .tiles{margin-top:42px}
-.tiles .print{isolation:isolate;overflow:hidden;margin-bottom:22px}
-.tiles .noflyer .print{background:#121922}
-.tiles .noflyer img{top:78%;rotate:10deg}
 .tiles .micro,.reading a,.reading li::marker,.tiles h2 svg,.reading h4{color:var(--hot)}
 .tiles h2{margin-top:10px;font-size:clamp(32px,3.8vw,72px)}
 .tiles a:hover img{transform:scale(1.05)}
@@ -72,11 +58,11 @@ dialog img.expanded{max-width:none;max-height:none;width:var(--zoom-width);curso
 dialog button{margin:12px auto 0;height:40px}
 @media(max-width:850px){
  .opening,.context,.tiles,.hero-media-stack,.ctf-gallery-grid,.ctf-section-grid,.ecom-section-grid,.grid-2,.grid-3{grid-template-columns:100%;gap:34px}
- .opening{padding:48px 0 16vw;gap:16vw}
+ .opening{padding:48px 0 12vw}
  .summary h1,.catalog h1{font-size:14.2vw}
  .catalog{padding:56px 0}
- .planet-print{width:82%;margin:auto}
- .noflyer .planet-print{margin:5vw auto}
+ .opening{gap:40px}
+ .shot img{margin:auto}
  .summary .pill,.filter-bar button{padding:0 14px;height:42px;font-size:14px}
  .folio{font-size:10px;letter-spacing:.06em}
  .project-detail-card{padding-left:0}
@@ -85,7 +71,6 @@ dialog button{margin:12px auto 0;height:40px}
 }
 .ecom-sticky-nav ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:8px 24px}
 .ecom-gallery-section figure{max-width:920px;margin:auto}
-.opening .print img{cursor:zoom-in}
 .noflyer-gallery{max-width:980px;margin:auto;align-items:start}
 .noflyer-gallery figure:nth-child(-n+2){max-width:365px;margin:auto}
 .noflyer-gallery figure:nth-child(-n+2) img{max-width:285px;margin:0 auto 20px}

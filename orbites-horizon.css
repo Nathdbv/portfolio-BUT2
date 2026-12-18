@@ -91,7 +91,7 @@ details[open] i{rotate:45deg;background:var(--hot);color:#171414;border-color:tr
  .explore{bottom:3%}
  #savoir-faire{padding-block:58px}
  #savoir-faire .heading{flex-direction:row;align-items:center;gap:8px}
- .expand{height:36px;font-size:14px;padding:0 13px}
+ .expand{height:44px;font-size:15px;padding:0 16px;flex:none}
  summary{grid-template-columns:31px 1fr 35px;gap:4px;font-size:24px;padding:23px 0}
  summary i{width:35px;height:35px}
  summary .micro{font-size:12px}
