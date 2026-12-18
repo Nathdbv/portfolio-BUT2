@@ -5,45 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#101116">
-<title>Portfolio d’Apprentissage — Nathan Dabonneville</title>
-<meta name="description" content="Bilan réflexif sur les compétences C2, C3 et C4 acquises jusqu’au niveau 2 dans le cadre du BUT Informatique parcours IAMSI.">
 <link rel="icon" type="image/svg+xml" href="Images/orbites/favicon.svg">
+<title>Apprentissage — Nathan Dabonneville</title>
+<meta name="description" content="Les compétences Optimiser, Administrer et Gérer du BUT Informatique, parcours IAMSI : dix apprentissages critiques reliés aux projets de Nathan Dabonneville.">
 <link rel="stylesheet" href="orbites-base.css?v=lang3">
 <link rel="stylesheet" href="orbites.css?v=motion3">
-<link rel="stylesheet" href="orbites-projets.css?v=5">
-<style>
-.ac-hero .intro{max-width:min(58rem,72vw)}
-.ac-hero h1{font-size:min(10vw,18vh)}
-.ac-hero .bio{max-width:46ch;font-size:clamp(17px,1.35vw,23px);color:#d4d0cb}
-.ac-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(26px,3.8vh,48px)}
-.ac-jump a{padding:9px 18px;border:1px solid #fff4;border-radius:40px;font-size:15px;display:inline-flex;align-items:center;gap:10px}
-.ac-jump a span{color:var(--hot)}
-.ac-jump a:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.ac-jump a:hover span{color:var(--ink)}
-.ac-card{padding:clamp(46px,5.5vw,96px) 0;border-top:1px solid #fff2}
-.ac-card:first-child{border-top:0}
-.ac-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
-.ac-head h2{margin:0;font-size:clamp(32px,3.4vw,60px);line-height:1.05}
-.ac-badge{padding:5px 14px;border:1px solid color-mix(in srgb,var(--ac-accent,var(--hot)) 55%,transparent);border-radius:40px;background:color-mix(in srgb,var(--ac-accent,var(--hot)) 12%,transparent);color:color-mix(in srgb,var(--ac-accent,var(--hot)) 82%,white);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;white-space:nowrap}
-.ac-obj{color:#d8d5d0;max-width:62ch;margin-bottom:28px}
-.ac-sub{color:var(--ac-accent,var(--hot));margin:0 0 14px}
-.ac-table{width:100%;margin-bottom:28px}
-.ac-code{display:inline-block;padding:3px 10px;border-radius:6px;background:color-mix(in srgb,var(--ac-accent,var(--hot)) 14%,transparent);color:color-mix(in srgb,var(--ac-accent,var(--hot)) 82%,white);font-size:13px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
-.ac-traces{display:flex;flex-wrap:wrap;gap:14px}
-.ac-trace{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 22px;border:1px solid #fff3;border-radius:14px;background:#ffffff05;color:var(--paper);text-decoration:none;flex:1 1 260px;transition:border-color .25s,background .25s,transform .25s}
-.ac-trace:hover{border-color:var(--ac-accent,var(--hot));background:#ffffff0b;color:var(--paper);text-decoration:none;transform:translateY(-2px)}
-.ac-trace svg{color:var(--ac-accent,var(--hot));transform:rotate(-45deg);transition:translate .25s}
-.ac-trace:hover svg{translate:3px -3px}
-.ac-bilan p{max-width:66ch;margin-bottom:1.1em}
-@media(max-width:850px){
- .ac-hero .intro{max-width:none;padding:48px 0 36px}
- .ac-hero h1{font-size:14.5vw}
-}
-@media(max-width:600px){
- .ac-table td{padding:5px 0}
- .ac-table td[data-label]:before{content:attr(data-label) " — ";color:var(--hot);font-size:12px;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
-}
-</style>
+<link rel="stylesheet" href="orbites-apprentissage.css?v=5">
+<link rel="alternate" hreflang="fr" href="apprentissage.html">
+<link rel="alternate" hreflang="en" href="en/apprentissage.html">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -51,163 +20,135 @@
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
 </svg>
 <main id="main">
-<section class="hero ac-hero" id="accueil">
+<section class="hero learn-hero" id="accueil">
+ <div class="nebula" aria-hidden="true"><canvas></canvas></div>
  <header class="row">
   <div class="lang">
    <button class="lang-btn" aria-expanded="false" aria-controls="langues" aria-label="Langue : français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
-   <ul id="langues" hidden><li><a href="apprentissage.html" hreflang="fr" lang="fr" aria-current="true"><span>FR</span>Français</a></li><li><a href="en/competences.html" hreflang="en" lang="en"><span>EN</span>English</a></li></ul>
+   <ul id="langues" hidden><li><a href="apprentissage.html" hreflang="fr" lang="fr" aria-current="true"><span>FR</span>Français</a></li><li><a href="en/apprentissage.html" hreflang="en" lang="en"><span>EN</span>English</a></li></ul>
   </div>
   <nav id="nav"><a href="index.html">Accueil</a><a href="work.html">Projets</a><a href="competences.html">Compétences</a><a href="#accueil" aria-current="page">Apprentissage</a><a href="about.html">À propos</a></nav>
   <a href="#contact" class="pill">Me contacter <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 9H21M3 15H21"/></svg></button>
  </header>
+ <svg class="charts" viewBox="0 0 720 640" role="navigation" aria-label="Compétences, une constellation chacune">
+  <a href="#c2" id="ciel-c2" style="--tone:#ff7a5c"><path class="hit" d="M60 225L185 105L300 205L440 62"/><path class="link" d="M60 225L185 105L300 205L440 62"/><g class="star" transform="translate(60 225)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(185 105)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(300 205)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(440 62)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><text x="300" y="252" text-anchor="middle">Optimiser</text></a>
+  <a href="#c3" id="ciel-c3" style="--tone:#62cbd4"><path class="hit" d="M520 236L672 330L492 412Z"/><path class="link" d="M520 236L672 330L492 412Z"/><g class="star" transform="translate(520 236)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(672 330)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(492 412)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><text x="492" y="460" text-anchor="middle">Administrer</text></a>
+  <a href="#c4" id="ciel-c4" style="--tone:#ffc07a"><path class="hit" d="M110 400L232 536L420 500"/><path class="link" d="M110 400L232 536L420 500"/><g class="star" transform="translate(110 400)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(232 536)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(420 500)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><text x="232" y="592" text-anchor="middle">Gérer</text></a>
+ </svg>
  <div class="intro">
-  <div class="edition micro">BUT Informatique &nbsp;/&nbsp; Parcours IAMSI</div>
-  <h1>Portfolio d’<span>Apprentissage</span></h1>
-  <p class="bio">Bilan réflexif sur les 3 compétences du B.U.T. Informatique qui s’arrêtent au niveau 2 dans le parcours D (<em>Intégration d’Applications et Management des SI</em>). Pour chaque compétence : les apprentissages critiques (AC) du référentiel national et les traces concrètes de validation.</p>
-  <div class="ac-jump" role="navigation" aria-label="Accès rapide aux compétences">
-   <a href="#c2"><span class="micro">C2</span>Optimiser</a>
-   <a href="#c3"><span class="micro">C3</span>Administrer</a>
-   <a href="#c4"><span class="micro">C4</span>Gérer des données</a>
-   <a href="#bilan"><span class="micro">04</span>Bilan réflexif</a>
-  </div>
+  <div class="edition micro">BUT Informatique / Parcours IAMSI</div>
+  <h1>Apprentissage</h1>
+  <p class="bio">Trois compétences du BUT Informatique que j’ai menées jusqu’au niveau 2. Chaque étoile est un apprentissage critique, relié au projet où je l’ai mis en pratique.</p>
  </div>
  <div class="bottom row">
-  <span class="micro">Compétences niveau 2 · Référentiel national</span>
+  <span class="micro">3 compétences, 10 apprentissages critiques</span>
   <a class="scroll micro" href="#c2">Parcourir <svg><use href="#arrow"/></svg></a>
  </div>
 </section>
 
-<div class="reading" id="contenu">
- <article class="ac-card" id="c2" style="--ac-accent:#ff6b57">
-  <div class="ac-head">
-   <h2>C2 — Optimiser des applications informatiques</h2>
-   <span class="ac-badge">Niveau 2 atteint</span>
-  </div>
-  <p class="ac-obj"><strong>Objectif niveau 2 :</strong> Sélectionner les algorithmes adéquats pour répondre à un problème donné.</p>
-  <div class="micro ac-sub">Apprentissages critiques (AC) — Niveau 2</div>
-  <table class="ac-table">
-   <thead>
-    <tr>
-     <th style="width:14%">AC</th>
-     <th style="width:44%">Intitulé officiel</th>
-     <th style="width:42%">Comment je l’ai validé</th>
-    </tr>
-   </thead>
-   <tbody>
-    <tr>
-     <td><span class="ac-code">AC22.01</span></td>
-     <td data-label="Intitulé">Choisir des structures de données complexes adaptées au problème</td>
-     <td data-label="Validation">Modélisation et optimisation des requêtes de panier (sessions vs BDD) sur le site e-commerce PHP</td>
-    </tr>
-    <tr>
-     <td><span class="ac-code">AC22.02</span></td>
-     <td data-label="Intitulé">Utiliser des techniques algorithmiques adaptées pour des problèmes complexes</td>
-     <td data-label="Validation">Développement de la logique de jeu en C# (Unity) lors de la Game Jam, gestion des collisions et états</td>
-    </tr>
-    <tr>
-     <td><span class="ac-code">AC22.03</span></td>
-     <td data-label="Intitulé">Comprendre les enjeux et moyens de sécurisation des données et du code</td>
-     <td data-label="Validation">Implémentation du hachage de mots de passe (sel/poivre) et requêtes préparées PDO contre injections SQL</td>
-    </tr>
-    <tr>
-     <td><span class="ac-code">AC22.04</span></td>
-     <td data-label="Intitulé">Évaluer l’impact environnemental et sociétal des solutions informatiques</td>
-     <td data-label="Validation">Optimisation du poids des assets web, hébergement raisonné (VPS Debian), choix de technologies légères</td>
-    </tr>
-   </tbody>
-  </table>
-  <div class="ac-traces">
-   <a href="project-ecommerce-php.html" class="ac-trace"><span>Trace : <strong>Site E-commerce PHP</strong></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-   <a href="project-code-game-jam.html" class="ac-trace"><span>Trace : <strong>Code Game Jam</strong></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </div>
- </article>
+<section class="skill" id="c2" style="--tone:#ff7a5c">
+ <div class="map">
+  <svg class="chart" viewBox="0 0 400 300" aria-hidden="true"><path class="rail" d="M36 222L140 96"/><path class="link" pathLength="1" data-to="1" d="M36 222L140 96"/><path class="rail" d="M140 96L236 186"/><path class="link" pathLength="1" data-to="2" d="M140 96L236 186"/><path class="rail" d="M236 186L352 52"/><path class="link" pathLength="1" data-to="3" d="M236 186L352 52"/><g class="star" transform="translate(36 222)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">22.01</text></g><g class="star" transform="translate(140 96)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">22.02</text></g><g class="star" transform="translate(236 186)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">22.03</text></g><g class="star" transform="translate(352 52)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">22.04</text></g></svg>
+  <h2>Optimiser</h2>
+  <p class="official">C2 : optimiser des applications informatiques. Sélectionner les algorithmes adéquats pour répondre à un problème donné.</p>
+  <p class="level">Niveau 2 atteint</p>
+ </div>
+ <ol class="proofs">
+   <li class="proof" id="ac22-01">
+    <div class="code">AC22.01</div>
+    <p class="did">Le panier en cours vit dans la session, les commandes validées dans la base SQL. Chaque donnée est rangée selon sa durée de vie.</p>
+    <p class="asked">Choisir des structures de données complexes adaptées au problème</p>
+    <div class="traces"><a href="project-ecommerce-php.html"><span>E-commerce PHP</span> <small>17,25/20</small><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+   <li class="proof" id="ac22-02">
+    <div class="code">AC22.02</div>
+    <p class="did">La vérification du login attend 400 ms après la dernière frappe, puis ignore les réponses devenues obsolètes. Le code de profil est tiré à nouveau tant qu’il n’est pas unique.</p>
+    <p class="asked">Utiliser des techniques algorithmiques adaptées pour des problèmes complexes</p>
+    <div class="traces"><a href="project-annuaire-symfony.html"><span>Annuaire Symfony</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+   <li class="proof" id="ac22-03">
+    <div class="code">AC22.03</div>
+    <p class="did">L’API publique ne renvoie que ce que le voyageur a le droit de voir. Les jetons de connexion sont renouvelés et chaque entrée est validée.</p>
+    <p class="asked">Comprendre les enjeux et moyens de sécurisation des données et du code</p>
+    <div class="traces"><a href="project-noflyer.html"><span>NoFlyer</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+   <li class="proof" id="ac22-04">
+    <div class="code">AC22.04</div>
+    <p class="did">Le budget quotidien de l’assistant IA est plafonné, et le RGPD a guidé le traitement des données des voyageurs.</p>
+    <p class="asked">Évaluer l’impact environnemental et sociétal des solutions informatiques</p>
+    <div class="traces"><a href="project-noflyer.html"><span>NoFlyer</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+ </ol>
+</section>
 
- <article class="ac-card" id="c3" style="--ac-accent:#5ec2cc">
-  <div class="ac-head">
-   <h2>C3 — Administrer des systèmes informatiques communicants complexes</h2>
-   <span class="ac-badge">Niveau 2 atteint</span>
-  </div>
-  <p class="ac-obj"><strong>Objectif niveau 2 :</strong> Déployer des services dans une architecture réseau.</p>
-  <div class="micro ac-sub">Apprentissages critiques (AC) — Niveau 2</div>
-  <table class="ac-table">
-   <thead>
-    <tr>
-     <th style="width:14%">AC</th>
-     <th style="width:44%">Intitulé officiel</th>
-     <th style="width:42%">Comment je l’ai validé</th>
-    </tr>
-   </thead>
-   <tbody>
-    <tr>
-     <td><span class="ac-code">AC23.01</span></td>
-     <td data-label="Intitulé">Concevoir et développer des applications communicantes</td>
-     <td data-label="Validation">Orchestration Docker multi-conteneurs (CTFd + défis isolés), communication inter-services via réseau Docker</td>
-    </tr>
-    <tr>
-     <td><span class="ac-code">AC23.02</span></td>
-     <td data-label="Intitulé">Utiliser des serveurs et des services réseaux virtualisés</td>
-     <td data-label="Validation">Déploiement sur VPS Debian, reverse proxy Nginx, gestion via Portainer, filtrage réseau (allow-list IPv4)</td>
-    </tr>
-    <tr>
-     <td><span class="ac-code">AC23.03</span></td>
-     <td data-label="Intitulé">Sécuriser les services et données d’un système</td>
-     <td data-label="Validation">Politique Zero Trust, isolation des défis CTF par conteneur, restriction d’accès par IP</td>
-    </tr>
-   </tbody>
-  </table>
-  <div class="ac-traces">
-   <a href="project-ctf-case-404.html" class="ac-trace"><span>Trace principale : <strong>SAÉ 3.01 — Case 404 (CTF)</strong> · 19,5/20 (Note technique produit)</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </div>
- </article>
+<section class="skill" id="c3" style="--tone:#62cbd4">
+ <div class="map">
+  <svg class="chart" viewBox="0 0 400 300" aria-hidden="true"><path class="rail" d="M66 74L338 136"/><path class="link" pathLength="1" data-to="1" d="M66 74L338 136"/><path class="rail" d="M338 136L134 250"/><path class="link" pathLength="1" data-to="2" d="M338 136L134 250"/><path class="rail" d="M134 250L66 74"/><path class="link" pathLength="1" data-to="2" d="M134 250L66 74"/><g class="star" transform="translate(66 74)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="-24" text-anchor="middle">23.01</text></g><g class="star" transform="translate(338 136)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">23.02</text></g><g class="star" transform="translate(134 250)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">23.03</text></g></svg>
+  <h2>Administrer</h2>
+  <p class="official">C3 : administrer des systèmes informatiques communicants complexes. Déployer des services dans une architecture réseau.</p>
+  <p class="level">Niveau 2 atteint</p>
+ </div>
+ <ol class="proofs">
+   <li class="proof" id="ac23-01">
+    <div class="code">AC23.01</div>
+    <p class="did">CTFd et les défis tournent dans des conteneurs séparés, reliés par le réseau Docker. Un webhook relie la plateforme à Discord.</p>
+    <p class="asked">Concevoir et développer des applications communicantes</p>
+    <div class="traces"><a href="project-ctf-case-404.html"><span>Case 404</span> <small>19,5/20, note technique</small><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+   <li class="proof" id="ac23-02">
+    <div class="code">AC23.02</div>
+    <p class="did">La plateforme est déployée sur un VPS Debian, derrière un reverse proxy Nginx. Portainer sert à suivre les conteneurs.</p>
+    <p class="asked">Utiliser des serveurs et des services réseaux virtualisés</p>
+    <div class="traces"><a href="project-ctf-case-404.html"><span>Case 404</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+   <li class="proof" id="ac23-03">
+    <div class="code">AC23.03</div>
+    <p class="did">Chaque défi est isolé dans son propre conteneur, et Nginx n’accepte que les adresses IP autorisées.</p>
+    <p class="asked">Sécuriser les services et données d’un système</p>
+    <div class="traces"><a href="project-ctf-case-404.html"><span>Case 404</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+ </ol>
+</section>
 
- <article class="ac-card" id="c4" style="--ac-accent:#ff9848">
-  <div class="ac-head">
-   <h2>C4 — Gérer des données de l’information</h2>
-   <span class="ac-badge">Niveau 2 atteint</span>
-  </div>
-  <p class="ac-obj"><strong>Objectif niveau 2 :</strong> Optimiser une base de données, interagir avec une application et mettre en œuvre la sécurité.</p>
-  <div class="micro ac-sub">Apprentissages critiques (AC) — Niveau 2</div>
-  <table class="ac-table">
-   <thead>
-    <tr>
-     <th style="width:14%">AC</th>
-     <th style="width:44%">Intitulé officiel</th>
-     <th style="width:42%">Comment je l’ai validé</th>
-    </tr>
-   </thead>
-   <tbody>
-    <tr>
-     <td><span class="ac-code">AC24.01</span></td>
-     <td data-label="Intitulé">Optimiser les modèles de données de l’entreprise</td>
-     <td data-label="Validation">Modélisation MCD/MLD stricte du site e-commerce (produits, commandes, utilisateurs), requêtes SQL optimisées avec indexes</td>
-    </tr>
-    <tr>
-     <td><span class="ac-code">AC24.02</span></td>
-     <td data-label="Intitulé">Assurer la confidentialité des données (intégrité et sécurité)</td>
-     <td data-label="Validation">Authentification sécurisée (hash sel/poivre), CRUD admin avec contrôle d’accès, intégrité référentielle en base</td>
-    </tr>
-    <tr>
-     <td><span class="ac-code">AC24.03</span></td>
-     <td data-label="Intitulé">Organiser la restitution de données à travers la programmation et la visualisation</td>
-     <td data-label="Validation">Historique commandes par utilisateur (tri, filtrage), page admin avec restitution structurée des données produits</td>
-    </tr>
-   </tbody>
-  </table>
-  <div class="ac-traces">
-   <a href="project-ecommerce-php.html" class="ac-trace"><span>Trace principale : <strong>Projet E-commerce PHP</strong> · 17,25/20</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </div>
- </article>
+<section class="skill" id="c4" style="--tone:#ffc07a">
+ <div class="map">
+  <svg class="chart" viewBox="0 0 400 300" aria-hidden="true"><path class="rail" d="M48 76L152 226"/><path class="link" pathLength="1" data-to="1" d="M48 76L152 226"/><path class="rail" d="M152 226L350 168"/><path class="link" pathLength="1" data-to="2" d="M152 226L350 168"/><g class="star" transform="translate(48 76)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">24.01</text></g><g class="star" transform="translate(152 226)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">24.02</text></g><g class="star" transform="translate(350 168)"><circle r="15"/><use href="#flare" x="-12" y="-12" width="24" height="24"/><text y="33" text-anchor="middle">24.03</text></g></svg>
+  <h2>Gérer</h2>
+  <p class="official">C4 : gérer des données de l’information. Optimiser une base de données, interagir avec une application et mettre en œuvre la sécurité.</p>
+  <p class="level">Niveau 2 atteint</p>
+ </div>
+ <ol class="proofs">
+   <li class="proof" id="ac24-01">
+    <div class="code">AC24.01</div>
+    <p class="did">J’ai modélisé les produits, les commandes et les utilisateurs d’une boutique. Sur NoFlyer, le mode hôtel a fait évoluer le modèle d’une application déjà en production.</p>
+    <p class="asked">Optimiser les modèles de données de l’entreprise</p>
+    <div class="traces"><a href="project-ecommerce-php.html"><span>E-commerce PHP</span> <small>17,25/20</small><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="project-noflyer.html"><span>NoFlyer</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+   <li class="proof" id="ac24-02">
+    <div class="code">AC24.02</div>
+    <p class="did">Les mots de passe sont hachés, et un jeton CSRF protège la suppression du compte. L’adresse d’un profil repose sur un code aléatoire, pas sur son identifiant en base.</p>
+    <p class="asked">Assurer la confidentialité des données (intégrité et sécurité)</p>
+    <div class="traces"><a href="project-annuaire-symfony.html"><span>Annuaire Symfony</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+   <li class="proof" id="ac24-03">
+    <div class="code">AC24.03</div>
+    <p class="did">Le tableau de bord de NoFlyer affiche les scans des QR codes sur 7 jours et le logement le plus consulté. Sur la boutique, chaque client retrouve l’historique de ses commandes.</p>
+    <p class="asked">Organiser la restitution de données à travers la programmation et la visualisation</p>
+    <div class="traces"><a href="project-noflyer.html"><span>NoFlyer</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="project-ecommerce-php.html"><span>E-commerce PHP</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </li>
+ </ol>
+</section>
 
- <article class="ac-card ac-bilan" id="bilan" style="--ac-accent:#ff8248">
-  <div class="ac-head">
-   <h2>Bilan réflexif — Parcours IAMSI</h2>
-   <span class="ac-badge">Prise de recul</span>
-  </div>
-  <p>Ces trois compétences (Optimiser, Administrer, Gérer), bien qu’elles s’arrêtent au niveau 2 dans mon parcours IAMSI, ont façonné mon profil d’intégrateur et développeur. Le CTF Case 404 m’a permis de <strong>dépasser le cadre académique</strong> en livrant un produit fonctionnel et sécurisé à un vrai client (Yggame), tandis que le projet e-commerce m’a donné une maîtrise concrète de l’optimisation et de la gestion de données en situation réelle.</p>
-  <p>Si je devais retenir une leçon transversale de ce BUT : l’ingénierie logicielle (infra, data, algo) n’a de valeur que si elle garantit un <strong>système d’information cohérent et performant</strong>. C’est cette rigueur technique qui guide ma polyvalence, que ce soit pour orchestrer des services complexes ou pour optimiser les performances d’un jeu lors d’une Game Jam.</p>
- </article>
-</div>
+<section class="sum" id="bilan" style="--tone:#ff8248">
+ <h2>Bilan réflexif</h2>
+ <p class="lesson">L’ingénierie logicielle n’a de valeur que si elle garantit un système d’information cohérent et performant.</p>
+ <div class="words">
+  <p>Ces trois compétences s’arrêtent au niveau 2 dans mon parcours IAMSI, mais elles ont façonné mon profil d’intégrateur et de développeur. Case 404 m’a permis de dépasser le cadre académique en livrant une plateforme fonctionnelle à un vrai client, l’association Yggame. Le projet e-commerce m’a donné une pratique concrète de la gestion de données.</p>
+  <p>Cette rigueur guide ma polyvalence, que ce soit pour déployer des services, faire évoluer un modèle de données ou livrer un prototype pendant une game jam.</p>
+ </div>
+ <svg class="whole" viewBox="0 0 720 640" aria-hidden="true"><g style="--tone:#ff7a5c"><path class="link" d="M60 225L185 105L300 205L440 62"/><g class="star" transform="translate(60 225)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(185 105)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(300 205)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(440 62)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g></g><g style="--tone:#62cbd4"><path class="link" d="M520 236L672 330L492 412Z"/><g class="star" transform="translate(520 236)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(672 330)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(492 412)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g></g><g style="--tone:#ffc07a"><path class="link" d="M110 400L232 536L420 500"/><g class="star" transform="translate(110 400)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(232 536)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g><g class="star" transform="translate(420 500)"><circle r="17"/><use href="#flare" x="-13.6" y="-13.6" width="27.2" height="27.2"/></g></g></svg>
+</section>
 
 <section class="contact" id="contact">
  <div class="seam" aria-hidden="true"><svg><use href="#flare"/></svg></div>
@@ -223,5 +164,6 @@
 </main>
 <footer><span>© 2026 Nathan Dabonneville</span><a href="index.html">Accueil</a><a href="competences.html">Compétences</a><a href="#accueil">Retour en haut ↑</a></footer>
 <script src="orbites-ui.js?v=lang3"></script>
+<script src="nebuleuse.js?v=4"></script>
 </body>
 </html>
