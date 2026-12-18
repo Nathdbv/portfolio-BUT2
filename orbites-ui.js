@@ -79,6 +79,14 @@ function makePlume(right, diffuse=false){
   ctx.fillStyle=g;
   ctx.fillRect(0,y,canvas.width,1);
  }
+ // Côté texte, le voile s'éteint avant le bord de l'image pour ne jamais laisser de coupure nette.
+ const fade=ctx.createLinearGradient(0,0,canvas.width,0);
+ fade.addColorStop(.55,'#000');
+ fade.addColorStop(1,'#0000');
+ ctx.globalAlpha=1;
+ ctx.globalCompositeOperation='destination-in';
+ ctx.fillStyle=fade;
+ ctx.fillRect(0,0,canvas.width,canvas.height);
  return 'url('+canvas.toDataURL()+')';
 }
 const decorateSection=section=>{
