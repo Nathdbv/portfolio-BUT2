@@ -41,7 +41,8 @@
 .reading h4{margin:0}
 .reading p,.reading li,.filter-bar,.ecom-sticky-nav{margin:0 0 .8em}
 .reading ul{padding-left:1.1em}
-.reading a:hover,.highlight{color:var(--hot);text-decoration:underline}
+.reading a:hover{color:var(--hot);text-decoration:underline}
+.fact.highlight{color:var(--hot);border-color:#ff824888;background:#ff824814;font-weight:600;text-decoration:none}
 .context{grid-template-columns:1.3fr 1fr;gap:8vw}
 .context>div:first-child>p:first-child,.hero-subtitle p:first-child{color:var(--paper);font-size:1.28em;line-height:1.32}
 .stats-bar{margin-top:30px}
@@ -61,8 +62,9 @@
 .reading .next{display:block;font-size:clamp(42px,6vw,108px);line-height:1.1}
 .next .micro{margin-bottom:20px}
 .next svg{width:.9em;height:.9em;color:var(--hot)}
-dialog{background:var(--ink);color:var(--paper);padding:12px;border:1px solid #fff3;border-radius:14px}
-dialog::backdrop{background:#060709e8}
+dialog{background:var(--ink);color:var(--paper);padding:12px;border:1px solid #fff3;border-radius:14px;opacity:1;transform:scale(1);transition:opacity .22s ease-out,transform .22s cubic-bezier(.22,1,.36,1)}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96)}}
+dialog::backdrop{background:#060709e8;backdrop-filter:blur(6px)}
 dialog{max-width:98vw;max-height:98svh}
 .zoom-area{overflow:auto;max-height:calc(96svh - 84px);max-width:93vw}
 dialog img{display:block;max-width:100%;max-height:calc(96svh - 84px);margin:auto;cursor:zoom-in}
@@ -84,7 +86,7 @@ dialog button{margin:12px auto 0;height:40px}
 .ecom-sticky-nav ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:8px 24px}
 .ecom-gallery-section figure{max-width:920px;margin:auto}
 .opening .print img{cursor:zoom-in}
-.noflyer-gallery{max-width:980px;margin:auto}
+.noflyer-gallery{max-width:980px;margin:auto;align-items:start}
 .noflyer-gallery figure:nth-child(-n+2){max-width:365px;margin:auto}
 .noflyer-gallery figure:nth-child(-n+2) img{max-width:285px;margin:0 auto 20px}
 .noflyer-gallery figure:last-child,.hero-media-stack figure:last-child:nth-child(odd){grid-column:1/-1}

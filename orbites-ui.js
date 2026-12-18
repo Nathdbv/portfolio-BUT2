@@ -18,9 +18,12 @@ copy.onclick=async()=>{
  }
 };
 const menu=document.querySelector('.menu'), nav=document.querySelector('nav');
+const menuPath=menu?.querySelector('path');
 function toggleMenu(open){
  nav.classList.toggle('open',open);
  menu.setAttribute('aria-expanded',open);
+ menu.setAttribute('aria-label',open?(EN?'Close menu':'Fermer le menu'):'Menu');
+ if(menuPath) menuPath.setAttribute('d',open?'M5 5L19 19M19 5L5 19':'M3 9H21M3 15H21');
 }
 // Laisser assez de place pour aligner la dernière ancre, même si le pied de page change de hauteur.
 const footer=document.querySelector('footer');
@@ -47,15 +50,15 @@ menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
 // Tirage unique par section pour éviter tout changement pendant le défilement.
 function makePlume(right, diffuse=false){
  const canvas=document.createElement('canvas');
- canvas.width=320;
- canvas.height=640;
+ canvas.width=160;
+ canvas.height=320;
  const ctx=canvas.getContext('2d');
  if(!ctx) return 'none';
  const range=(min,max)=>min+Math.random()*(max-min);
  const phase=range(-1.3,1.3), turn=range(3.2,6.3);
- const sweep=range(80,144), tilt=range(-190,190);
- const focus=range(.36,.64), width=diffuse?88:range(24,56);
- const bend=range(-46,46);
+ const sweep=range(40,72), tilt=range(-95,95);
+ const focus=range(.36,.64), width=diffuse?44:range(12,28);
+ const bend=range(-23,23);
  if(right){ctx.translate(canvas.width,0);ctx.scale(-1,1)}
  for(let y=0;y<canvas.height;y++){
   const u=y/canvas.height, t=u-.5;
@@ -78,7 +81,7 @@ function makePlume(right, diffuse=false){
  }
  return 'url('+canvas.toDataURL()+')';
 }
-document.querySelectorAll('.hero,.projects,.journey,#savoir-faire,.contact').forEach(section=>{
+const decorateSection=section=>{
  const dawn=section.classList.contains('dawn');
  section.style.setProperty('--plume',makePlume(dawn,dawn));
  if(section===contact) section.style.setProperty('--mist',makePlume(true,true));
@@ -92,6 +95,12 @@ document.querySelectorAll('.hero,.projects,.journey,#savoir-faire,.contact').for
   return `radial-gradient(circle at ${i%2?edge:100-edge}% ${Math.random()*100}%,${light},transparent ${1+Math.random()*1.5}px)`;
  }).join(',');
  section.prepend(dust);
+};
+const sections=[...document.querySelectorAll('.hero,.projects,.journey,#savoir-faire,.contact')];
+const idle=window.requestIdleCallback||(cb=>setTimeout(cb,1));
+sections.forEach((section,i)=>{
+ if(i===0) decorateSection(section);
+ else idle(()=>decorateSection(section));
 });
 const magnetic=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 document.querySelectorAll('.pill,.cv,.copy').forEach(button=>{
@@ -121,4 +130,50 @@ if(langButton){
  document.addEventListener('click',event=>{if(!event.target.closest('.lang'))setLang(false);});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!langList.hidden){setLang(false);langButton.focus();}});
  langList.addEventListener('focusout',event=>{if(!event.relatedTarget?.closest('.lang'))setLang(false);});
+}
+
+// Liens sociaux externes dans un nouvel onglet.
+document.querySelectorAll('.social a[href^="http"]').forEach(link=>{
+ link.target='_blank';
+ link.rel='noopener noreferrer';
+});
+
+// Galerie Memory Layer : clavier et balayage tactile sur mobile.
+const feature=document.querySelector('.feature');
+const galleryButtons=feature?.querySelectorAll('.gallery button');
+if(feature && galleryButtons?.length===2){
+ let touchX=null;
+ feature.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+ feature.addEventListener('touchend',e=>{
+  if(touchX===null) return;
+  const dx=e.changedTouches[0].clientX-touchX;
+  touchX=null;
+  if(Math.abs(dx)>45) galleryButtons[dx<0?1:0].click();
+ },{passive:true});
+ feature.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft') galleryButtons[0].click();
+  else if(e.key==='ArrowRight') galleryButtons[1].click();
+ });
+}
+
+// Révélations douces au défilement (uniquement sous la ligne de flottaison, jamais bloquées).
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches && 'IntersectionObserver' in window){
+ const targets=[...document.querySelectorAll('.feature,.pair>a,.ledger li,.journey li,.plans p,.interests>div,#savoir-faire details,.project-detail-card,.reading figure,.ac-card')];
+ const pending=[];
+ const reveal=el=>{el.classList.add('revealed');observer.unobserve(el)};
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting) reveal(entry.target)});
+ },{rootMargin:'0px 0px -6% 0px',threshold:.01});
+ targets.forEach(el=>{
+  const rect=el.getBoundingClientRect();
+  if(rect.top>=window.innerHeight*.98){
+   el.classList.add('will-reveal');
+   observer.observe(el);
+   pending.push(el);
+  }
+ });
+ const revealVisible=()=>pending.forEach(el=>{
+  if(!el.classList.contains('revealed') && el.getBoundingClientRect().top<window.innerHeight*1.05) reveal(el);
+ });
+ window.addEventListener('hashchange',()=>requestAnimationFrame(revealVisible));
 }

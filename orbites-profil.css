@@ -28,8 +28,8 @@
 .journey ol:before{content:"";position:absolute;inset:6px auto 0 0;width:1px;background:linear-gradient(#ff8945,#993a22,#147f88 75%,transparent)}
 .journey li{position:relative;padding-bottom:48px}
 .journey li:last-child{padding-bottom:0}
-.journey li:before{content:"";position:absolute;left:-4vw;top:7px;translate:-50% -50%;width:9px;height:9px;border-radius:50%;background:#101116;border:1px solid var(--hot)}
-.journey li:first-child:before,.journey li:hover:before{background:#ffbc83;box-shadow:0 0 15px 3px #ff5c22}
+.journey li:before{content:"";position:absolute;left:-4vw;top:7px;translate:-50% -50%;width:9px;height:9px;border-radius:50%;background:#101116;border:1px solid var(--hot);transition:background .28s,box-shadow .28s,transform .28s}
+.journey li:first-child:before,.journey li:hover:before{background:#ffbc83;box-shadow:0 0 15px 3px #ff5c22;transform:scale(1.18)}
 .journey .micro{color:var(--hot)}
 .journey h3{margin:12px 0;font-size:clamp(28px,2.65vw,52px);letter-spacing:-.05em}
 .journey h3 svg{width:.68em;height:.68em;color:var(--hot)}

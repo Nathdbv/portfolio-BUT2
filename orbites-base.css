@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--ink:#111216;--paper:#faf6ed;--hot:#ff8248;--edge:6vw;color-scheme:dark;scroll-behavior:smooth}
+:root{--ink:#111216;--paper:#faf6ed;--hot:#ff8248;--edge:max(6vw,calc((100vw - 1440px) / 2));color-scheme:dark;scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--paper);font:16px Arial,sans-serif}
 a,button{color:inherit;text-decoration:none;transition:color .25s,background .25s,border-color .25s}
 button{font:inherit;cursor:pointer;background:none;padding:0}
@@ -14,7 +14,7 @@ svg{width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.5;fl
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10111666,transparent 65%),linear-gradient(0deg,#0d101557,transparent 16%,transparent 85%,#10111644)}
 .orbit{position:absolute;top:48%;left:76%;width:54vw;height:auto;transform:translate(-50%,-50%) rotate(-24deg);stroke-width:.7;overflow:visible;transition:opacity .5s}
 header.row{justify-content:flex-end;padding-top:clamp(26px,4.6vh,60px);position:relative;z-index:2}
-nav{gap:3vw;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:17px}
+nav{gap:clamp(18px,2.4vw,42px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:17px}
 nav a{position:relative}
 nav a[aria-current]:before{content:"";position:absolute;width:6px;height:6px;border-radius:100%;background:var(--hot);left:-14px;top:calc(50% - 3px)}
 .pill,.gallery button,.menu{border:1px solid #fff7eb70;border-radius:60px;justify-content:center}
@@ -54,11 +54,15 @@ footer a:last-child{margin-left:auto}
  .primary{padding:0 18px;gap:12px}
 }
 @media(max-width:850px){
- .menu{display:grid;width:40px;height:40px}
+ .menu{display:grid;width:40px;height:40px;transition:border-color .25s,background .25s}
+ .menu svg{transition:transform .28s cubic-bezier(.22,1,.36,1)}
+ .menu[aria-expanded=true]{border-color:#ff824899;background:#ff82481a}
+ .menu[aria-expanded=true] svg{transform:rotate(90deg)}
  header .pill{margin-left:auto;margin-right:10px;padding:0 15px;height:40px;font-size:14px;gap:10px}
- nav{display:none;top:calc(100% + 12px);width:100%;background:#18191d;border-radius:16px;padding:26px 36px;gap:24px;align-items:start}
- nav.open{display:flex;flex-direction:column}
+ nav{display:none;top:calc(100% + 12px);width:100%;background:#16171ce8;border:1px solid #fff7eb24;backdrop-filter:blur(18px);box-shadow:0 20px 50px #000a;border-radius:16px;padding:26px 36px;gap:24px;align-items:start}
+ nav.open{display:flex;flex-direction:column;animation:menu-drop .24s cubic-bezier(.22,1,.36,1)}
 }
+@keyframes menu-drop{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(max-width:400px){.location{font-size:0}.location:after{content:"Montpellier";font-size:10px}.actions{gap:14px}.cv{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}:root{scroll-behavior:auto}}
 /* Chargement : le décor n'apparaît qu'une fois sa première image rendue, et les pages s'enchaînent en fondu. */

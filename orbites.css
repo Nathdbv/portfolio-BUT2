@@ -48,7 +48,7 @@ nav a:hover:after,.social a:hover:after{transform:scaleX(1)}
 .scenes{z-index:-3;left:20%;width:85%}
 .scenes img{object-fit:cover;opacity:0;transition:opacity .8s,transform 1.4s;transform:scale(1.05)}
 .scenes .shown{opacity:1;transform:scale(1)}
-.feature:before{content:"";z-index:-2;background:linear-gradient(90deg,#091318 0%,#091318 20%,#091318d9 31%,transparent 65%),linear-gradient(0deg,#070e14d9,transparent 37%)}
+.feature:before{content:"";z-index:-2;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);background:linear-gradient(90deg,#091318 0%,#091318 20%,#091318d9 31%,transparent 65%),linear-gradient(0deg,#091318 0%,#070e14e6 12%,transparent 42%)}
 .poster:after,.contact:after{content:"";background:var(--grain);opacity:.2;z-index:-1}
 .index{font-weight:bold;font-size:12px;letter-spacing:.13em;color:#fff6ea;text-shadow:0 1px 5px #0008}
 b{color:var(--hot)}
@@ -320,4 +320,17 @@ nav a:after,.social a:after{background:linear-gradient(90deg,#ff7234,#ffce98);bo
   40%{opacity:0;translate:var(--dx,9px) var(--dy,-9px)}
   41%{opacity:0;translate:calc(-1 * var(--dx,9px)) calc(-1 * var(--dy,-9px))}
 }
-@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
+/* Entrée douce du hero et révélations au défilement (jamais bloquées invisibles) */
+@media(prefers-reduced-motion:no-preference){
+ .hero .edition{animation:hero-rise .55s cubic-bezier(.22,1,.36,1) .04s backwards}
+ .hero h1{animation:hero-rise .65s cubic-bezier(.22,1,.36,1) .10s backwards}
+ .hero .role,.hero .lead{animation:hero-rise .6s cubic-bezier(.22,1,.36,1) .17s backwards}
+ .hero .bio,.hero .summary p,.hero .profile-copy p:not(.lead){animation:hero-rise .6s cubic-bezier(.22,1,.36,1) .23s backwards}
+ .hero .actions,.hero .jump{animation:hero-rise .6s cubic-bezier(.22,1,.36,1) .29s backwards}
+ .hero .bottom,.hero .folio,.hero .explore{animation:hero-fade .6s ease-out .34s backwards}
+ .will-reveal{opacity:0;translate:0 18px}
+ .will-reveal.revealed{opacity:1;translate:0 0;transition:opacity .62s cubic-bezier(.22,1,.36,1),translate .62s cubic-bezier(.22,1,.36,1)}
+}
+@keyframes hero-rise{from{opacity:0;translate:0 14px}}
+@keyframes hero-fade{from{opacity:0}}
