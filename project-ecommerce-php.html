@@ -8,11 +8,18 @@
 <link rel="icon" type="image/svg+xml" href="Images/orbites/favicon.svg">
 <title>E-commerce — Nathan Dabonneville</title>
 <link rel="stylesheet" href="orbites-base.css?v=lang3">
-<link rel="stylesheet" href="orbites.css?v=motion3">
+<link rel="stylesheet" href="orbites.css?v=motion4">
 <link rel="stylesheet" href="orbites-projets.css?v=5">
 <meta name="description" content="Du premier ajout au panier à l’historique des commandes, j’ai développé le parcours d’achat d’une boutique en ligne.">
 <link rel="alternate" hreflang="fr" href="project-ecommerce-php.html">
 <link rel="alternate" hreflang="en" href="en/project-ecommerce-php.html">
+<link rel="canonical" href="https://nathdbv.github.io/portfolio-BUT2/project-ecommerce-php.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E-commerce — Nathan Dabonneville">
+<meta property="og:description" content="Du premier ajout au panier à l’historique des commandes, j’ai développé le parcours d’achat d’une boutique en ligne.">
+<meta property="og:url" content="https://nathdbv.github.io/portfolio-BUT2/project-ecommerce-php.html">
+<meta property="og:image" content="https://nathdbv.github.io/portfolio-BUT2/Images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -36,187 +43,55 @@
 <div class="actions"><a class="pill primary" href="https://webinfo.iutmontp.univ-montp2.fr/~annarellim/projetweb/web/controleurFrontal.php?action=afficher&controleur=accueil" target="_blank" rel="noopener">Voir la boutique ↗</a><a class="pill" href="#recit">Le projet ↓</a></div></div>
 <div class="planet-print"><div class="print"><img src="Images/ecommerce/front.png" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
 </div><div class="folio micro"><span>Développement web / PHP & SQL</span><a href="#preuves">En images ↓</a></div></section>
-<div class="reading" id="recit"><section class="context"><div><p class="ecom-hero-pitch">
-                            Site e-commerce complet : catalogue → panier persistant → validation commande → historique →
-                            admin CRUD. Architecture MVC en PHP/SQL, avec gestion d'état robuste.
-                        </p>
-<div class="ecom-focus-personal">
-<strong>Focus personnel :</strong> J'ai principalement travaillé sur la logique métier liée
-                            au panier et aux commandes : persistance, transformation panier→commande en base, historique
-                            par utilisateur connecté, et feedback UI cohérent en thème sombre.
-                        </div>
-<a class="btn portfolio-pdf" href="Ressources/CV/PORTFOLIO%20Nathan%20Dabonneville%20S3_compressed.pdf" target="_blank">Portfolio PDF ↗</a></div><div class="ecom-id-card">
+<div class="reading" id="recit"><section class="context"><div><p>Une boutique en ligne complète, du catalogue à l’historique des commandes, avec un espace d’administration des produits. Nous l’avons développée à trois, en PHP et SQL, sans framework.</p>
+<p>Je me suis surtout occupé du panier et des commandes : conserver le panier d’une visite à l’autre, le transformer en commande dans la base et afficher l’historique de chaque client.</p>
+<p><a href="Ressources/CV/PORTFOLIO%20Nathan%20Dabonneville%20S3_compressed.pdf" target="_blank" rel="noopener">Mon portfolio du semestre 3 (PDF)</a></p></div>
 <div class="ecom-id-grid">
-<div class="ecom-id-item">
-<h4>Type</h4>
-<p>Projet Formation</p>
-</div>
-<div class="ecom-id-item">
-<h4>Durée</h4>
-<p>1 semestre</p>
-</div>
-<div class="ecom-id-item">
-<h4>Rôle</h4>
-<p>Dev Full-Stack</p>
-</div>
-<div class="ecom-id-item">
-<h4>Statut</h4>
-<p>MVP Fonctionnel</p>
-</div>
-<div class="ecom-id-item">
-<h4>Stack</h4>
-<p>PHP • SQL • Sessions/Cookies • MVC</p>
-</div>
-<div class="ecom-id-item">
-<h4>Note Technique</h4>
-<p>17.25 / 20
-                                </p>
-</div>
-</div>
-</div></section><div class="ecom-sticky-nav reveal">
+<div><h4>Cadre</h4><p>Projet de formation</p></div>
+<div><h4>Équipe</h4><p>3 personnes</p></div>
+<div><h4>Durée</h4><p>1 mois et demi</p></div>
+<div><h4>Rôle</h4><p>Développeur full-stack</p></div>
+<div><h4>Technologies</h4><p>PHP, SQL, sessions et cookies</p></div>
+<div><h4>Note technique</h4><p>17,25 / 20</p></div>
+</div></section>
+<article class="project-detail-card" id="contexte">
+<h2>Contexte</h2>
+<p>L’architecture MVC, la base SQL et l’utilisation des sessions et des cookies étaient imposées.</p>
+<p>Notre objectif était de livrer un parcours d’achat fiable : parcourir le catalogue, remplir son panier, valider sa commande, puis la retrouver dans son historique.</p>
+</article>
+<article class="project-detail-card" id="role">
+<h2>Ce que j’ai réalisé</h2>
 <ul>
-<li><a href="#contexte">Contexte</a></li>
-<li><a href="#role">Mon rôle</a></li>
-<li><a href="#features">Fonctionnalités</a></li>
-<li><a href="#technique">Technique</a></li>
-<li><a href="#competences">Compétences</a></li>
-<li><a href="#preuves">En images</a></li>
-</ul>
-</div><section class="ecom-bento-stats reveal">
-<div class="ecom-stat-box">
-<span class="ecom-stat-value"><svg fill="none" height="1.5em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="1.5em" xmlns="http://www.w3.org/2000/svg">
-<circle cx="8" cy="21" r="1"></circle>
-<circle cx="19" cy="21" r="1"></circle>
-<path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
-</svg></span>
-<span class="ecom-stat-label">Panier Persistant</span>
-<p>Sessions + cookies</p>
-</div>
-<div class="ecom-stat-box">
-<span class="ecom-stat-value"><svg fill="none" height="1.5em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="1.5em" xmlns="http://www.w3.org/2000/svg">
-<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-<path d="M3 6h18"></path>
-<path d="M16 10a4 4 0 0 1-8 0"></path>
-</svg></span>
-<span class="ecom-stat-label">Parcours d'Achat</span>
-<p>Du produit au checkout</p>
-</div>
-<div class="ecom-stat-box">
-<span class="ecom-stat-value"><svg fill="none" height="1.5em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="1.5em" xmlns="http://www.w3.org/2000/svg">
-<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-<circle cx="12" cy="12" r="3"></circle>
-</svg></span>
-<span class="ecom-stat-label">Admin Produits</span>
-<p>CRUD complet</p>
-</div>
-<div class="ecom-stat-box">
-<span class="ecom-stat-value"><svg fill="none" height="1.5em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="1.5em" xmlns="http://www.w3.org/2000/svg">
-<circle cx="13.5" cy="5.5" r=".5"></circle>
-<circle cx="17.5" cy="10.5" r=".5"></circle>
-<circle cx="8.5" cy="7.5" r=".5"></circle>
-<circle cx="6.5" cy="12.5" r=".5"></circle>
-<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
-</svg></span>
-<span class="ecom-stat-label">UI Sombre Cohérente</span>
-<p>Lisibilité + feedback</p>
-</div>
-</section>
-<section class="ecom-section-grid reveal" id="contexte">
-<article class="ecom-glass-card">
-<h2>Contexte &amp; Objectifs</h2>
-<p><strong>Attendu :</strong> E-commerce complet avec architecture MVC, parcours d'achat fluide
-                            et admin CRUD fonctionnel.</p>
-<p><strong>Objectif :</strong> Livrer un parcours utilisateur stable (catalogue → panier →
-                            commande → historique) avec état applicatif fiable.</p>
-<p><strong>Contraintes :</strong> MVC imposé, base SQL, gestion d'état (sessions/cookies),
-                            cohérence UX.</p>
-<p><strong>Authentification :</strong> Hash robuste (sel/poivre) mis en place au niveau équipe.
-                        </p>
-<p><strong>Durée :</strong> 1 mois et demi (octobre-novembre 2024)</p>
-<p><strong>Équipe :</strong> 3 personnes</p>
-<div class="hero-actions">
-<a class="btn ghost" href="https://webinfo.iutmontp.univ-montp2.fr/~annarellim/projetweb/web/controleurFrontal.php?action=afficher&amp;controleur=accueil" rel="noopener noreferrer" target="_blank">
-                                Accéder au site live →
-                            </a>
-</div>
-</article>
-<article class="ecom-glass-card ecom-highlight-border" id="role">
-<h2>Mon Rôle</h2>
-<ul class="mini-list">
-<li><strong>Panier :</strong> Développement complet (ajout/suppression/quantités, calcul
-                                total, persistance session)</li>
-<li><strong>Commandes &amp; historique :</strong> Validation panier→commande (stockage base
-                                SQL), page historique par utilisateur (tri descendant), affichage n°/date/produit/prix,
-                                logique anti-doublons</li>
-<li><strong>État applicatif :</strong> Persistance panier/commandes/préférences via sessions
-                                PHP et cookies</li>
-<li><strong>UX théme sombre :</strong> Feedback visuel sur ajout panier, validation
-                                commande, erreurs ; lisibilité optimisée</li>
-<li><strong>Intégration :</strong> Parcours complet produit → panier → commande → historique
-                                → admin</li>
+<li><strong>Panier :</strong> ajout, suppression, quantités et calcul du total, avec un contenu conservé entre deux visites.</li>
+<li><strong>Commandes :</strong> à la validation, le panier devient une commande enregistrée en base, avec une protection contre les doublons.</li>
+<li><strong>Historique :</strong> chaque client connecté retrouve ses commandes, de la plus récente à la plus ancienne, avec leur numéro, leur date, les produits et les prix.</li>
+<li><strong>Interface :</strong> un thème sombre lisible, avec un message clair après chaque ajout, validation ou erreur.</li>
 </ul>
 </article>
-</section>
-<section class="ecom-section-grid reveal" id="features">
-<article class="ecom-glass-card">
-<h3>Fonctionnalités Clés</h3>
-<ul class="ecom-feature-list">
-<li>Catalogue produits + fiche détaillée</li>
-<li>Panier persistant (ajout/suppression/quantités)</li>
-<li>Validation commande (transformation panier → base SQL)</li>
-<li>Historique commandes (par utilisateur connecté, tri descendant)</li>
-<li>Admin CRUD produits</li>
-<li>Authentification utilisateur</li>
+<article class="project-detail-card" id="technique">
+<h2>Choix techniques</h2>
+<ul>
+<li><strong>Architecture MVC :</strong> un contrôleur frontal reçoit chaque requête et l’oriente vers le bon contrôleur. Les modèles, les vues et les contrôleurs sont séparés.</li>
+<li><strong>Panier et commandes :</strong> le panier en cours reste en session, les commandes validées sont stockées en base. Les deux ne se mélangent jamais.</li>
+<li><strong>Administration :</strong> les produits peuvent être créés, modifiés et supprimés depuis le site.</li>
+<li><strong>Mots de passe :</strong> hachés avec un sel et un poivre, un travail mené par l’équipe.</li>
 </ul>
 </article>
-<article class="ecom-glass-card" id="technique">
-<h3>Qualité Technique</h3>
-<p><strong>Architecture MVC :</strong> Contrôleur frontal avec routage par paramètres
-                            (action/controleur), séparation modèle/vue/contrôleur.</p>
-<p><strong>Persistance &amp; état :</strong> Panier en session, commandes/historique en base SQL.
-                            Séparation claire panier actif vs commandes validées, historique unique par compte.</p>
-<p><strong>Données :</strong> CRUD produits, requêtes structurées, logique anti-doublons sur
-                            validation commande.</p>
-<p><strong>UX :</strong> Feedback visuel (ajout/validation/erreurs), thème sombre cohérent,
-                            lisibilité optimisée.</p>
+<article class="project-detail-card" id="methode">
+<h2>Méthode de travail</h2>
+<p>Nous avons travaillé à trois sur Git, avec une branche par fonctionnalité, fusionnée après vérification.</p>
+<p>Je testais chaque étape à la main, du panier à l’historique. En cas d’erreur, je m’appuyais sur les logs PHP et sur phpMyAdmin pour contrôler ce qui était réellement enregistré.</p>
 </article>
-</section>
-<section class="ecom-section-grid reveal">
-<article class="ecom-glass-card">
-<h3>Méthodes de travail</h3>
-<p><strong>Développement itératif :</strong> Tests manuels après chaque fonctionnalité (panier →
-                            commande → historique), ajustements UI en continu selon feedback utilisateur.</p>
-<p><strong>Versioning Git :</strong> Collaboration en équipe de 3 via branches feature, commits
-                            atomiques, merge après validation.</p>
-<p><strong>Debugging :</strong> Logs PHP + inspection SQL (phpMyAdmin) pour valider persistance
-                            commandes et cohérence panier/historique.</p>
-</article>
-</section>
-<section class="ecom-glass-card reveal" id="competences">
+<article class="project-detail-card" id="competences">
 <h2>Compétences BUT</h2>
-<table class="ecom-skill-matrix">
-<thead>
-<tr>
-<th>Compétence</th>
-<th>Actions réalisées</th>
-
-</tr>
-</thead>
+<table>
+<thead><tr><th>Compétence</th><th>Ce que montre le projet</th></tr></thead>
 <tbody>
-<tr>
-<td><span class="ecom-skill-tag">C1</span> Développement</td>
-<td>Logique métier e-commerce (panier, commandes, historique), architecture MVC,
-                                    contrôleur frontal</td>
-
-</tr>
-<tr>
-<td><span class="ecom-skill-tag">C4</span> Données</td>
-<td>CRUD produits, structuration base de données, requêtes SQL</td>
-
-</tr>
+<tr><td>C1 Développement</td><td>Logique du panier, des commandes et de l’historique, architecture MVC, contrôleur frontal.</td></tr>
+<tr><td>C4 Données</td><td>Structure de la base, requêtes SQL, gestion des produits.</td></tr>
 </tbody>
 </table>
-</section>
+</article>
 <section class="ecom-gallery-section reveal" id="preuves">
 <h2 class="section-title text-center">En images</h2>
 <figure><img loading="lazy" src="Images/ecommerce/front.png" alt="Accueil de la boutique en ligne"><figcaption>Page d’accueil de la boutique</figcaption></figure>

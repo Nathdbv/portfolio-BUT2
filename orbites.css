@@ -54,7 +54,7 @@ nav a:hover:after,.social a:hover:after{transform:scaleX(1)}
 b{color:var(--hot)}
 .award{color:#ffd7b7;font-size:14px;gap:9px}
 .award svg:first-child{transform:none;color:var(--hot)}
-.story h3{margin:14px 0 20px;font-size:clamp(52px,5.2vw,105px);line-height:1;letter-spacing:-.065em}
+.story h3{margin:14px 0 20px;font-size:clamp(52px,5.2vw,105px);line-height:1}
 .story p:not(.award),.pair p{font-size:clamp(16px,1.2vw,22px);line-height:1.55;color:#dddeda;max-width:42ch}
 .story .primary,.contact .primary{width:fit-content;margin-top:32px}
 .gallery{position:absolute;right:3.5vw;bottom:3.5vw;gap:10px}
@@ -83,7 +83,7 @@ b{color:var(--hot)}
 .pair a:hover .poster:before{transform:scale(1.15) rotate(6deg)}
 .pair a:hover .phone,.pair a:hover .screen{transform:translateY(-3%)}
 .pair .row{margin:26px 0 13px}
-.pair h3{font-size:clamp(36px,3.3vw,72px);letter-spacing:-.055em}
+.pair h3{font-size:clamp(36px,3.3vw,72px)}
 .pair p{max-width:54ch;margin-bottom:24px;color:#c7c7c5}
 .go{transition:background .3s,color .3s}
 .pair a:hover .go{color:var(--ink);background:var(--hot);border-color:transparent}

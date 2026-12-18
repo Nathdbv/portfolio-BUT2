@@ -16,7 +16,7 @@
 .profile-copy{grid-area:1/1}
 .profile h1{font-size:min(9vw,16vh);letter-spacing:-.019em;margin:.28em 0 .28em -.05em}
 .profile-copy p,.journey p,.interests p{font-size:clamp(16px,1.22vw,22px);line-height:1.62;color:#cdcac7;text-wrap:pretty;max-width:45ch}
-.profile-copy .lead{font-size:clamp(22px,2.1vw,38px);letter-spacing:-.04em;color:var(--paper);line-height:1.25;margin-bottom:20px;max-width:27ch;text-wrap:balance}
+.profile-copy .lead{font-size:clamp(22px,2.1vw,38px);letter-spacing:-.01em;color:var(--paper);line-height:1.25;margin-bottom:20px;max-width:27ch;text-wrap:balance}
 .profile-copy p a{color:inherit;border-bottom:1px solid var(--hot)}
 .profile-copy p a:hover{color:var(--hot)}
 .journey{position:relative;padding:9vw var(--edge);display:grid;grid-template-columns:44% 56%;align-items:start;background:var(--grain),#101116;background-blend-mode:soft-light}
@@ -31,7 +31,7 @@
 .journey li:before{content:"";position:absolute;left:-4vw;top:7px;translate:-50% -50%;width:9px;height:9px;border-radius:50%;background:#101116;border:1px solid var(--hot);transition:background .28s,box-shadow .28s,transform .28s}
 .journey li:first-child:before,.journey li:hover:before{background:#ffbc83;box-shadow:0 0 15px 3px #ff5c22;transform:scale(1.18)}
 .journey .micro{color:var(--hot)}
-.journey h3{margin:12px 0;font-size:clamp(28px,2.65vw,52px);letter-spacing:-.05em}
+.journey h3{margin:12px 0;font-size:clamp(28px,2.65vw,52px);letter-spacing:-.015em}
 .journey h3 svg{width:.68em;height:.68em;color:var(--hot)}
 .interests{position:relative;isolation:isolate;padding:8vw var(--edge);background:#101116}
 .interests img,.interests:before{position:absolute;inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;z-index:-2}

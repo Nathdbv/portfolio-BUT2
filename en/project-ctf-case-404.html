@@ -8,11 +8,18 @@
 <link rel="icon" type="image/svg+xml" href="../Images/orbites/favicon.svg">
 <title>Case 404 — Nathan Dabonneville</title>
 <link rel="stylesheet" href="../orbites-base.css?v=lang3">
-<link rel="stylesheet" href="../orbites.css?v=motion3">
+<link rel="stylesheet" href="../orbites.css?v=motion4">
 <link rel="stylesheet" href="../orbites-projets.css?v=5">
 <meta name="description" content="A capture-the-flag platform for Yggame, with 30 challenges to solve as a team in isolated environments.">
 <link rel="alternate" hreflang="fr" href="../project-ctf-case-404.html">
 <link rel="alternate" hreflang="en" href="project-ctf-case-404.html">
+<link rel="canonical" href="https://nathdbv.github.io/portfolio-BUT2/en/project-ctf-case-404.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Case 404 — Nathan Dabonneville">
+<meta property="og:description" content="A capture-the-flag platform for Yggame, with 30 challenges to solve as a team in isolated environments.">
+<meta property="og:url" content="https://nathdbv.github.io/portfolio-BUT2/en/project-ctf-case-404.html">
+<meta property="og:image" content="https://nathdbv.github.io/portfolio-BUT2/Images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -34,7 +41,7 @@
 <div class="summary"><a href="work.html" class="edition micro">Project 04 / 06</a>
 <h1>Case 404</h1><p>A capture-the-flag platform for Yggame, with 30 challenges to solve as a team in isolated environments.</p>
 <div class="actions"><a class="pill primary" href="https://ctf-eq2.yggame.fr/" target="_blank" rel="noopener">See the platform ↗</a><a class="pill" href="#recit">The project ↓</a></div></div>
-<div class="planet-print"><div class="print"><img src="../Images/CTF/ctfHome.png" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
+<div class="planet-print"><div class="print"><img src="../Images/CTF/ctfHome.webp" alt="" /></div><svg viewBox="0 0 640 400" aria-hidden="true"><ellipse cx="320" cy="200" rx="316" ry="176"/><use href="#flare" x="540" y="65" width="32" height="32"/><circle cx="55" cy="296" r="4" fill="currentColor"/></svg></div>
 </div><div class="folio micro"><span>Cybersecurity / SAÉ 3.01 team project</span><a href="#preuves">In pictures ↓</a></div></section>
 <div class="reading" id="recit"><section class="context"><div><p class="ctf-hero-pitch">
                             Design and production rollout of a CTF platform for the Yggame association: deployment on a Debian VPS, challenge isolation with Docker containers, hardening with an Nginx reverse proxy and CTFd plugin integration.
@@ -49,16 +56,16 @@
 <p>Platform &amp; challenges</p>
 </div>
 <div class="ctf-id-item">
-<h4>Teamwork</h4>
-<p>4 people (Scrum)</p>
+<h4>Team</h4>
+<p>4 people, using Scrum</p>
 </div>
 <div class="ctf-id-item">
-<h4>Status</h4>
-<p>5 sprints + delivery</p>
+<h4>Duration</h4>
+<p>5 weeks, 5 sprints</p>
 </div>
 <div class="ctf-id-item">
-<h4>Core stack</h4>
-<p>CTFd • Python • Docker • Nginx</p>
+<h4>Technologies</h4>
+<p>CTFd, Python, Docker and Nginx</p>
 </div>
 <div class="ctf-id-item">
 <h4>Technical grade</h4>
@@ -85,7 +92,7 @@
 </section>
 <section class="ctf-section-grid reveal">
 <article class="ctf-glass-card">
-<h2>Context &amp; mission</h2>
+<h2>Context and mission</h2>
 <p>As part of the SAE 3.01 team project, we answered a real client need: a stable, usable CTF platform able to host participants in parallel while keeping challenge environments reliably separated.</p>
 <p><strong>Project setting:</strong> The project ran over <strong>5 weeks</strong> (5 Scrum sprints) within a <strong>team of 4 students</strong>.</p>
 <p>The goal was to start from a Debian VPS and a CTFd base and end up with a complete environment: orchestrated deployment, monitoring, access hardening (IPv4 allow-list) and functional integration (plugins, theme, user experience).</p>
@@ -93,7 +100,7 @@
 <article class="ctf-glass-card">
 <h2>My role</h2>
 <ul class="mini-list">
-<li><strong>Infrastructure &amp; deployment:</strong> Docker orchestration (global compose), persistent volumes, setup and monitoring with Portainer.</li>
+<li><strong>Deployment:</strong> orchestration with Docker Compose, persistent volumes, setup and monitoring with Portainer.</li>
 <li><strong>Network security:</strong> configuring an Nginx reverse proxy and restricting access with an IPv4 allow-list.</li>
 <li><strong>CTFd plugins:</strong> integrating and adapting Python plugins (custom roles, multi-flag challenges, quizzes, flash challenges, announcements, Discord webhook).</li>
 <li><strong>UI / UX:</strong> integrating and tuning the “Case 404” theme, with targeted fixes when some plugins clashed with the styling.</li>
@@ -103,27 +110,27 @@
 <section class="ctf-glass-card reveal">
 <div class="grid-2">
 <div>
-<h3>Docker ecosystem &amp; security</h3>
+<h3>Docker and security</h3>
 <p>Each challenge (Web, Forensics, OSINT, etc.) is isolated in its own container to limit impact and prevent any leak between challenges or to the host. Docker Compose handles orchestration and Portainer handles monitoring.</p>
 <ul class="mini-list">
 <li>Orchestration with <strong>Docker Compose</strong></li>
 <li>Process isolation and control</li>
-<li>Access filtering with <strong>Nginx (allow-list IPv4)</strong></li>
+<li>Access filtering with <strong>Nginx (allowed IPv4 addresses)</strong></li>
 <li>Controlled persistence with Docker volumes</li>
 </ul>
 </div>
 <div class="code-block-wrapper">
 <p class="code-label">nginx / allow-list.conf</p>
-<pre class="glass-code"><code># Filtrage des accès
+<pre class="glass-code"><code># Access filtering
 allow 192.168.x.x; # Jury
-allow 10.x.x.x;    # Equipe Dev
-deny all;          # Zero Trust</code></pre>
+allow 10.x.x.x;    # Development team
+deny all;          # Everything else is refused</code></pre>
 </div>
 </div>
 </section>
 <section class="ctf-section-grid reveal">
 <article class="ctf-glass-card">
-<h3>Challenges &amp; themes</h3>
+<h3>Challenges and themes</h3>
 <p>The platform ships 30 ready challenges across several categories for a varied, consistent progression:</p>
 <div class="skill-pill-stack">
 <span class="fact">Special investigations</span>
@@ -139,7 +146,7 @@ deny all;          # Zero Trust</code></pre>
 <p class="note"><em>Note: detailed challenge titles and contents aren’t shown here, to avoid spoilers and keep the event secure.</em></p>
 </article>
 <article class="ctf-glass-card">
-<h3>Collaboration &amp; organisation</h3>
+<h3>Organisation</h3>
 <p>The project ran in 5 sprints, with backlog and sprint management in Trello, versioning and documentation on GitLab, and regular check-ins on Discord (dailies). The Scrum Master role rotated each sprint to keep the team engaged and share responsibility.</p>
 <div class="stats-bar">
 <span class="fact">Trello</span>
@@ -158,7 +165,7 @@ deny all;          # Zero Trust</code></pre>
 </div>
 <div>
 <h4>Fix</h4>
-<p>Targeted CSS adjustments + template changes to isolate the styles</p>
+<p>Targeted CSS adjustments and template changes to isolate the styles</p>
 </div>
 <div>
 <h4>
@@ -191,12 +198,12 @@ deny all;          # Zero Trust</code></pre>
 </tr>
 <tr>
 <td><span class="ctf-skill-tag">C5</span> Project management</td>
-<td>sprints, backlogs, prioritisation, preparing the final presentation.</td>
+<td>Sprints, backlog, prioritisation, preparing the final presentation.</td>
 <td><a href="#preuves">See Trello</a></td>
 </tr>
 <tr>
 <td><span class="ctf-skill-tag">C6</span> Collaboration</td>
-<td>team organisation, daily check-ins, GitLab versioning, mutual technical help.</td>
+<td>Team organisation, daily check-ins, GitLab versioning, mutual technical help.</td>
 <td><a href="#preuves">See history</a></td>
 </tr>
 </tbody>
@@ -214,44 +221,44 @@ deny all;          # Zero Trust</code></pre>
 <div class="ctf-gallery-grid" id="ctfGallery">
 <!-- UI -->
 <div class="gallery-item glass" data-category="ui">
-<img alt="Case 404 home" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/ctfHome.png"/>
+<img alt="Case 404 home" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/ctfHome.webp"/>
 <div class="gallery-caption">Home screen</div>
 </div>
 <div class="gallery-item glass" data-category="ui">
-<img alt="Challenges page" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/ctfEnquetes.png"/>
-<div class="gallery-caption">Challenges</div>
+<img alt="Challenges page" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/ctfEnquetes.webp"/>
+<div class="gallery-caption">Challenge list</div>
 </div>
 <!-- Infra -->
 <div class="gallery-item glass" data-category="infra">
-<img alt="Dashboard Portainer" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/Portainer.png"/>
-<div class="gallery-caption">Portainer</div>
+<img alt="Portainer dashboard" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/Portainer.png"/>
+<div class="gallery-caption">Monitoring containers with Portainer</div>
 </div>
 <!-- Plugins -->
 <div class="gallery-item glass" data-category="plugins">
 <img alt="Quiz creation plugin" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/QCMAdmin.png"/>
-<div class="gallery-caption">Creating a quiz challenge (admin)</div>
+<div class="gallery-caption">Creating a quiz, administrator view</div>
 </div>
 <div class="gallery-item glass" data-category="plugins">
 <img alt="Quiz in game" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/QCMExemple.png"/>
-<div class="gallery-caption">Quiz challenge example</div>
+<div class="gallery-caption">A quiz, player view</div>
 </div>
 <div class="gallery-item glass" data-category="plugins">
-<img alt="Creating a multi-flag challenge (admin)" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/multiExemple.png"/>
-<div class="gallery-caption">Creating a multi-step challenge</div>
+<img alt="Two-step challenge with one answer field per step" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/multiExemple.png"/>
+<div class="gallery-caption">A multi-step challenge, player view</div>
 </div>
 <div class="gallery-item glass" data-category="plugins">
-<img alt="Multi-flag challenge example" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/multiAdmin.png"/>
-<div class="gallery-caption">Multi-step challenge example</div>
+<img alt="Administration form for a multi-step challenge" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/multiAdmin.png"/>
+<div class="gallery-caption">Creating a multi-step challenge, administrator view</div>
 </div>
 <!-- Gestion -->
 <div class="gallery-item glass" data-category="gestion">
 <img alt="Trello sprint board" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/Trello.png"/>
-<div class="gallery-caption">Backlog Scrum</div>
+<div class="gallery-caption">Backlog and sprints in Trello</div>
 </div>
 <!-- Extra -->
 <div class="gallery-item glass" data-category="plugins">
-<img alt="Notifications Discord" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/Webhook.png"/>
-<div class="gallery-caption">Webhook Discord</div>
+<img alt="Discord notifications" class="ctf-gallery-img" loading="lazy" src="../Images/CTF/Webhook.png"/>
+<div class="gallery-caption">Announcements sent to Discord by webhook</div>
 </div>
 </div>
 </section><a class="next" href="project-code-game-jam.html"><div class="edition micro">Next project</div>Code Game Jam <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>

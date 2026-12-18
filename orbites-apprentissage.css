@@ -9,7 +9,7 @@
 .nebula:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101116e6,#10111699 30%,transparent 55%),linear-gradient(0deg,#101116,transparent 20%)}
 .learn-hero .intro{max-width:calc((100vw - 2*var(--edge))*.5);pointer-events:none}
 .learn-hero h1{font-size:min(7.95vw,14.4vh,118px)}
-.learn-hero .bio{max-width:31em;font-size:clamp(17px,1.35vw,24px);color:#d4d0cb}
+.learn-hero .bio{text-wrap:pretty;max-width:31em;font-size:clamp(17px,1.35vw,24px);color:#d4d0cb}
 
 /* Constellations */
 .charts,.chart{overflow:visible;stroke:none;display:block}
@@ -20,7 +20,7 @@
 .hit{fill:transparent;stroke:transparent;stroke-width:70;stroke-linejoin:round;pointer-events:all}
 .charts a{transition:opacity .3s}
 .charts text{fill:var(--paper);font-size:21px;font-weight:600;paint-order:stroke;stroke:#101116b0;stroke-width:5px;stroke-linejoin:round}
-.charts .link{stroke:color-mix(in srgb,var(--tone) 45%,white);stroke-width:1.8;opacity:.85;transition:opacity .3s,stroke-width .3s}
+.charts .link{stroke-dasharray:1;stroke:color-mix(in srgb,var(--tone) 45%,white);stroke-width:1.8;opacity:.85;transition:opacity .3s,stroke-width .3s}
 .charts a:is(:hover,:focus-visible) .link{opacity:1;stroke-width:2.6}
 .charts a:is(:hover,:focus-visible) circle{opacity:1}
 .charts a:is(:hover,:focus-visible) text{fill:color-mix(in srgb,var(--tone) 70%,white)}
@@ -32,8 +32,9 @@
 .skill+.skill:before,.sum:before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);height:1px;background:linear-gradient(90deg,transparent,var(--tone) 50%,transparent);opacity:.45}
 .map{position:sticky;top:max(24px,calc(50svh - 330px));align-self:start}
 .map h2{font-size:clamp(46px,5.4vw,96px);line-height:1}
-.map .official{margin-top:12px;font-size:clamp(17px,1.35vw,22px);line-height:1.4;color:#d4d0cb;max-width:30em}
-.map .level{margin-top:10px;font-size:16px;color:color-mix(in srgb,var(--tone) 75%,white)}
+.map .official{margin-top:14px;font-size:clamp(17px,1.35vw,22px);line-height:1.4;color:var(--paper);max-width:30em}
+.map .goal{margin-top:8px;font-size:17px;line-height:1.45;color:#bbb9b6;max-width:32em}
+.map .level{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:color-mix(in srgb,var(--tone) 75%,white)}
 .chart{width:100%;height:auto;max-height:min(44svh,400px);margin-bottom:4vh}
 .chart text{fill:#d4d0cb;font-size:13px;font-weight:600;transition:fill .5s}
 .rail{opacity:.28;stroke-dasharray:2 6}
@@ -45,27 +46,49 @@
 .chart .star.now circle{opacity:1}
 .chart .star.now text{fill:#fff}
 
+.map .level:before{content:"";width:22px;height:2px;background:var(--tone)}
+.touch{fill:transparent!important;filter:none!important;pointer-events:all}
+.chart a{cursor:pointer}
+.chart a:hover .star{color:#fff}
+.chart a:hover .star text{fill:#fff!important}
+.chart a:focus-visible{outline:2px solid #ffac78;outline-offset:2px}
+
 .proofs{list-style:none;margin:0;padding:clamp(0px,9svh,90px) 0 0;display:grid;gap:clamp(64px,15svh,150px)}
 .proof{scroll-margin-top:28svh}
 .proof:last-child{min-height:50svh}
 .proof .code{color:color-mix(in srgb,var(--tone) 75%,white);font-size:16px;font-weight:600}
 .proof .did{margin-top:10px;font-size:clamp(25px,2.25vw,38px);line-height:1.24;font-weight:500;text-wrap:pretty}
+.proof .did{transition:color .45s}
+@media(min-width:851px){.skill:has(.proof.now) .proof:not(.now) .did{color:#96928d}}
 .proof .asked{margin-top:16px;font-size:17px;line-height:1.45;color:#bbb9b6;max-width:40em}
-.traces{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px;font-size:18px;font-weight:600}
-.traces a{display:inline-flex;align-items:center;gap:9px;min-height:44px}
-.traces a span{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:1.5px;text-underline-offset:.25em}
+.traces{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:24px;font-size:19px;font-weight:600}
+.traces a{display:inline-flex;align-items:center;gap:16px}
+.traces img{width:132px;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;outline:1px solid #ffffff24;outline-offset:-1px;filter:brightness(.86);transition:filter .3s,outline-color .3s}
+.traces a:hover img{filter:none;outline-color:var(--tone)}
+.where{display:grid;gap:3px}
+.where>span{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:.25em;transition:text-decoration-color .3s}
+.traces a:hover .where>span{text-decoration-color:var(--tone)}
 .traces small{font-size:15px;font-weight:500;color:#bbb9b6}
 .traces svg{width:17px;height:17px;transform:rotate(-45deg);color:var(--tone);transition:translate .3s}
 .traces a:hover svg{translate:3px -3px}
 
 /* Bilan : les trois constellations dans le même ciel */
-.sum{position:relative;isolation:isolate;overflow:clip;padding:clamp(80px,9vw,160px) var(--edge);
+.sum{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:5vw;position:relative;isolation:isolate;overflow:clip;padding:clamp(80px,9vw,160px) var(--edge);
  background:radial-gradient(ellipse 42% 52% at 82% 46%,#0b4a5270,transparent),radial-gradient(ellipse 22% 26% at 86% 44%,#c9431f3d,transparent)}
 .sum:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.07;z-index:-1;pointer-events:none}
+.sum>:not(.whole){grid-column:1}
 .sum h2{font-size:clamp(22px,1.8vw,30px);letter-spacing:0;color:#ffa06f}
 .sum .lesson{margin-top:22px;max-width:15em;font-size:clamp(32px,3.6vw,64px);line-height:1.12;font-weight:500;letter-spacing:-.012em;text-wrap:balance}
-.sum .words{display:grid;gap:1.1em;margin-top:clamp(32px,4vw,64px);max-width:60ch;font-size:clamp(17px,1.35vw,22px);line-height:1.55;color:#d4d0cb}
-.whole{position:absolute;right:var(--edge);top:50%;translate:0 -50%;width:35vw;height:auto;aspect-ratio:720/640;z-index:-1;overflow:visible;stroke:none}
+.sum .words{text-wrap:pretty;display:grid;gap:1.1em;margin-top:clamp(32px,4vw,64px);max-width:60ch;font-size:clamp(17px,1.35vw,22px);line-height:1.55;color:#d4d0cb}
+.sum .actions{margin-top:clamp(28px,3vw,48px)}
+.sum .actions .pill{height:50px}
+@media(prefers-reduced-motion:no-preference){
+ .charts .link{animation:trace 1.8s cubic-bezier(.4,0,.2,1) .35s backwards}
+ .charts a:nth-of-type(2) .link{animation-delay:.6s}
+ .charts a:nth-of-type(3) .link{animation-delay:.85s}
+}
+@keyframes trace{from{stroke-dashoffset:1}}
+.whole{grid-column:2;grid-row:1/span 4;align-self:center;width:100%;height:auto;aspect-ratio:720/640;z-index:-1;overflow:visible;stroke:none}
 .whole text,.whole .hit{display:none}
 
 @media(max-aspect-ratio:11/10),(max-width:760px){
@@ -80,8 +103,14 @@
  .map{position:static;min-height:0;padding:0}
  .chart{max-width:440px;max-height:none;margin:0 auto 26px}
  .chart text{font-size:15px}
+ /* La carte ne suit pas la lecture sur petit écran : elle est montrée complète. */
+ .chart.live .link:not(.lit){stroke-dashoffset:0}
+ .chart.live .star:not(.lit){color:#fff3dd}
+ .chart.live .star:not(.lit) circle{opacity:.55}
+ .chart.live .star:not(.lit) text{fill:#d4d0cb}
  .proofs{padding:0;gap:50px}
  .proof{scroll-margin-top:90px}
  .proof:last-child{min-height:0}
- .whole{position:static;translate:none;display:block;width:min(100%,440px);margin:44px auto 0}
+ .sum{grid-template-columns:minmax(0,1fr)}
+ .whole{grid-column:1;grid-row:auto;width:min(100%,440px);margin:44px auto 0}
 }
