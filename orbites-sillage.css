@@ -1,10 +1,10 @@
 /* Sillage : titres qui s'allument, traînée d'étoiles, orbite de retour en haut. */
 
-/* Lettres du titre : une lueur chaude suit la graisse quand la lumière passe. */
+/* Lettres du titre : une teinte chaude suit la graisse quand la lumière passe.
+   Pas de halo flou : sur des lettres de 150 px, il coûtait trop cher à redessiner à chaque image. */
 h1.allume .astre{
  --lueur:0;
- color:color-mix(in oklab,currentColor,#ffc79f calc(var(--lueur) * 70%));
- text-shadow:0 0 calc(var(--lueur) * .32em) rgb(255 130 72 / calc(var(--lueur) * .42));
+ color:color-mix(in oklab,currentColor,#ffbf92 calc(var(--lueur) * 75%));
 }
 h1.allume{-webkit-tap-highlight-color:transparent}
 

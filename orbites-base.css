@@ -84,3 +84,6 @@ footer a:last-child{margin-left:auto}
 .lang ul a:hover,.lang ul a:focus-visible{background:#fff7eb14}
 .lang ul a[aria-current]{color:var(--hot)}
 .lang ul a[aria-current]:after{content:"";margin-left:auto;width:6px;height:6px;border-radius:100%;background:var(--hot)}
+/* Sur grand écran, le haut de page s'élargit : le titre glisse vers la gauche et laisse le décor respirer.
+   Les sections suivantes gardent la colonne de 1440 px. Les titres centrés ne bougent pas. */
+@media(min-width:900px){.hero{--edge:max(4.5vw,calc((100vw - 1760px) / 2))}}

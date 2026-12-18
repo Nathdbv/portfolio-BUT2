@@ -24,7 +24,7 @@
             span.className = 'astre';
             span.textContent = ch;
             frag.append(span);
-            letters.push({el: span, w: 0, v: 0, x: 0, y: 0});
+            letters.push({el: span, level: 0, v: 0, x: 0, y: 0});
           }
           child.replaceWith(frag);
         } else if (child.nodeType === 1 && child.tagName !== 'BR') split(child);
@@ -35,34 +35,38 @@
 
     const base = parseFloat(getComputedStyle(title).fontWeight) || 500;
     const peak = Math.min(base + 340, 880);
-    letters.forEach(l => { l.w = base; });
-    let pointer = null, ripples = [], frame = 0, last = 0, size = 80;
+    // La graisse avance par paliers de 20 : le navigateur réutilise les lettres déjà dessinées
+    // au lieu d'en redessiner une nouvelle à chaque image, ce qui évitait des saccades.
+    const STEP = 20;
+    const levels = Math.round((peak - base) / STEP);
+    let pointer = null, ripples = [], frame = 0, last = 0, size = 80, box = null;
 
+    // Positions mesurées une seule fois par animation, en coordonnées de la page
+    // (elles restent justes quand on fait défiler). Aucune lecture de mise en page pendant l'onde.
     const measure = () => {
       size = parseFloat(getComputedStyle(title).fontSize) || 80;
-      for (const l of letters) {
-        const r = l.el.getBoundingClientRect();
-        l.x = r.left + r.width / 2;
-        l.y = r.top + r.height / 2;
-      }
-    };
-    // La boîte des lettres elles-mêmes : un h1 occupe souvent toute la largeur, le nom beaucoup moins.
-    const lettersBox = () => {
       let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
       for (const l of letters) {
         const r = l.el.getBoundingClientRect();
+        l.x = r.left + r.width / 2 + scrollX;
+        l.y = r.top + r.height / 2 + scrollY;
         left = Math.min(left, r.left); top = Math.min(top, r.top);
         right = Math.max(right, r.right); bottom = Math.max(bottom, r.bottom);
       }
-      return {left, top, right, bottom, width: right - left, height: bottom - top};
+      box = {left: left + scrollX, top: top + scrollY, right: right + scrollX, bottom: bottom + scrollY,
+        width: right - left, height: bottom - top};
     };
-    const wake = () => { if (!frame) { last = performance.now(); frame = raf(tick); } };
+    const wake = () => {
+      if (frame) return;
+      if (!box) measure();
+      last = performance.now();
+      frame = raf(tick);
+    };
 
     function tick(now) {
       frame = 0;
       const dt = Math.min(.05, (now - last) / 1000);
       last = now;
-      measure();
       const reach = size * 1.25;
       ripples = ripples.filter(r => (now - r.t) / 1000 * r.speed < r.max);
       let busy = ripples.length > 0;
@@ -80,25 +84,24 @@
           v = Math.max(v, r.gain * fade * Math.exp(-(((d - front) / (size * .9)) ** 2)));
         }
         l.v += (v - l.v) * ease;
-        const w = base + (peak - base) * l.v;
-        if (Math.abs(w - l.w) > .4) {
-          l.w = w;
-          l.el.style.fontWeight = Math.round(w);
-          l.el.style.setProperty('--lueur', l.v.toFixed(3));
-          busy = true;
-        } else if (l.v > .002 && !pointer && !ripples.length) {
-          busy = true;
+        if (Math.abs(v - l.v) > .01) busy = true;
+        const level = Math.round(l.v * levels);
+        if (level !== l.level) {
+          l.level = level;
+          if (level) {
+            l.el.style.fontWeight = base + level * STEP;
+            l.el.style.setProperty('--lueur', (level / levels).toFixed(2));
+          } else {
+            l.el.style.fontWeight = '';
+            l.el.style.removeProperty('--lueur');
+          }
         }
       }
-      if (busy) { frame = raf(tick); return; }
-      // Au repos, chaque lettre retrouve exactement la graisse du titre.
-      for (const l of letters) {
-        if (l.v < .02) { l.v = 0; l.w = base; l.el.style.fontWeight = ''; l.el.style.removeProperty('--lueur'); }
-      }
+      if (busy) frame = raf(tick);
     }
 
     const ripple = (x, y, gain = 1) => {
-      const box = lettersBox();
+      if (!box) measure();
       const span = Math.max(box.width, box.height, 240) + size;
       ripples.push({x, y, t: performance.now(), gain, speed: span / 1.1, max: span * 1.2});
       wake();
@@ -106,35 +109,32 @@
 
     // L'onde d'arrivée part de la gauche du titre, après son entrée en fondu.
     const arrive = () => {
-      const box = lettersBox();
-      if (box.bottom < 0 || box.top > innerHeight) return;
-      ripple(box.left - size * .6, box.top + box.height / 2, .85);
+      measure();
+      if (box.bottom - scrollY < 0 || box.top - scrollY > innerHeight) return;
+      ripple(box.left - size * .6, (box.top + box.bottom) / 2, .85);
     };
-    document.fonts.ready.then(() => setTimeout(arrive, 620));
+    document.fonts.ready.then(() => { box = null; setTimeout(arrive, 620); });
 
     // Sur écran tactile comme à la souris, toucher le titre relance une onde.
-    title.addEventListener('pointerdown', e => ripple(e.clientX, e.clientY, 1));
+    title.addEventListener('pointerdown', e => ripple(e.clientX + scrollX, e.clientY + scrollY, 1));
 
-    let cachedBox = null;
-    const forget = () => { cachedBox = null; };
-    addEventListener('scroll', forget, {passive: true});
-    addEventListener('resize', forget);
-    document.fonts.ready.then(forget);
+    // La mise en page change : on remesurera au prochain réveil.
+    addEventListener('resize', () => { box = null; });
     if (fine.matches) {
       addEventListener('pointermove', e => {
         if (e.pointerType === 'touch') return;
-        pointer = {x: e.clientX, y: e.clientY};
-        const box = cachedBox ||= lettersBox();
+        pointer = {x: e.clientX + scrollX, y: e.clientY + scrollY};
+        if (!box) measure();
         const reach = size * 1.4;
-        if (e.clientX > box.left - reach && e.clientX < box.right + reach &&
-            e.clientY > box.top - reach && e.clientY < box.bottom + reach) wake();
+        if (pointer.x > box.left - reach && pointer.x < box.right + reach &&
+            pointer.y > box.top - reach && pointer.y < box.bottom + reach) wake();
       }, {passive: true});
       doc.addEventListener('pointerleave', () => { pointer = null; wake(); });
     }
     calm.addEventListener('change', () => {
       if (!calm.matches) return;
       ripples = []; pointer = null;
-      letters.forEach(l => { l.el.style.fontWeight = ''; l.el.style.removeProperty('--lueur'); });
+      letters.forEach(l => { l.level = 0; l.v = 0; l.el.style.fontWeight = ''; l.el.style.removeProperty('--lueur'); });
     });
   }
 
@@ -175,15 +175,12 @@
         s.x += s.vx * dt; s.y += s.vy * dt;
         s.vx *= .96; s.vy = s.vy * .96 + 14 * dt;
         const k = 1 - s.age / s.life;
-        const r = s.size * (.4 + .6 * k);
-        const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, r * 4);
-        g.addColorStop(0, `rgba(${s.rgb},${.9 * k})`);
-        g.addColorStop(.25, `rgba(${s.rgb},${.35 * k})`);
-        g.addColorStop(1, `rgba(${s.rgb},0)`);
-        ctx.fillStyle = g;
-        ctx.fillRect(s.x - r * 4, s.y - r * 4, r * 8, r * 8);
+        const r = s.size * (.4 + .6 * k) * 4;
+        ctx.globalAlpha = k;
+        ctx.drawImage(glow(s.rgb), s.x - r, s.y - r, r * 2, r * 2);
       }
 
+      ctx.globalAlpha = 1;
       for (let i = flares.length - 1; i >= 0; i--) {
         const f = flares[i];
         f.age += dt;
@@ -207,6 +204,7 @@
         ctx.restore();
       }
 
+      ctx.globalAlpha = 1;
       for (let i = meteors.length - 1; i >= 0; i--) {
         const m = meteors[i];
         m.age += dt;
@@ -243,6 +241,21 @@
     return sky;
   };
 
+  // Une lueur par couleur, dessinée une fois puis réutilisée pour chaque poussière.
+  const glows = {};
+  function glow(rgb) {
+    if (glows[rgb]) return glows[rgb];
+    const c = document.createElement(canvas);
+    c.width = c.height = 32;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grad.addColorStop(0, `rgba(${rgb},.9)`);
+    grad.addColorStop(.25, `rgba(${rgb},.35)`);
+    grad.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 32, 32);
+    return glows[rgb] = c;
+  }
   const warm = ['255,178,127', '255,214,176', '255,140,80'];
   const cool = '159,227,230';
   const spark = (x, y, vx, vy, size, life) => {
