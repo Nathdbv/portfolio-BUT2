@@ -44,7 +44,7 @@ nav a:hover:after,.social a:hover:after{transform:scaleX(1)}
 .feature,.poster,.contact{position:relative;overflow:hidden;isolation:isolate}
 .feature,.poster{border-radius:16px;background:#102328;box-shadow:inset 0 0 0 1px #fff2}
 .feature{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(500px,41vw,800px);padding:3.5vw;gap:64px}
-.scenes,.scenes img,.feature:before,.poster:before,.contact:after,.poster:after,.feature:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scenes,.scenes img,.feature:before,.contact:after,.poster:after,.feature:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scenes{z-index:-3;left:20%;width:85%}
 .scenes img{object-fit:cover;opacity:0;transition:opacity .8s,transform 1.4s;transform:scale(1.05)}
 .scenes .shown{opacity:1;transform:scale(1)}
@@ -66,22 +66,13 @@ b{color:var(--hot)}
 .gallery button:first-of-type svg{transform:rotate(180deg)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;margin-top:3vw}
 .pair a{display:flex;flex-direction:column}
-.poster{aspect-ratio:1.48;padding:2vw;display:grid;place-items:center}
+.poster{aspect-ratio:1.48;display:grid;place-items:center}
 .poster .index{position:absolute;left:6%;top:9%;z-index:1}
-.ribbon{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:#fff4db;pointer-events:none;transition:transform 1s}
-.ribbon path{stroke:#ff9957;stroke-width:1.6;filter:drop-shadow(0 0 4px #ff3300)}
-.ribbon path+path{stroke:#ffe0a6;stroke-width:.7;opacity:.67}
-.ribbon use{filter:drop-shadow(0 0 6px #ff6925)}
-.pair a:hover .ribbon{transform:scale(1.05) rotate(-4deg)}
-.poster:before{content:"";z-index:-2;inset:-12%;width:124%;height:124%;filter:blur(.9vw);transition:transform 1s}
-.stay:before{background:radial-gradient(ellipse 66% 100% at 22% 0%,#101317 10%,#082d31 55%,transparent 77%),repeating-conic-gradient(from 6deg at 33% 129%,#0e2328,#0c5258 19deg,#fda052 25deg,#f53414 29deg,#701317 31deg,#ff9b50 35deg,#0b434b 44deg,#101318 59deg)}
-.case:before{background:radial-gradient(ellipse 70% 65% at 80% 101%,#101116 55%,#06353b 72%,#fc9046 80%,#ec2411 85%,#ff7b32 87%,#0a3841 98%,#111319 126%)}
-.phone,.screen{overflow:hidden;background:#101116;position:absolute;transition:transform .75s cubic-bezier(.2,.7,.2,1);box-shadow:0 25px 48px #0009,0 0 0 2px #9998}
-.phone{width:32%;top:11%;border:.52vw solid #08090a;border-radius:15% / 7%;transform:rotate(10deg)}
+.phone,.screen{overflow:hidden;outline:1px solid #ffffff2e;box-shadow:0 14px 36px #0006;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.phone{height:88%;aspect-ratio:800/1716;border-radius:14px}
 .phone img,.screen img{width:100%;display:block}
-.screen{width:80%;top:24%;border:.38vw solid #171418;border-radius:1vw;transform:perspective(900px) rotateY(-12deg) rotateZ(-4deg)}
-.pair a:hover .poster:before{transform:scale(1.15) rotate(6deg)}
-.pair a:hover .phone,.pair a:hover .screen{transform:translateY(-3%)}
+.screen{width:86%;border-radius:8px}
+.pair a:hover :is(.phone,.screen){transform:translateY(-4px)}
 .pair .row{margin:26px 0 13px}
 .pair h3{font-size:clamp(36px,3.3vw,72px)}
 .pair p{max-width:54ch;margin-bottom:24px;color:#c7c7c5}
@@ -129,7 +120,7 @@ b{color:var(--hot)}
  @supports (animation-timeline:view()){
   .sky{animation:rise linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
  }
- .stars,.ribbon use{animation:shimmer 4s ease-in-out infinite alternate}
+ .stars{animation:shimmer 4s ease-in-out infinite alternate}
  .stars use:nth-child(2){animation:shimmer 2s ease-in-out infinite alternate-reverse}
  .orbit{animation:drift 12s ease-in-out infinite alternate}
  .scenes .shown{animation:focus-in 16s ease-in-out infinite alternate}
@@ -210,12 +201,9 @@ b{color:var(--hot)}
  .story p:not(.award),.pair p{font-size:15px}
  .feature .index{top:20px}
  .projects{display:flex;flex-direction:column;position:relative;padding-bottom:138px}
- .heading .pill{position:absolute;bottom:54px}
+ .projects .heading .pill{position:absolute;bottom:54px}
  .pair{grid-template-columns:1fr;gap:44px}
  .poster{border-radius:12px}
- .phone{border-width:4px}
- .screen{border-width:3px}
- .poster:before{filter:blur(6px)}
  .poster .index{font-size:10px}
  .pair .row{margin:20px 0 10px}
  .pair p{margin-bottom:16px}
