@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Nathan Dabonneville — Développeur informatique</title>
+  <style>
+    @font-face {
+      font-family: "Alumni Sans";
+      src: url(../../../Images/orbites/alumni-sans.woff2);
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: Manrope;
+      src: url(../../../Images/orbites/manrope.woff2);
+      font-weight: 200 800;
+    }
+    @page { size: A4; margin: 0 }
+    * { box-sizing: border-box; margin: 0 }
+    :root { --ink: #111216; --accent: #ab4219; --hot: #ff8248; --sea: #14636a }
+    @media screen { html { background: #e6e5e2 } }
+    body {
+      width: 210mm;
+      min-height: 297mm;
+      margin: auto;
+      padding: 12mm 15mm 10mm;
+      background: #fcfbf7;
+      color: #393a40;
+      font: 475 9.5pt/1.48 Manrope, sans-serif;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    header, main { display: grid; grid-template-columns: 58mm 1fr; gap: 12mm }
+    header { position: relative; align-items: center; padding-bottom: 7mm }
+    header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, #14636a33, var(--sea) 23%, var(--hot) 35%, #ff824822 80%);
+    }
+    .portrait {
+      justify-self: center;
+      width: 46mm;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    h1 { font: 540 46pt/1 "Alumni Sans", sans-serif; color: var(--ink); letter-spacing: -.019em }
+    h1::after { content: "."; color: var(--hot) }
+    .role { font: 530 20pt/1.2 "Alumni Sans", sans-serif; color: var(--sea); margin: 1mm 0 3mm }
+    main { padding-top: 7.5mm }
+    section + section { margin-top: 6.8mm }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      font: 650 13pt/1.1 "Alumni Sans", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      color: var(--accent);
+      margin-bottom: 3.5mm;
+    }
+    h2::before { content: ""; width: 6mm; height: 1px; background: var(--hot) }
+    h3 { font: 600 15pt/1.1 "Alumni Sans", sans-serif; color: var(--ink); margin-bottom: 1mm }
+    p { text-wrap: pretty }
+    p + p { margin-top: 2mm }
+    article + article { margin-top: 4mm }
+    main > div article + article { margin-top: 6mm }
+    a { color: var(--ink); text-decoration: underline #ba704d .22mm; text-underline-offset: .65mm }
+    a:hover, a:focus-visible { color: var(--accent) }
+    .mail { font-size: 8.6pt; letter-spacing: -.02em }
+    .date { color: #606168; font-size: 9pt }
+    .work h3 { display: flex; align-items: baseline; justify-content: space-between }
+    .work .date { font-family: Manrope, sans-serif; font-weight: 500 }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="portrait" src="photo.png" alt="">
+    <div>
+      <h1>Nathan Dabonneville</h1>
+      <p class="role">Développeur informatique</p>
+      <p>Étudiant en troisième année de BUT Informatique, je suis en alternance à l’AMDM. J’aime travailler sur des applications concrètes, en entreprise comme sur mes propres projets. Après mon BUT, en 2027, je recherche un poste de développeur ou un master pour continuer à progresser.</p>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h2>Contact</h2>
+        <p>34000 Montpellier</p>
+        <p><a href="tel:+33767923233">07 67 92 32 33</a></p>
+        <p><a class="mail" href="mailto:nathandabonneville.pro@gmail.com">nathandabonneville.pro@gmail.com</a></p>
+        <p><a href="https://nathdbv.github.io/portfolio-BUT2/index.html">Portfolio</a> · <a href="https://www.linkedin.com/in/nathan-dabonneville-9a5585347/">LinkedIn</a> · <a href="https://github.com/Nathdbv">GitHub</a></p>
+      </section>
+      <section>
+        <h2>Compétences</h2>
+        <p>Java, PHP, Symfony, SQL, TypeScript, JavaScript, React, HTML, CSS</p>
+        <p>Docker, GitHub, GitLab</p>
+        <p>Anglais écrit et oral<br>B2 certifié Cambridge</p>
+      </section>
+      <section>
+        <h2>Formation</h2>
+        <article>
+          <h3>BUT Informatique</h3>
+          <p>Parcours IAMSI<br>IUT de Montpellier-Sète<br>Université de Montpellier<br><span class="date">2024 – 2027</span></p>
+        </article>
+        <article>
+          <h3>Baccalauréat général</h3>
+          <p>Maths, anglais et NSI<br>Mention bien<br>Lycée Louis Feuillade<br><span class="date">2021 – 2024</span></p>
+        </article>
+      </section>
+      <section>
+        <h2>Centres d’intérêt</h2>
+        <p>Jeux vidéo et création de jeux, piano et composition, moto et automobile</p>
+      </section>
+      <section>
+        <h2>Mobilité</h2>
+        <p>Permis A2</p>
+      </section>
+    </aside>
+    <div>
+      <section class="work">
+        <h2>Expérience professionnelle</h2>
+        <article>
+          <h3>AMDM · Alternance <span class="date">Depuis septembre 2026</span></h3>
+          <p>Refonte de l’interface de l’espace dédié aux sociétaires, modernisation de l’application et révision des parcours internes.</p>
+        </article>
+        <article>
+          <h3><span><a href="https://nathdbv.github.io/portfolio-BUT2/project-portail-courtier.html">AMDM · Stage</a></span> <span class="date">Avril à juillet 2026</span></h3>
+          <p>Refonte du portail utilisé par les courtiers partenaires, en Java et JSP. La nouvelle version est en production depuis juin.</p>
+        </article>
+      </section>
+      <section>
+        <h2>Projets académiques</h2>
+        <article>
+          <h3><a href="https://nathdbv.github.io/portfolio-BUT2/project-annuaire-symfony.html">Annuaire de profils</a></h3>
+          <p>Projet à trois en Symfony. J’ai conçu le modèle de données et développé l’inscription.</p>
+        </article>
+        <article>
+          <h3><a href="https://ctf-eq2.yggame.fr/">Capture The Flag</a></h3>
+          <p>Plateforme de défis pour l’association Yggame, avec Docker et des plugins personnalisés.</p>
+        </article>
+        <article>
+          <h3><a href="https://nathdbv.github.io/portfolio-BUT2/project-ecommerce-php.html">Site e-commerce</a></h3>
+          <p>Boutique fictive développée en PHP avec une architecture MVC.</p>
+        </article>
+      </section>
+      <section>
+        <h2>Projets personnels</h2>
+        <article>
+          <h3><a href="https://nathdbv.github.io/portfolio-BUT2/project-noflyer.html">NoFlyer</a></h3>
+          <p>Livret d’accueil numérique pour les logements et les hôtels. Je le développe seul et un premier hôtel le teste.</p>
+        </article>
+        <article>
+          <h3><a href="https://nathdbv.github.io/portfolio-BUT2/project-memory-layer.html">Memory Layer</a></h3>
+          <p>Jeu créé avec Unity, classé 2ᵉ sur 24 équipes à la Crazy Game Jam 2026.</p>
+        </article>
+        <article>
+          <h3><a href="https://nathdbv.github.io/portfolio-BUT2/project-code-game-jam.html">Code Game Jam 2025</a></h3>
+          <p>2ᵉ place à Montpellier et prix du design global.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
