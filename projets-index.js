@@ -11,8 +11,14 @@
 
     let shown = 0;
     for (const project of projects) {
-      project.hidden = category !== 'all' && !project.dataset.category.split(' ').includes(category);
-      if (!project.hidden) shown++;
+      const hide = category !== 'all' && !project.dataset.category.split(' ').includes(category);
+      project.hidden = hide;
+      if (!hide) {
+        project.classList.remove('filtering');
+        void project.offsetWidth;
+        project.classList.add('filtering');
+        shown++;
+      }
     }
 
     const label = en ? 'project' : 'projet';

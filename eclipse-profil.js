@@ -1,7 +1,10 @@
+// Éclipse de la page À propos : un disque sombre plus grand que l'écran, bordé d'une lumière diffuse.
 (() => {
-  const canvas = document.querySelector('.gravity');
-  // Le décor reste masqué jusqu'à la première image ; sans rendu, l'éclipse CSS s'affiche quand même.
-  setTimeout(()=>canvas.parentElement.classList.add('on'),2500);
+  const canvas = document.querySelector('.corona canvas');
+  if (!canvas) return;
+  const sky = canvas.parentElement;
+  // Le décor reste masqué jusqu'à la première image ; sans rendu, le dégradé CSS s'affiche quand même.
+  setTimeout(() => sky.classList.add('on'), 2500);
   const gl = canvas.getContext('webgl', { alpha:false, antialias:false, depth:false });
   if (!gl) return;
   const vertex = `
@@ -10,8 +13,14 @@
   `;
   const fragment = `
     precision highp float;
-    uniform vec2 size;
-    uniform float t, focus, density;
+    uniform vec2 size, head;
+    uniform float t, density, unit;
+    const vec3 ink=vec3(.063,.067,.086);
+    const vec3 petrol=vec3(.014,.194,.218);
+    const vec3 lagoon=vec3(.06,.52,.56);
+    const vec3 rust=vec3(.93,.135,.035);
+    const vec3 gold=vec3(1.,.52,.185);
+    const vec3 cream=vec3(1.,.9,.7);
     float hash(vec2 p){
       vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));
       a+=dot(a,a.yzx+33.33);
@@ -23,73 +32,58 @@
       return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
                  mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
     }
+    float fbm(vec2 p){
+      float v=0.,a=.5;
+      for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}
+      return v;
+    }
     float bell(float v){return exp(-v*v);}
-
-    // Des cellules fixes gardent les étoiles en place pendant le scintillement.
     float stars(vec2 p,float frequency){
-      vec2 grid=p*frequency;
-      vec2 cell=floor(grid);
+      vec2 grid=p*frequency, cell=floor(grid);
       float seed=hash(cell);
       vec2 delta=fract(grid)-.16-.68*vec2(hash(cell+17.),hash(cell-13.));
       float twinkle=.5+.5*sin(seed*435.+t*(.9+seed*1.6));
-      float d=length(delta);
-      return smoothstep(.73,.99,seed)*(.21+.79*twinkle)*
-        (bell(d*15.)+.18*bell(d*5.));
-    }
-    float terrain(vec2 p){
-      mat2 m=mat2(1.7,1.3,-1.3,1.7);
-      float v=.55*noise(p);
-      p=m*p;
-      v+=.26*noise(p);
-      p=m*p;
-      return v+.13*noise(p)+.06*noise(m*p);
+      return smoothstep(.75,.99,seed)*(.2+.8*twinkle)*(bell(length(delta)*15.)+.15*bell(length(delta)*5.));
     }
     void main(){
       vec2 uv=gl_FragCoord.xy/size;
-      float radius=size.x*.213;
-      vec2 p=(gl_FragCoord.xy-size*.5)/radius;
-      float r=length(p), d=r-1.;
+      vec2 sky=uv*vec2(size.x/size.y,1.);
+      vec2 p=(gl_FragCoord.xy-head)/unit;
+      float r=length(p), d=max(0.,r-1.);
       vec2 n=p/max(r,.0001);
-      vec3 ink=vec3(.063,.067,.086);
-      float angle=.68+.34*sin(t*.128)+.18*focus;
-      vec2 sun=vec2(cos(angle),sin(angle));
-      float side=dot(n,sun);
-      float heat=smoothstep(-.55,1.,side);
-      float cloud=terrain(n*3.4+p*1.6+vec2(.045*t,0.));
-      float fog=bell(d*(2.25-.8*cloud));
-      vec3 c=mix(ink,vec3(.012,.245,.27),fog*(.58+.65*cloud));
-      c+=vec3(.94,.84,.72)*(.42*stars(p,4.)+.24*stars(p,12.));
-      // La source décentrée n'émerge que sur un flanc du disque.
-      float limb=length(p-.104*sun)-.973;
-      float corona=exp(-max(0.,limb)*(7.8-3.*cloud));
-      c=mix(c,vec3(.98,.18,.048),corona*heat);
-      c+=vec3(.36,.047,.012)*heat*bell(d*2.7)*(.6+cloud);
-      c=mix(c,vec3(1.,.51,.19),(1.-smoothstep(-.02,.16,limb))*heat);
-      c+=vec3(.09,.23,.19)*heat*bell(max(0.,limb)*32.);
-      // Relief projeté sur l'hémisphère, à peine révélé par la lumière rasante.
-      float z=sqrt(max(0.,1.-r*r));
-      float rock=terrain(13.*p+vec2(4.*z+.027*t,2.*z));
-      vec3 shade=vec3(.046,.044,.068)+vec3(.016,.01,.012)*rock;
-      shade+=vec3(.24,.083,.045)*heat*exp(-z*4.)*(.25+1.5*rock);
-      shade+=vec3(.004,.07,.085)*(1.-heat)*exp(-z*4.);
-      c=mix(shade,c,smoothstep(-.8,.8,d*radius));
-      vec3 rim=mix(vec3(.17,.62,.65),vec3(1.,.52,.19),smoothstep(-.92,.1,side));
-      c+=rim*(.23+.6*heat)*exp(-abs(d)*radius*.96);
-      c+=rim*(.08+.31*heat)*exp(-abs(d)*46.);
-      // L'éclat suit exactement le bord extérieur, même au survol.
-      vec2 q=p-sun*(1.+.7/radius);
-      float pulse=.91+.09*sin(t*2.3);
-      c+=vec3(1.,.38,.13)*pulse*exp(-length(q)*9.);
-      c+=vec3(1.,.87,.63)*bell(length(q)*33.);
-      vec2 ray=mat2(.91,-.415,.415,.91)*q;
-      float spark=exp(-abs(ray.x)*160.-abs(ray.y)*8.)
-                 +exp(-abs(ray.y)*190.-abs(ray.x)*13.);
-      c+=vec3(2.7,1.75,1.24)*spark*pulse;
+
+      // La lumière glisse lentement le long du bord gauche.
+      float a=2.62+.16*sin(t*.11);
+      float side=dot(n,vec2(cos(a),sin(a)));
+      float heat=smoothstep(.1,1.,side);
+      float cold=smoothstep(-1.,.35,side);
+
+      // Grands plis de gaz, étirés le long du disque.
+      vec2 q=vec2(r*1.5,0.)+n*1.7;
+      vec2 warp=vec2(fbm(q+vec2(t*.016,0.)),fbm(q+vec2(5.2,1.3-t*.013)));
+      float cloud=fbm(n*2.6+p*.7+warp*1.6);
+      float reach=.45+1.1*cloud;
+
+      vec3 c=ink;
+      c+=petrol*cold*(1.-.85*heat)*exp(-d/(.5*reach))*1.6;
+      c+=lagoon*cold*(1.-heat)*exp(-d/(.15*reach))*.5;
+      c+=rust*heat*exp(-d/(.3*reach))*1.2;
+      c+=gold*heat*heat*exp(-d/(.085*reach))*.6;
+      c+=cream*pow(heat,3.)*exp(-d/.014)*.55;
+      c+=vec3(.92,.84,.72)*.3*stars(sky,9.)*smoothstep(.12,.5,d);
+
+      // Le disque : presque noir, à peine éclairé près du bord.
+      float inside=max(0.,1.-r);
+      vec3 disc=ink*.62+rust*.2*heat*exp(-inside*11.)+petrol*.3*exp(-inside*5.);
+      // Un reflet pétrole donne du volume au côté nuit.
+      disc+=petrol*(.35+1.1*cloud)*smoothstep(-.35,1.05,dot(p,vec2(.64,-.77)));
+      disc+=rust*.16*smoothstep(.1,1.,dot(p,vec2(-.87,.5)));
+      c=mix(disc,c,smoothstep(.989,1.007,r));
+
+      c=1.-exp(-c*1.35);
       vec2 px=gl_FragCoord.xy/density;
-      float grain=hash(floor(px))+hash(floor(px*.61))-1.;
-      float vignette=1.-smoothstep(.68,1.,length((uv-.5)*2.));
-      c=mix(ink,clamp(c,0.,1.),vignette)+grain*.033;
-      gl_FragColor=vec4(c,1.);
+      float grain=hash(floor(px)+fract(t*24.))+hash(floor(px*.61))-1.;
+      gl_FragColor=vec4(c+grain*.06,1.);
     }
   `;
   const program=gl.createProgram();
@@ -97,7 +91,7 @@
     const shader=gl.createShader(type);
     gl.shaderSource(shader,source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) return;
+    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(shader)); return; }
     gl.attachShader(program,shader);
   }
   gl.linkProgram(program);
@@ -109,31 +103,30 @@
   gl.enableVertexAttribArray(point);
   gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
   const loc=name=>gl.getUniformLocation(program,name);
-  const time=loc('t'), focus=loc('focus');
+  const time=loc('t'), head=loc('head'), unit=loc('unit');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const hero=canvas.closest('.profile');
-  const sky=canvas.parentElement;
-  let visible=true, frame, last=0, elapsed=0, cursor=0, target=0;
+  let visible=true, frame, last=0, elapsed=0, w=1, h=1, ratio=1;
   function draw(now){
     if (!motion.matches) frame=requestAnimationFrame(draw);
     if (last && now-last<32) return;
     const dt=Math.min(.09,(now-last)/1000);
     last=now;
     elapsed+=dt;
-    cursor+=(target-cursor)*(1-Math.exp(-dt*3));
+    const narrow=w<h*1.1 || w<=760, small=Math.min(w*.5,innerHeight*.33);
+    gl.uniform2f(head,(narrow?.86:.84)*canvas.width,narrow?canvas.height-(78+small*.72)*ratio:canvas.height*.47);
+    gl.uniform1f(unit,narrow?small*ratio:Math.min(canvas.height*.58,canvas.width*.37));
     gl.uniform1f(time,motion.matches?0:elapsed);
-    gl.uniform1f(focus,motion.matches?0:cursor);
     gl.drawArrays(gl.TRIANGLES,0,3);
-    sky.classList.add('rendering','on');
+    sky.classList.add('on');
   }
   function refresh(){
     cancelAnimationFrame(frame);
     last=0;
     if (visible && !document.hidden && !gl.isContextLost()) frame=requestAnimationFrame(draw);
   }
-  function size(){
-    const w=sky.clientWidth*1.44,h=sky.clientHeight*1.18;
-    const ratio=Math.min(devicePixelRatio,2,Math.sqrt(1450000/(w*h)));
+  function resize(){
+    w=sky.clientWidth; h=sky.clientHeight;
+    ratio=Math.min(devicePixelRatio,1.75,Math.sqrt(900000/(w*h)));
     canvas.width=Math.round(w*ratio);
     canvas.height=Math.round(h*ratio);
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -141,12 +134,39 @@
     gl.uniform1f(loc('density'),ratio);
     refresh();
   }
-  hero.addEventListener('pointermove',e=>target=e.clientX/hero.clientWidth*2-1);
-  hero.addEventListener('pointerleave',()=>target=0);
-  canvas.addEventListener('webglcontextlost',()=>{sky.classList.remove('rendering');refresh()});
-  new ResizeObserver(size).observe(sky);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(hero);
+  canvas.addEventListener('webglcontextlost',()=>refresh());
+  new ResizeObserver(resize).observe(sky);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(sky);
   motion.addEventListener('change',refresh);
   document.addEventListener('visibilitychange',refresh);
-  size();
+  resize();
+})();
+
+// Le parcours tourne autour du disque : chaque étape suit la courbe et s'allume à son passage.
+(() => {
+  const limb=document.querySelector('.limb'), list=document.querySelector('#parcours ol');
+  if(!limb) return;
+  const steps=[...list.children], stage=limb.firstElementChild;
+  const flat=matchMedia('(max-width:850px)');
+  let waiting=false, current;
+  function turn(){
+    waiting=false;
+    const box=stage.getBoundingClientRect(), top=list.getBoundingClientRect().top;
+    const radius=stage.firstElementChild.offsetWidth/2, middle=box.top+box.height/2;
+    let now=0;
+    const shifts=steps.map((step,i)=>{
+      const y=top+step.offsetTop;
+      if(y<innerHeight*.52) now=i;
+      const gap=Math.min(Math.abs(y+7-middle),radius*.8);
+      return flat.matches?0:Math.sqrt(radius*radius-gap*gap)-radius;
+    });
+    steps.forEach((step,i)=>step.style.transform=shifts[i]?`translateX(${shifts[i].toFixed(1)}px)`:'');
+    if(now!==current){current=now;steps.forEach((step,i)=>step.classList.toggle('now',i===now))}
+  }
+  const ask=()=>{if(!waiting){waiting=true;requestAnimationFrame(turn)}};
+  list.classList.add('live');
+  addEventListener('scroll',ask,{passive:true});
+  new ResizeObserver(ask).observe(list);
+  addEventListener('resize',ask);
+  turn();
 })();
