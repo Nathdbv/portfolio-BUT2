@@ -113,7 +113,11 @@
       if (box.bottom - scrollY < 0 || box.top - scrollY > innerHeight) return;
       ripple(box.left - size * .6, (box.top + box.bottom) / 2, .85);
     };
-    document.fonts.ready.then(() => { box = null; setTimeout(arrive, 620); });
+    // Une page préparée en coulisses attend d'être affichée pour lancer son onde.
+    const shown = () => document.prerendering
+      ? new Promise(ok => document.addEventListener('prerenderingchange', ok, {once: true}))
+      : Promise.resolve();
+    Promise.all([document.fonts.ready, shown()]).then(() => { box = null; setTimeout(arrive, 620); });
 
     // Sur écran tactile comme à la souris, toucher le titre relance une onde.
     title.addEventListener('pointerdown', e => ripple(e.clientX + scrollX, e.clientY + scrollY, 1));
@@ -245,7 +249,7 @@
   const glows = {};
   function glow(rgb) {
     if (glows[rgb]) return glows[rgb];
-    const c = document.createElement(canvas);
+    const c = document.createElement('canvas');
     c.width = c.height = 32;
     const g = c.getContext('2d');
     const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
@@ -390,62 +394,7 @@
     sky.wake();
   }
 
-  /* ---------- 5. Le projet s'envole : la vignette devient l'image d'ouverture, et inversement ---------- */
-  // Transitions de page natives : sans prise en charge, la navigation reste un simple fondu.
-  if ('onpagereveal' in window && !calm.matches) {
-    const NAME = 'projet';
-    const path = url => new URL(url, location.href).pathname.replace(/\/index\.html$/, '/');
-    const isProject = p => /\/project-[\w-]+\.html$/.test(p);
-    const onScreen = el => {
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
-    };
-    const hero = () => document.querySelector('.opening .shot img');
-    const cardFor = target => {
-      for (const a of document.querySelectorAll('a[href]')) {
-        if (path(a.href) !== target) continue;
-        const img = a.querySelector('img') || a.closest('.feature')?.querySelector('.scenes .shown');
-        if (img && onScreen(img)) return img;
-      }
-      return null;
-    };
-    const tag = (el, transition) => {
-      if (!el || !onScreen(el)) return;
-      el.style.viewTransitionName = NAME;
-      transition.finished.finally(() => { el.style.viewTransitionName = ''; });
-    };
-    // Page de départ : on désigne l'image qui va voyager.
-    addEventListener('pageswap', e => {
-      if (!e.viewTransition || !e.activation?.entry) return;
-      const to = path(e.activation.entry.url), here = path(location.href);
-      // On retient où l'on était, pour que l'image sache où revenir au retour arrière.
-      try { sessionStorage.setItem('envol:' + here, String(Math.round(scrollY))); } catch {}
-      if (isProject(to) && !isProject(here)) tag(cardFor(to), e.viewTransition);
-      else if (isProject(here) && !isProject(to)) tag(hero(), e.viewTransition);
-    });
-    // Page d'arrivée : on désigne l'image qui la reçoit.
-    addEventListener('pagereveal', e => {
-      const from = window.navigation?.activation?.from?.url;
-      if (!e.viewTransition || !from) return;
-      const origin = path(from), here = path(location.href);
-      if (isProject(here) && !isProject(origin)) tag(hero(), e.viewTransition);
-      else if (isProject(origin) && !isProject(here)) {
-        // Au retour arrière, le navigateur n'a pas encore remis la page à sa place : on le fait tout de suite.
-        if (window.navigation.activation.navigationType === 'traverse') {
-          const saved = Number(sessionStorage.getItem('envol:' + here));
-          if (saved) scrollTo({top: saved, behavior: 'instant'});
-          // Ce qui est déjà à l'écran ne rejoue pas son entrée : l'image se pose pile à sa place.
-          for (const el of document.querySelectorAll('.will-reveal')) {
-            const r = el.getBoundingClientRect();
-            if (r.top < innerHeight && r.bottom > 0) el.classList.remove('will-reveal');
-          }
-        }
-        tag(cardFor(origin), e.viewTransition);
-      }
-    });
-  }
-
-  /* ---------- 6. Une lampe dans le noir sur les cartes de projets ---------- */
+  /* ---------- 5. Une lampe dans le noir sur les cartes de projets ---------- */
   if (fine.matches && !calm.matches) {
     for (const el of document.querySelectorAll('.ledger a, .pair .poster')) {
       el.addEventListener('pointermove', e => {
@@ -456,7 +405,7 @@
     }
   }
 
-  /* ---------- 7. L'heure qu'il est à Montpellier ---------- */
+  /* ---------- 6. L'heure qu'il est à Montpellier ---------- */
   const where = document.querySelector('.hero .location');
   if (where && window.Intl) {
     const clock = document.createElement('time');
@@ -473,5 +422,62 @@
       setTimeout(update, 60000 - now.getSeconds() * 1000 - now.getMilliseconds() + 30);
     };
     update();
+  }
+
+  /* ---------- 7. Tout le contenu monte doucement en entrant à l'écran ---------- */
+  // Complète les apparitions déjà prévues (cartes, parcours…) : chaque bloc de texte, image ou liste
+  // situé sous la ligne de flottaison monte de quelques pixels en apparaissant, par petites vagues.
+  // Seuls l'opacité et le déplacement bougent : rien ne recalcule la mise en page.
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    const scrollLinked = CSS.supports?.('animation-timeline: view()');
+    const pick = 'main :is(h2,h3,h4,p,li,figure,pre,blockquote,table,details,dl,img,video,iframe,.next)';
+    const skip = '.hero, header, nav, footer, dialog, .will-reveal, .ledger, .pair, .feature, .contact, .monte, [hidden]';
+    const all = [...document.querySelectorAll(pick)].filter(el =>
+      !el.closest(skip) && !(scrollLinked && el.matches('section h2')));
+    const chosen = new Set(all);
+    // On ne garde que les blocs les plus extérieurs : un paragraphe dans une liste monte avec elle.
+    const blocks = all.filter(el => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (chosen.has(p)) return false;
+      return true;
+    });
+    const fold = innerHeight * .96;
+    const pending = new Set();
+    const show = (el, delay = 0) => {
+      pending.delete(el);
+      el.style.transitionDelay = delay ? delay + 'ms' : '';
+      el.classList.add('vu');
+      // À la fin, l'élément redevient exactement comme avant (les transitions des enfants sont ignorées).
+      let timer;
+      const done = e => {
+        if (e && e.target !== el) return;
+        el.removeEventListener('transitionend', done);
+        clearTimeout(timer);
+        el.classList.remove('monte', 'vu');
+        el.style.transitionDelay = '';
+      };
+      el.addEventListener('transitionend', done);
+      timer = setTimeout(done, 1300 + delay);
+    };
+    const io = new IntersectionObserver(entries => {
+      const entering = entries.filter(e => e.isIntersecting).map(e => e.target);
+      entering.sort((a, b) => {
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return ra.top - rb.top || ra.left - rb.left;
+      });
+      entering.forEach((el, i) => { io.unobserve(el); show(el, Math.min(i, 6) * 70); });
+    }, {rootMargin: '0px 0px -7% 0px'});
+    for (const el of blocks) {
+      const r = el.getBoundingClientRect();
+      if (r.top < fold || r.height === 0) continue;
+      el.classList.add('monte');
+      pending.add(el);
+      io.observe(el);
+    }
+    // Jamais de contenu bloqué invisible : saut d'ancre, impression ou recherche dans la page.
+    const flush = () => pending.forEach(el => { io.unobserve(el); show(el); });
+    addEventListener('beforeprint', flush);
+    addEventListener('hashchange', () => raf(() => pending.forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight) { io.unobserve(el); show(el); }
+    })));
   }
 })();
