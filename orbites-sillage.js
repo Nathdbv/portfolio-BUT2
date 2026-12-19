@@ -24,7 +24,7 @@
             span.className = 'astre';
             span.textContent = ch;
             frag.append(span);
-            letters.push({el: span, level: 0, v: 0, x: 0, y: 0});
+            letters.push({el: span, level: 0, v: 0, x: 0, y: 0, dw: null});
           }
           child.replaceWith(frag);
         } else if (child.nodeType === 1 && child.tagName !== 'BR') split(child);
@@ -41,10 +41,59 @@
     const levels = Math.round((peak - base) / STEP);
     let pointer = null, ripples = [], frame = 0, last = 0, size = 80, box = null;
 
+    // Une lettre plus grasse est aussi plus large : sans correction, tout le texte qui suit glisse
+    // pendant l'onde, et un titre juste assez court peut même changer de ligne. On mesure donc, une fois,
+    // la largeur de chaque lettre à chaque palier, dans un bloc invisible ; la lettre rend ensuite
+    // en marge négative ce qu'elle gagne, et gonfle sur place sans rien déplacer autour d'elle.
+    const measureWidths = () => {
+      const cs = getComputedStyle(title);
+      const probe = document.createElement('div');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;contain:layout style';
+      for (const prop of ['fontFamily', 'fontSize', 'fontStyle', 'fontStretch', 'letterSpacing',
+        'textTransform', 'fontFeatureSettings', 'fontVariationSettings', 'fontKerning']) probe.style[prop] = cs[prop];
+      const cells = [];
+      for (const ch of new Set(letters.map(l => l.el.textContent))) {
+        for (let k = 0; k <= levels; k++) {
+          const cell = document.createElement('span');
+          cell.textContent = ch;
+          cell.style.fontWeight = base + k * STEP;
+          probe.append(cell);
+          cells.push([ch, k, cell]);
+        }
+      }
+      document.body.append(probe);
+      const widths = new Map();
+      for (const [ch, k, cell] of cells) {
+        if (!widths.has(ch)) widths.set(ch, []);
+        widths.get(ch)[k] = cell.getBoundingClientRect().width;
+      }
+      probe.remove();
+      for (const l of letters) {
+        const w = widths.get(l.el.textContent);
+        l.dw = w.map(x => x - w[0]);
+      }
+    };
+    const paint = l => {
+      const level = l.level;
+      if (level) {
+        const half = (-(l.dw?.[level] || 0) / 2).toFixed(2) + 'px';
+        l.el.style.fontWeight = base + level * STEP;
+        l.el.style.marginLeft = l.el.style.marginRight = half;
+        l.el.style.setProperty('--lueur', (level / levels).toFixed(2));
+      } else {
+        l.el.style.fontWeight = l.el.style.marginLeft = l.el.style.marginRight = '';
+        l.el.style.removeProperty('--lueur');
+      }
+    };
+
     // Positions mesurées une seule fois par animation, en coordonnées de la page
     // (elles restent justes quand on fait défiler). Aucune lecture de mise en page pendant l'onde.
     const measure = () => {
       size = parseFloat(getComputedStyle(title).fontSize) || 80;
+      measureWidths();
+      // Les lettres déjà allumées reprennent la bonne compensation (la taille a pu changer).
+      for (const l of letters) if (l.level) paint(l);
       let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
       for (const l of letters) {
         const r = l.el.getBoundingClientRect();
@@ -88,13 +137,7 @@
         const level = Math.round(l.v * levels);
         if (level !== l.level) {
           l.level = level;
-          if (level) {
-            l.el.style.fontWeight = base + level * STEP;
-            l.el.style.setProperty('--lueur', (level / levels).toFixed(2));
-          } else {
-            l.el.style.fontWeight = '';
-            l.el.style.removeProperty('--lueur');
-          }
+          paint(l);
         }
       }
       if (busy) frame = raf(tick);
@@ -138,7 +181,7 @@
     calm.addEventListener('change', () => {
       if (!calm.matches) return;
       ripples = []; pointer = null;
-      letters.forEach(l => { l.level = 0; l.v = 0; l.el.style.fontWeight = ''; l.el.style.removeProperty('--lueur'); });
+      letters.forEach(l => { l.level = 0; l.v = 0; paint(l); });
     });
   }
 
