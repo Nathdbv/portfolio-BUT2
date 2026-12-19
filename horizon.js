@@ -67,63 +67,57 @@
       gl_FragColor=vec4(c,1.);
     }
   `;
-  const program=gl.createProgram();
-  for (const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
-    const shader=gl.createShader(type);
-    gl.shaderSource(shader,source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) return;
-    gl.attachShader(program,shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return;
-  gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const point=gl.getAttribLocation(program,'point');
-  gl.enableVertexAttribArray(point);
-  gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
-  const loc=name=>gl.getUniformLocation(program,name);
-  const time=loc('t'), grainFrame=loc('frame'), focus=loc('focus');
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const hero=canvas.closest('.dawn');
-  let visible=true, frame, last=0, elapsed=0, cursor=0, target=0;
-  function draw(now){
-    if (!motion.matches) frame=requestAnimationFrame(draw);
-    if (last && Math.floor(now*24/1000)===Math.floor(last*24/1000)) return;
-    const dt=Math.min(.09,(now-last)/1000);
-    last=now;
-    elapsed+=dt;
-    gl.uniform1f(grainFrame,motion.matches?0:Math.floor(now*24/1000)%4096);
-    cursor+=(target-cursor)*(1-Math.exp(-dt*3));
-    gl.uniform1f(time,motion.matches?0:elapsed);
-    gl.uniform1f(focus,motion.matches?0:cursor);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-    canvas.classList.add('ready');
-    canvas.parentElement.classList.add('on');
-  }
-  function refresh(){
-    cancelAnimationFrame(frame);
-    last=0;
-    if (visible && !document.hidden && !gl.isContextLost()) frame=requestAnimationFrame(draw);
-  }
-  function size(){
-    const w=hero.clientWidth,h=hero.clientHeight;
-    const ratio=Math.min(devicePixelRatio,2,Math.sqrt(2200000/(w*h)));
-    canvas.width=Math.round(w*ratio);
-    canvas.height=Math.round(h*ratio);
-    gl.viewport(0,0,canvas.width,canvas.height);
-    gl.uniform2f(loc('size'),canvas.width,canvas.height);
-    gl.uniform1f(loc('density'),ratio);
-    gl.uniform1f(loc('level'),1-parseFloat(getComputedStyle(hero).getPropertyValue('--line'))/100);
-    refresh();
-  }
-  hero.addEventListener('pointermove',e=>target=e.clientX/hero.clientWidth*2-1);
-  hero.addEventListener('pointerleave',()=>target=0);
-  canvas.addEventListener('webglcontextlost',()=>{canvas.classList.remove('ready');refresh()});
-  new ResizeObserver(size).observe(hero);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(hero);
-  motion.addEventListener('change',refresh);
-  document.addEventListener('visibilitychange',refresh);
-  size();
+  // Compilation en arrière-plan (voir orbites-envol.js) : la page ne gèle pas à l'arrivée.
+  window.orbitesShader(gl, vertex, fragment).then(program => {
+    if (!program) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const point=gl.getAttribLocation(program,'point');
+    gl.enableVertexAttribArray(point);
+    gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+    const loc=name=>gl.getUniformLocation(program,name);
+    const time=loc('t'), grainFrame=loc('frame'), focus=loc('focus');
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const hero=canvas.closest('.dawn');
+    let visible=true, frame, last=0, elapsed=0, cursor=0, target=0;
+    function draw(now){
+      if (!motion.matches) frame=requestAnimationFrame(draw);
+      if (last && Math.floor(now*24/1000)===Math.floor(last*24/1000)) return;
+      const dt=Math.min(.09,(now-last)/1000);
+      last=now;
+      elapsed+=dt;
+      gl.uniform1f(grainFrame,motion.matches?0:Math.floor(now*24/1000)%4096);
+      cursor+=(target-cursor)*(1-Math.exp(-dt*3));
+      gl.uniform1f(time,motion.matches?0:elapsed);
+      gl.uniform1f(focus,motion.matches?0:cursor);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+      canvas.classList.add('ready');
+      canvas.parentElement.classList.add('on');
+    }
+    function refresh(){
+      cancelAnimationFrame(frame);
+      last=0;
+      if (visible && !document.hidden && !gl.isContextLost()) frame=requestAnimationFrame(draw);
+    }
+    function size(){
+      const w=hero.clientWidth,h=hero.clientHeight;
+      const ratio=Math.min(devicePixelRatio,2,Math.sqrt(2200000/(w*h)));
+      canvas.width=Math.round(w*ratio);
+      canvas.height=Math.round(h*ratio);
+      gl.viewport(0,0,canvas.width,canvas.height);
+      gl.uniform2f(loc('size'),canvas.width,canvas.height);
+      gl.uniform1f(loc('density'),ratio);
+      gl.uniform1f(loc('level'),1-parseFloat(getComputedStyle(hero).getPropertyValue('--line'))/100);
+      refresh();
+    }
+    hero.addEventListener('pointermove',e=>target=e.clientX/hero.clientWidth*2-1);
+    hero.addEventListener('pointerleave',()=>target=0);
+    canvas.addEventListener('webglcontextlost',()=>{canvas.classList.remove('ready');refresh()});
+    new ResizeObserver(size).observe(hero);
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(hero);
+    motion.addEventListener('change',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    size();
+  });
 })();

@@ -6,21 +6,20 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const root = new URL('.', document.currentScript.src).pathname;
 
-  // 1. Au survol d'un lien, le navigateur prépare la page suivante : au clic, elle est déjà prête,
-  //    images comprises, et la transition part sans attendre le réseau.
+  // 1. Au survol d'un lien, le navigateur télécharge la page suivante sans l'exécuter ;
+  //    dès l'appui, il la prépare entièrement. Au clic, elle est prête et la transition part aussitôt,
+  //    sans faire travailler la page courante pour des liens simplement frôlés.
   if (window.HTMLScriptElement?.supports?.('speculationrules')) {
+    const where = {and: [
+      {href_matches: root + '*'},
+      {not: {href_matches: '*.pdf'}},
+      {not: {selector_matches: '[download], [target="_blank"]'}}
+    ]};
     const rules = document.createElement('script');
     rules.type = 'speculationrules';
     rules.textContent = JSON.stringify({
-      prerender: [{
-        source: 'document',
-        where: {and: [
-          {href_matches: root + '*'},
-          {not: {href_matches: '*.pdf'}},
-          {not: {selector_matches: '[download], [target="_blank"]'}}
-        ]},
-        eagerness: 'moderate'
-      }]
+      prefetch: [{source: 'document', where, eagerness: 'moderate'}],
+      prerender: [{source: 'document', where, eagerness: 'conservative'}]
     });
     document.head.append(rules);
   }
@@ -30,6 +29,32 @@
     doc.classList.add('en-attente');
     document.addEventListener('prerenderingchange', () => doc.classList.remove('en-attente'), {once: true});
   }
+
+  // Les décors WebGL compilent leur shader en arrière-plan : sous Windows, une compilation bloquante
+  // gèle la page de 50 à 250 ms à l'arrivée. On lance tout, puis on attend la fin sans rien bloquer.
+  window.orbitesShader = (gl, vertex, fragment) => new Promise(done => {
+    const program = gl.createProgram();
+    const shaders = [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]].map(([type, source]) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+      return shader;
+    });
+    gl.linkProgram(program);
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    const finish = () => {
+      if (gl.getProgramParameter(program, gl.LINK_STATUS)) return done(program);
+      for (const shader of shaders) {
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(shader));
+      }
+      done(null);
+    };
+    // Sans l'extension, la vérification bloquante attend au moins que la page soit affichée.
+    const later = cb => requestAnimationFrame(() => setTimeout(cb, 0));
+    const poll = () => (gl.isContextLost() || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) ? finish() : later(poll);
+    later(parallel ? poll : finish);
+  });
 
   // 3. L'image voyage : de la carte au projet, d'un projet au suivant, et retour.
   if (!('onpagereveal' in window)) return;

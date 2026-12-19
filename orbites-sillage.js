@@ -239,9 +239,10 @@
       }
 
       if (sparks.length || flares.length || meteors.length) frame = raf(draw);
-      else ctx.clearRect(0, 0, innerWidth, innerHeight);
+      else { ctx.clearRect(0, 0, innerWidth, innerHeight); canvas.hidden = true; }
     };
-    sky = {wake: () => { if (!frame) { last = performance.now(); frame = raf(draw); } }};
+    // Vide, la toile est retirée de l'écran : rien à mélanger au reste de la page.
+    sky = {wake: () => { if (!frame) { canvas.hidden = false; last = performance.now(); frame = raf(draw); } }};
     return sky;
   };
 

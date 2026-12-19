@@ -87,12 +87,19 @@ function makePlume(right, diffuse=false){
  ctx.globalCompositeOperation='destination-in';
  ctx.fillStyle=fade;
  ctx.fillRect(0,0,canvas.width,canvas.height);
- return 'url('+canvas.toDataURL()+')';
+ return canvas;
 }
-const decorateSection=section=>{
+// Le haut de page reçoit son voile tout de suite ; les autres sont encodés hors du fil principal,
+// sous forme de lien court plutôt que d'une longue image en texte dans le CSS.
+const applyPlume=(section,name,canvas,now)=>{
+ if(!canvas.getContext) return section.style.setProperty(name,canvas);
+ if(now) return section.style.setProperty(name,'url('+canvas.toDataURL()+')');
+ canvas.toBlob(blob=>{if(blob) section.style.setProperty(name,'url('+URL.createObjectURL(blob)+')')});
+};
+const decorateSection=(section,now)=>{
  const dawn=section.classList.contains('dawn');
- section.style.setProperty('--plume',makePlume(dawn,dawn));
- if(section===contact) section.style.setProperty('--mist',makePlume(true,true));
+ applyPlume(section,'--plume',makePlume(dawn,dawn),now);
+ if(section===contact) applyPlume(section,'--mist',makePlume(true,true),now);
  // Quelques grains éclairés sur un seul calque, en périphérie du texte.
  const dust=document.createElement('span');
  dust.className='motes';
@@ -106,10 +113,11 @@ const decorateSection=section=>{
 };
 const sections=[...document.querySelectorAll('.hero,.projects,.journey,#savoir-faire,.contact')];
 const idle=window.requestIdleCallback||(cb=>setTimeout(cb,1));
-sections.forEach((section,i)=>{
- if(i===0) decorateSection(section);
- else idle(()=>decorateSection(section));
-});
+// Une section par moment libre, pour ne jamais gêner l'arrivée de la page.
+const queue=sections.slice(1);
+if(sections[0]) decorateSection(sections[0],true);
+const next=()=>{const section=queue.shift(); if(!section) return; decorateSection(section); idle(next,{timeout:2000})};
+if(queue.length) setTimeout(()=>idle(next,{timeout:2000}),700);
 const magnetic=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 document.querySelectorAll('.pill,.cv,.copy').forEach(button=>{
  button.addEventListener('pointermove',event=>{
