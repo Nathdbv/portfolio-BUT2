@@ -89,6 +89,7 @@ figure:has(img[src*="prix-cgj"]){max-width:480px;margin:auto}
 #code h3{font-size:clamp(24px,2vw,34px);margin:56px 0 14px}
 #code h2+h3{margin-top:8px}
 .code-pair{display:grid;gap:28px}
+.code-pair>*{min-width:0}
 #code figure,#recit section figure{margin:0 0 32px}
 .reading figcaption{font-size:.8em;color:#a9a6a2}
 .reading figcaption code,.reading li code,.reading p code{font-size:.85em;color:var(--paper)}

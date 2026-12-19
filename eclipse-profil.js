@@ -86,60 +86,54 @@
       gl_FragColor=vec4(c+grain*.06,1.);
     }
   `;
-  const program=gl.createProgram();
-  for (const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
-    const shader=gl.createShader(type);
-    gl.shaderSource(shader,source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(shader)); return; }
-    gl.attachShader(program,shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return;
-  gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const point=gl.getAttribLocation(program,'point');
-  gl.enableVertexAttribArray(point);
-  gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
-  const loc=name=>gl.getUniformLocation(program,name);
-  const time=loc('t'), head=loc('head'), unit=loc('unit');
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let visible=true, frame, last=0, elapsed=0, w=1, h=1, ratio=1;
-  function draw(now){
-    if (!motion.matches) frame=requestAnimationFrame(draw);
-    if (last && now-last<32) return;
-    const dt=Math.min(.09,(now-last)/1000);
-    last=now;
-    elapsed+=dt;
-    const narrow=w<h*1.1 || w<=760, small=Math.min(w*.5,innerHeight*.33);
-    gl.uniform2f(head,(narrow?.86:.84)*canvas.width,narrow?canvas.height-(78+small*.72)*ratio:canvas.height*.47);
-    gl.uniform1f(unit,narrow?small*ratio:Math.min(canvas.height*.58,canvas.width*.37));
-    gl.uniform1f(time,motion.matches?0:elapsed);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-    sky.classList.add('on');
-  }
-  function refresh(){
-    cancelAnimationFrame(frame);
-    last=0;
-    if (visible && !document.hidden && !gl.isContextLost()) frame=requestAnimationFrame(draw);
-  }
-  function resize(){
-    w=sky.clientWidth; h=sky.clientHeight;
-    ratio=Math.min(devicePixelRatio,1.75,Math.sqrt(900000/(w*h)));
-    canvas.width=Math.round(w*ratio);
-    canvas.height=Math.round(h*ratio);
-    gl.viewport(0,0,canvas.width,canvas.height);
-    gl.uniform2f(loc('size'),canvas.width,canvas.height);
-    gl.uniform1f(loc('density'),ratio);
-    refresh();
-  }
-  canvas.addEventListener('webglcontextlost',()=>refresh());
-  new ResizeObserver(resize).observe(sky);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(sky);
-  motion.addEventListener('change',refresh);
-  document.addEventListener('visibilitychange',refresh);
-  resize();
+  // Compilation en arrière-plan (voir orbites-envol.js) : la page ne gèle pas à l'arrivée.
+  window.orbitesShader(gl, vertex, fragment).then(program => {
+    if (!program) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const point=gl.getAttribLocation(program,'point');
+    gl.enableVertexAttribArray(point);
+    gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+    const loc=name=>gl.getUniformLocation(program,name);
+    const time=loc('t'), head=loc('head'), unit=loc('unit');
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let visible=true, frame, last=0, elapsed=0, w=1, h=1, ratio=1;
+    function draw(now){
+      if (!motion.matches) frame=requestAnimationFrame(draw);
+      if (last && now-last<32) return;
+      const dt=Math.min(.09,(now-last)/1000);
+      last=now;
+      elapsed+=dt;
+      const narrow=w<h*1.1 || w<=760, small=Math.min(w*.5,innerHeight*.33);
+      gl.uniform2f(head,(narrow?.86:.84)*canvas.width,narrow?canvas.height-(78+small*.72)*ratio:canvas.height*.47);
+      gl.uniform1f(unit,narrow?small*ratio:Math.min(canvas.height*.58,canvas.width*.37));
+      gl.uniform1f(time,motion.matches?0:elapsed);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+      sky.classList.add('on');
+    }
+    function refresh(){
+      cancelAnimationFrame(frame);
+      last=0;
+      if (visible && !document.hidden && !gl.isContextLost()) frame=requestAnimationFrame(draw);
+    }
+    function resize(){
+      w=sky.clientWidth; h=sky.clientHeight;
+      ratio=Math.min(devicePixelRatio,1.75,Math.sqrt(900000/(w*h)));
+      canvas.width=Math.round(w*ratio);
+      canvas.height=Math.round(h*ratio);
+      gl.viewport(0,0,canvas.width,canvas.height);
+      gl.uniform2f(loc('size'),canvas.width,canvas.height);
+      gl.uniform1f(loc('density'),ratio);
+      refresh();
+    }
+    canvas.addEventListener('webglcontextlost',()=>refresh());
+    new ResizeObserver(resize).observe(sky);
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(sky);
+    motion.addEventListener('change',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    resize();
+  });
 })();
 
 // Le parcours tourne autour du disque : chaque étape suit la courbe et s'allume à son passage.

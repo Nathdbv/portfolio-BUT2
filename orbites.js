@@ -86,83 +86,74 @@
       gl_FragColor = vec4(c+noise*.043,1.);
     }
   `;
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex],[gl.FRAGMENT_SHADER, fragment]]) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) {
-      console.warn(gl.getShaderInfoLog(shader));
-      return fallback();
+  // Compilation en arrière-plan (voir orbites-envol.js) : la page ne gèle pas à l'arrivée.
+  window.orbitesShader(gl, vertex, fragment).then(program => {
+    if (!program) return fallback();
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const pos = gl.getAttribLocation(program,'position');
+    gl.enableVertexAttribArray(pos);
+    gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+    const uniform = name => gl.getUniformLocation(program,name);
+    const center = uniform('center'), mouse = uniform('mouse'), time = uniform('t');
+    const radius = uniform('radius'), scale = uniform('scale');
+    let x=0, y=0, targetX=0, targetY=0, cx, cy, unit, ratio;
+    let frame=0, last=0, elapsed=0, visible=true;
+    function resize(){
+      const rect = canvas.getBoundingClientRect();
+      ratio = Math.min(devicePixelRatio, 1.75, Math.sqrt(1600000/(rect.width*rect.height)));
+      canvas.width = Math.round(rect.width*ratio);
+      canvas.height = Math.round(rect.height*ratio);
+      gl.viewport(0,0,canvas.width,canvas.height);
+      unit = orbit.clientWidth*.288;
+      const anchor = getComputedStyle(orbit);
+      cx = parseFloat(anchor.left) - canvas.offsetLeft;
+      cy = rect.height - parseFloat(anchor.top);
+      gl.uniform1f(radius,unit*ratio);
+      gl.uniform1f(scale,ratio);
+      refresh();
     }
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return fallback();
-  gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const pos = gl.getAttribLocation(program,'position');
-  gl.enableVertexAttribArray(pos);
-  gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-  const uniform = name => gl.getUniformLocation(program,name);
-  const center = uniform('center'), mouse = uniform('mouse'), time = uniform('t');
-  const radius = uniform('radius'), scale = uniform('scale');
-  let x=0, y=0, targetX=0, targetY=0, cx, cy, unit, ratio;
-  let frame=0, last=0, elapsed=0, visible=true;
-  function resize(){
-    const rect = canvas.getBoundingClientRect();
-    ratio = Math.min(devicePixelRatio, 1.75, Math.sqrt(1600000/(rect.width*rect.height)));
-    canvas.width = Math.round(rect.width*ratio);
-    canvas.height = Math.round(rect.height*ratio);
-    gl.viewport(0,0,canvas.width,canvas.height);
-    unit = orbit.clientWidth*.288;
-    const anchor = getComputedStyle(orbit);
-    cx = parseFloat(anchor.left) - canvas.offsetLeft;
-    cy = rect.height - parseFloat(anchor.top);
-    gl.uniform1f(radius,unit*ratio);
-    gl.uniform1f(scale,ratio);
-    refresh();
-  }
-  function draw(now){
-    frame=0;
-    const dt = Math.min(.06,(now-last)/1000);
-    last=now;
-    const still = reduced.matches;
-    if (!still) elapsed+=dt;
-    const t = still ? 0 : elapsed;
-    const ease = 1-Math.exp(-dt*4.2);
-    x = still ? 0 : x+(targetX-x)*ease;
-    y = still ? 0 : y+(targetY-y)*ease;
-    const dx = unit*(.056*Math.sin(t*.49)+x*.115);
-    const dy = unit*(.046*Math.sin(t*.67)+y*.115);
-    orbit.style.translate = dx+'px '+(-dy)+'px';
-    gl.uniform2f(center,(cx+dx)*ratio,(cy+dy)*ratio);
-    gl.uniform2f(mouse,x,y);
-    gl.uniform1f(time,t);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-    reveal();
-    if (!still) frame=requestAnimationFrame(draw);
-  }
-  function refresh(){
-    cancelAnimationFrame(frame);
-    if (visible && !document.hidden) {
-      frame=requestAnimationFrame(draw);
-    } else {
-      orbit.style.translate='';
+    function draw(now){
+      frame=0;
+      const dt = Math.min(.06,(now-last)/1000);
+      last=now;
+      const still = reduced.matches;
+      if (!still) elapsed+=dt;
+      const t = still ? 0 : elapsed;
+      const ease = 1-Math.exp(-dt*4.2);
+      x = still ? 0 : x+(targetX-x)*ease;
+      y = still ? 0 : y+(targetY-y)*ease;
+      const dx = unit*(.056*Math.sin(t*.49)+x*.115);
+      const dy = unit*(.046*Math.sin(t*.67)+y*.115);
+      orbit.style.translate = dx+'px '+(-dy)+'px';
+      gl.uniform2f(center,(cx+dx)*ratio,(cy+dy)*ratio);
+      gl.uniform2f(mouse,x,y);
+      gl.uniform1f(time,t);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+      reveal();
+      if (!still) frame=requestAnimationFrame(draw);
     }
-  }
-  hero.addEventListener('pointermove',event=>{
-    if (event.pointerType==='touch' || reduced.matches) return;
-    const rect = canvas.getBoundingClientRect();
-    targetX=Math.tanh((event.clientX-rect.left-cx)/(unit*1.65));
-    targetY=Math.tanh((rect.bottom-event.clientY-cy)/(unit*1.65));
+    function refresh(){
+      cancelAnimationFrame(frame);
+      if (visible && !document.hidden) {
+        frame=requestAnimationFrame(draw);
+      } else {
+        orbit.style.translate='';
+      }
+    }
+    hero.addEventListener('pointermove',event=>{
+      if (event.pointerType==='touch' || reduced.matches) return;
+      const rect = canvas.getBoundingClientRect();
+      targetX=Math.tanh((event.clientX-rect.left-cx)/(unit*1.65));
+      targetY=Math.tanh((rect.bottom-event.clientY-cy)/(unit*1.65));
+    });
+    hero.addEventListener('pointerleave',()=>{ targetX=targetY=0; });
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(canvas);
+    document.addEventListener('visibilitychange',refresh);
+    reduced.addEventListener('change',refresh);
+    canvas.addEventListener('webglcontextlost',()=>{visible=false;refresh();fallback()});
+    resize();
   });
-  hero.addEventListener('pointerleave',()=>{ targetX=targetY=0; });
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(canvas);
-  document.addEventListener('visibilitychange',refresh);
-  reduced.addEventListener('change',refresh);
-  canvas.addEventListener('webglcontextlost',()=>{visible=false;refresh();fallback()});
-  resize();
 })();

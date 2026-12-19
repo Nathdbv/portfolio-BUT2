@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GitHub Pages sert cette page à toutes les profondeurs : les liens partent donc de la racine du site. -->
+<base href="/portfolio-BUT2/">
+<script>
+ if(!location.pathname.startsWith('/portfolio-BUT2/')) document.querySelector('base').href='/';
+ if(/\/en(\/|$)/.test(location.pathname)) document.documentElement.lang='en';
+</script>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101116">
+<link rel="icon" type="image/svg+xml" href="Images/orbites/favicon.svg">
+<link rel="preload" href="Images/orbites/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
+<title>Page introuvable — Nathan Dabonneville</title>
+<link rel="stylesheet" href="orbites-base.css?v=large1">
+<link rel="stylesheet" href="orbites.css?v=droit2">
+<link rel="stylesheet" href="orbites-sillage.css?v=4">
+<link rel="expect" href="#fin-de-page" blocking="render">
+<script src="orbites-envol.js?v=2"></script>
+<style>
+ .perdu{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;place-items:center;padding:48px var(--edge);text-align:center;
+  background:radial-gradient(ellipse 60% 42% at 50% 118%,#ff8536 30%,#ba3419 46%,#123b41 62%,transparent),radial-gradient(ellipse 40% 30% at 85% 8%,#0b464c55,transparent),#101116}
+ .perdu:before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.12;z-index:-1;pointer-events:none}
+ .ciel{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.7;
+  background:
+   radial-gradient(circle at 12% 22%,#ffd9b0 0 1px,transparent 2px),radial-gradient(circle at 78% 14%,#a2e8eb 0 1px,transparent 2px),
+   radial-gradient(circle at 64% 38%,#ffc093 0 .8px,transparent 1.6px),radial-gradient(circle at 26% 64%,#ffc093 0 .8px,transparent 1.6px),
+   radial-gradient(circle at 88% 58%,#ffd9b0 0 1px,transparent 2px),radial-gradient(circle at 40% 12%,#a2e8eb 0 .8px,transparent 1.6px),
+   radial-gradient(circle at 6% 80%,#ffd9b0 0 .8px,transparent 1.6px),radial-gradient(circle at 94% 86%,#a2e8eb 0 .8px,transparent 1.6px)}
+ .contenu{max-width:760px;display:flex;flex-direction:column;align-items:center}
+ .code{display:flex;align-items:center;justify-content:center;gap:.06em;font-size:clamp(130px,24vw,330px);line-height:.8;font-weight:560;letter-spacing:-.02em;margin:26px 0 8px;color:var(--paper)}
+ .zero{position:relative;width:.62em;height:.62em;margin:0 .06em;border-radius:50%;
+  background:radial-gradient(circle at 50% 56%,#151119 56%,#20151c 72%,#78341a);
+  box-shadow:inset 0 2px 9px #ff8c4477,0 0 2px 1px #ffab4b,0 -3px 8px #ffb051,0 -.05em .08em #ff983f,0 -.1em .18em #fa4215,0 .03em .12em #ff8c3455}
+ .zero:before{content:"";position:absolute;inset:-34%;border:1px solid #fff7eb40;border-radius:50%;transform:rotateX(72deg) rotate(-18deg)}
+ .zero i{position:absolute;inset:-34%;transform:rotateX(72deg) rotate(-18deg)}
+ .zero i:before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ffe2c4;box-shadow:0 0 10px 2px #ff8248}
+ h1{font-size:clamp(34px,4.6vw,72px);line-height:1.05;margin:18px 0 18px;letter-spacing:-.019em;font-weight:520;text-wrap:balance}
+ .contenu>p{color:#ccc9c5;font-size:clamp(16px,1.25vw,21px);line-height:1.55;max-width:46ch}
+ .contenu .actions{justify-content:center;flex-wrap:wrap;margin-top:34px}
+ .indice{margin-top:38px;font-size:15px;color:#c0beba}
+ .indice a{color:var(--paper);border-bottom:1px solid #ff8248aa;padding-bottom:2px}
+ .indice a:hover{color:var(--hot)}
+ @media(prefers-reduced-motion:no-preference){
+  .zero i{animation:tour 9s linear infinite}
+  .zero{animation:flotte 7s ease-in-out infinite alternate}
+  .ciel{animation:scintille 5s ease-in-out infinite alternate}
+ }
+ @keyframes tour{to{transform:rotateX(72deg) rotate(342deg)}}
+ @keyframes flotte{from{translate:0 -.02em}to{translate:0 .03em}}
+ @keyframes scintille{from{opacity:.4}to{opacity:.85}}
+</style>
+</head>
+<body>
+<main>
+<section class="perdu hero">
+ <div class="ciel" aria-hidden="true"></div>
+ <div class="contenu">
+  <div class="edition micro" data-en="Error 404 &nbsp;/&nbsp; Off orbit">Erreur 404 &nbsp;/&nbsp; Hors orbite</div>
+  <div class="code" aria-hidden="true">4<span class="zero"><i></i></span>4</div>
+  <h1 data-en="This page has drifted out of orbit.">Cette page a quitté son orbite.</h1>
+  <p data-en="The link may be old, or the page has a new name. The rest of the site hasn’t moved.">Le lien est peut-être ancien, ou la page a changé de nom. Le reste du site, lui, n’a pas bougé.</p>
+  <div class="actions">
+   <a class="pill primary" href="index.html" data-href-en="en/index.html"><span data-en="Back to home">Retour à l’accueil</span> <svg viewBox="0 0 24 24" style="transform:rotate(-45deg)"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a>
+   <a class="pill" href="work.html" data-href-en="en/work.html"><span data-en="See the projects">Voir les projets</span></a>
+  </div>
+  <p class="indice"><span data-en="Looking for a real Case 404?">Vous cherchiez une vraie Case 404 ?</span> <a href="project-ctf-case-404.html" data-href-en="en/project-ctf-case-404.html" data-en="Solve the investigation&nbsp;→">Résoudre l’enquête&nbsp;→</a></p>
+ </div>
+</section>
+</main>
+<script>
+ if(document.documentElement.lang==='en'){
+  document.title='Page not found — Nathan Dabonneville';
+  document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=el.dataset.en);
+  document.querySelectorAll('[data-href-en]').forEach(el=>el.setAttribute('href',el.dataset.hrefEn));
+ }
+</script>
+<script src="orbites-sillage.js?v=5"></script>
+</body>
+</html>
