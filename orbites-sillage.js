@@ -389,4 +389,89 @@
     }
     sky.wake();
   }
+
+  /* ---------- 5. Le projet s'envole : la vignette devient l'image d'ouverture, et inversement ---------- */
+  // Transitions de page natives : sans prise en charge, la navigation reste un simple fondu.
+  if ('onpagereveal' in window && !calm.matches) {
+    const NAME = 'projet';
+    const path = url => new URL(url, location.href).pathname.replace(/\/index\.html$/, '/');
+    const isProject = p => /\/project-[\w-]+\.html$/.test(p);
+    const onScreen = el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+    };
+    const hero = () => document.querySelector('.opening .shot img');
+    const cardFor = target => {
+      for (const a of document.querySelectorAll('a[href]')) {
+        if (path(a.href) !== target) continue;
+        const img = a.querySelector('img') || a.closest('.feature')?.querySelector('.scenes .shown');
+        if (img && onScreen(img)) return img;
+      }
+      return null;
+    };
+    const tag = (el, transition) => {
+      if (!el || !onScreen(el)) return;
+      el.style.viewTransitionName = NAME;
+      transition.finished.finally(() => { el.style.viewTransitionName = ''; });
+    };
+    // Page de départ : on désigne l'image qui va voyager.
+    addEventListener('pageswap', e => {
+      if (!e.viewTransition || !e.activation?.entry) return;
+      const to = path(e.activation.entry.url), here = path(location.href);
+      // On retient où l'on était, pour que l'image sache où revenir au retour arrière.
+      try { sessionStorage.setItem('envol:' + here, String(Math.round(scrollY))); } catch {}
+      if (isProject(to) && !isProject(here)) tag(cardFor(to), e.viewTransition);
+      else if (isProject(here) && !isProject(to)) tag(hero(), e.viewTransition);
+    });
+    // Page d'arrivée : on désigne l'image qui la reçoit.
+    addEventListener('pagereveal', e => {
+      const from = window.navigation?.activation?.from?.url;
+      if (!e.viewTransition || !from) return;
+      const origin = path(from), here = path(location.href);
+      if (isProject(here) && !isProject(origin)) tag(hero(), e.viewTransition);
+      else if (isProject(origin) && !isProject(here)) {
+        // Au retour arrière, le navigateur n'a pas encore remis la page à sa place : on le fait tout de suite.
+        if (window.navigation.activation.navigationType === 'traverse') {
+          const saved = Number(sessionStorage.getItem('envol:' + here));
+          if (saved) scrollTo({top: saved, behavior: 'instant'});
+          // Ce qui est déjà à l'écran ne rejoue pas son entrée : l'image se pose pile à sa place.
+          for (const el of document.querySelectorAll('.will-reveal')) {
+            const r = el.getBoundingClientRect();
+            if (r.top < innerHeight && r.bottom > 0) el.classList.remove('will-reveal');
+          }
+        }
+        tag(cardFor(origin), e.viewTransition);
+      }
+    });
+  }
+
+  /* ---------- 6. Une lampe dans le noir sur les cartes de projets ---------- */
+  if (fine.matches && !calm.matches) {
+    for (const el of document.querySelectorAll('.ledger a, .pair .poster')) {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+      }, {passive: true});
+    }
+  }
+
+  /* ---------- 7. L'heure qu'il est à Montpellier ---------- */
+  const where = document.querySelector('.hero .location');
+  if (where && window.Intl) {
+    const clock = document.createElement('time');
+    clock.className = 'heure';
+    where.append(clock);
+    const format = new Intl.DateTimeFormat('fr-FR', {timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+    const update = () => {
+      const now = new Date();
+      const part = type => format.formatToParts(now).find(p => p.type === type)?.value || '00';
+      const h = part('hour'), m = part('minute');
+      clock.dateTime = h + ':' + m;
+      clock.title = EN ? 'Local time in Montpellier' : 'Heure locale à Montpellier';
+      clock.innerHTML = h + '<span class="sep">:</span>' + m;
+      setTimeout(update, 60000 - now.getSeconds() * 1000 - now.getMilliseconds() + 30);
+    };
+    update();
+  }
 })();

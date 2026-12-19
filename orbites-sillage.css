@@ -58,3 +58,30 @@ h1.allume{-webkit-tap-highlight-color:transparent}
  .orbite-haut,.sillage-toast{transition:opacity .01s,visibility 0s!important}
 }
 @media print{.sillage,.orbite-haut,.sillage-toast{display:none}}
+
+/* Le projet s'envole : l'image voyage d'une page à l'autre sans se déformer. */
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-group(projet){animation-duration:.62s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+ ::view-transition-old(projet),::view-transition-new(projet){block-size:100%;object-fit:cover;animation-duration:.62s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+ ::view-transition-old(projet):only-child{animation:depart .3s ease-out both}
+ ::view-transition-new(projet):only-child{animation:arrive .3s ease-out both}
+}
+
+/* Une lampe dans le noir : la couleur du projet suit la souris, un reflet glisse sur l'image. */
+.ledger a{position:relative;isolation:isolate}
+.ledger a:before,.ledger a:after,.pair .poster:before{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .45s,transform .55s cubic-bezier(.22,1,.36,1)}
+.ledger a:before{inset:-26px;z-index:-1;border-radius:26px;
+ background:radial-gradient(460px circle at calc(var(--mx,50%) + 26px) calc(var(--my,50%) + 26px),color-mix(in srgb,var(--glow,#ff8248) 15%,transparent),transparent 68%)}
+.ledger a:after{left:0;right:0;top:0;aspect-ratio:16/9;border-radius:12px;mix-blend-mode:soft-light;
+ background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),#fff9,transparent 70%)}
+.pair .poster:before{inset:0;z-index:-1;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),#ff824833,transparent 62%)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .ledger a:hover:before,.ledger a:hover:after,.pair a:hover .poster:before{opacity:1}
+ .ledger a:hover:after{transform:translateY(-3px)}
+}
+
+/* L'heure qu'il est à Montpellier, les deux-points battent comme une horloge. */
+.location .heure{display:inline-flex;align-items:center;font-variant-numeric:tabular-nums;color:#ffd7b7}
+.location .heure:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--hot,#ff8248);box-shadow:0 0 6px #ff8248;margin-right:12px}
+@media(prefers-reduced-motion:no-preference){.heure .sep{animation:bat 2s steps(1) infinite}}
+@keyframes bat{50%{opacity:.2}}
