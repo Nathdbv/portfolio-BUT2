@@ -170,7 +170,32 @@
     const shown = () => document.prerendering
       ? new Promise(ok => document.addEventListener('prerenderingchange', ok, {once: true}))
       : Promise.resolve();
-    Promise.all([document.fonts.ready, shown()]).then(() => { box = null; setTimeout(arrive, 620); });
+    // Préchauffage : la première fois qu'une lettre de cette taille prend une graisse, la carte graphique
+    // doit dessiner sa forme ; pendant l'onde d'arrivée, toutes arrivaient d'un coup et l'écran se figeait
+    // un instant. On les fait dessiner à l'avance, une graisse toutes les deux images, en texte
+    // presque transparent posé à l'écran (hors écran, rien ne serait dessiné). L'onde part ensuite.
+    const prewarm = () => new Promise(done => {
+      const cs = getComputedStyle(title);
+      const veil = document.createElement('div');
+      veil.setAttribute('aria-hidden', 'true');
+      veil.style.cssText = 'position:fixed;left:0;top:0;width:100vw;pointer-events:none;z-index:2147482000;' +
+        'line-height:1;white-space:pre-wrap;word-break:break-all;color:rgb(0 0 0 / .01);contain:layout style';
+      for (const prop of ['fontFamily', 'fontSize', 'fontStyle', 'fontStretch', 'letterSpacing',
+        'textTransform', 'fontFeatureSettings', 'fontVariationSettings', 'fontKerning']) veil.style[prop] = cs[prop];
+      veil.textContent = [...new Set(letters.map(l => l.el.textContent))].join('');
+      document.body.append(veil);
+      let k = 1;
+      const step = () => {
+        if (k > levels) { veil.remove(); return done(); }
+        veil.style.fontWeight = base + k++ * STEP;
+        raf(() => raf(step));
+      };
+      step();
+    });
+    Promise.all([document.fonts.ready, shown()]).then(() => {
+      const t = performance.now();
+      prewarm().then(() => { box = null; setTimeout(arrive, Math.max(0, 620 - (performance.now() - t))); });
+    });
 
     // Sur écran tactile comme à la souris, toucher le titre relance une onde.
     title.addEventListener('pointerdown', e => ripple(e.clientX + scrollX, e.clientY + scrollY, 1));
