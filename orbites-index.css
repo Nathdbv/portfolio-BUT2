@@ -13,7 +13,7 @@
 .scroll svg{transform:rotate(90deg)}
 
 /* Barre d’outils */
-.ledger-section{position:relative;isolation:isolate;padding:clamp(40px,6vw,110px) var(--edge) clamp(80px,9vw,160px);background:var(--ink)}
+.ledger-section{position:relative;overflow-x:clip;isolation:isolate;padding:clamp(40px,6vw,110px) var(--edge) clamp(80px,9vw,160px);background:var(--ink)}
 .ledger-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:clamp(24px,3vw,48px)}
 .filter-bar{display:flex;flex-wrap:wrap;gap:10px}
 .filter-bar button{padding:9px 20px;border:1px solid #fff4;border-radius:30px;font-size:16px;min-height:44px}

@@ -170,10 +170,8 @@
     const shown = () => document.prerendering
       ? new Promise(ok => document.addEventListener('prerenderingchange', ok, {once: true}))
       : Promise.resolve();
-    // Préchauffage : la première fois qu'une lettre de cette taille prend une graisse, la carte graphique
-    // doit dessiner sa forme ; pendant l'onde d'arrivée, toutes arrivaient d'un coup et l'écran se figeait
-    // un instant. On les fait dessiner à l'avance, une graisse toutes les deux images, en texte
-    // presque transparent posé à l'écran (hors écran, rien ne serait dessiné). L'onde part ensuite.
+    // Préchauffage : chaque graisse du titre est dessinée une première fois avant l'onde d'arrivée,
+    // une toutes les deux images, en texte presque transparent posé à l'écran (hors écran, rien ne serait dessiné).
     const prewarm = () => new Promise(done => {
       const cs = getComputedStyle(title);
       const veil = document.createElement('div');

@@ -1,6 +1,5 @@
 // Envol : les transitions entre les pages.
 // Chargé dans <head>, avant tout affichage, pour que chaque changement de page soit animé à coup sûr.
-// Sans prise en charge (Firefox, Safari anciens), la navigation reste normale.
 (() => {
   const doc = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,94 +56,158 @@
   });
 
   // 3. L'image voyage : de la carte au projet, d'un projet au suivant, et retour.
-  if (!('onpagereveal' in window)) return;
-  const NAME = 'projet';
+  //    On n'utilise pas les transitions de page du navigateur : elles figeaient toute la page
+  //    (décor, titre, traînée) un instant après l'arrivée. La page de départ note où se trouvait l'image,
+  //    la page d'arrivée la fait glisser de là jusqu'à sa place. Le reste s'affiche normalement.
+  const KEY = 'envol';
+  const DURATION = 620, EASE = 'cubic-bezier(.22,1,.36,1)';
   const path = url => new URL(url, location.href).pathname.replace(/\/index\.html$/, '/');
+  const here = path(location.href);
   const isProject = p => /\/project-[\w-]+\.html$/.test(p);
-  const onScreen = el => {
+  // Même page dans l'autre langue (racine ou en/).
+  const twin = (a, b) => a !== b && a.replace(/\/en\//, '/') === b.replace(/\/en\//, '/');
+  const write = (key, value) => { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const read = key => { try { return JSON.parse(sessionStorage.getItem(key)); } catch { return null; } };
+
+  // Partie visible d'une image : les affiches de l'accueil dépassent de leur cadre.
+  const frame = el => {
     const r = el.getBoundingClientRect();
-    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+    const box = el.closest('.feature,.poster')?.getBoundingClientRect() || r;
+    const left = Math.max(r.left, box.left), top = Math.max(r.top, box.top);
+    return {left, top, width: Math.min(r.right, box.right) - left, height: Math.min(r.bottom, box.bottom) - top};
   };
+  const onScreen = r => r.width > 0 && r.height > 0 && r.top + r.height > 0 && r.top < innerHeight;
   const hero = () => document.querySelector('.opening .shot img');
   const cardFor = target => {
     for (const a of document.querySelectorAll('a[href]')) {
       if (path(a.href) !== target) continue;
       const img = a.querySelector('img') || a.closest('.feature')?.querySelector('.scenes .shown');
-      if (img && onScreen(img)) return img;
+      if (img && onScreen(frame(img))) return img;
     }
     return null;
   };
-  const tag = (el, transition, name = NAME) => {
-    if (!el || !onScreen(el)) return false;
-    el.style.viewTransitionName = name;
-    transition.finished.finally(() => { el.style.viewTransitionName = ''; });
-    return true;
-  };
-  // Le titre voyage aussi : du lien « Projet suivant » au titre de la page, ou d'une langue à l'autre.
-  const title = () => document.querySelector('main h1');
-  const tagTitle = transition => {
-    const h = title();
-    if (!h) return;
-    // Un titre aligné à gauche est réduit à son texte, pour que l'image capturée ne soit pas étirée.
-    if (!/center|end|right/.test(getComputedStyle(h).textAlign)) {
-      h.style.width = 'fit-content';
-      transition.finished.finally(() => { h.style.width = ''; });
-    }
-    tag(h, transition, 'titre');
-  };
-  const nextLabel = target => {
-    const a = document.querySelector('a.next');
-    if (!a || path(a.href) !== target) return null;
-    let label = a.querySelector('.next-nom');
-    if (!label) {
-      const text = [...a.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-      if (!text) return null;
-      label = document.createElement('span');
-      label.className = 'next-nom';
-      text.replaceWith(label);
-      label.append(text);
-    }
-    return label;
-  };
-  // Même page dans l'autre langue (racine ou en/).
-  const twin = (a, b) => a.replace(/\/en\//, '/') === b.replace(/\/en\//, '/');
-  const pairTitles = (other, transition) => {
-    if (!tag(nextLabel(other), transition, 'titre')) tagTitle(transition);
-  };
-  const store = (key, value) => { try { sessionStorage.setItem(key, value); } catch {} };
 
-  // Page de départ : on désigne l'image qui part, et on retient où l'on était.
-  addEventListener('pageswap', e => {
-    if (!e.viewTransition || !e.activation?.entry) return;
-    if (calm.matches) { e.viewTransition.skipTransition(); return; }
-    const to = path(e.activation.entry.url), here = path(location.href);
-    store('envol:' + here, String(Math.round(scrollY)));
-    if (isProject(to)) tag(isProject(here) ? hero() : cardFor(to), e.viewTransition);
-    else if (isProject(here)) tag(hero(), e.viewTransition);
-    if ((isProject(here) && isProject(to)) || twin(here, to)) pairTitles(to, e.viewTransition);
+  // Départ : l'image qui part, et le nom du projet suivant s'il devient le titre de la page.
+  const depart = (to, link) => {
+    const note = {from: here, to, at: Date.now()};
+    const img = isProject(here) ? hero() : isProject(to || '') ? cardFor(to) : null;
+    const rect = img && frame(img);
+    if (rect && onScreen(rect)) note.image = {rect, src: img.currentSrc || img.src, fit: getComputedStyle(img).objectFit};
+    if (link?.matches('a.next')) {
+      const text = [...link.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      if (text) {
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const {left, top} = range.getBoundingClientRect();
+        note.title = {left, top, size: parseFloat(getComputedStyle(link).fontSize)};
+      }
+    }
+    write(KEY, note);
+    return note;
+  };
+  let clicked = 0;
+  addEventListener('click', e => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download') || a.origin !== location.origin || path(a.href) === here) return;
+    depart(path(a.href), a);
+    clicked = Date.now();
+  });
+  addEventListener('pagehide', () => {
+    write(KEY + ':' + here, Math.round(scrollY));
+    // Bouton retour du navigateur : la destination est inconnue, l'image de la page suffit.
+    if (Date.now() - clicked > 5000) depart(null);
   });
 
-  // Page d'arrivée : on désigne l'image qui la reçoit.
-  addEventListener('pagereveal', e => {
-    if (!e.viewTransition) return;
-    e.viewTransition.ready.catch(() => {}); // une transition interrompue n'est pas une erreur
-    if (calm.matches) { e.viewTransition.skipTransition(); return; }
-    const activation = window.navigation?.activation;
-    const from = activation?.from?.url;
-    if (!from) return;
-    const origin = path(from), here = path(location.href);
-    if (activation.navigationType === 'traverse') {
+  const finishEntrance = (el = document) => el.getAnimations().forEach(a => {
+    if (/^hero-/.test(a.animationName || '')) a.finish();
+  });
+
+  // L'image vole dans un calque à part, au-dessus de la page ; la vraie réapparaît à l'atterrissage.
+  const fly = (from, el) => {
+    const to = frame(el);
+    if (!onScreen(to)) return;
+    const layer = document.createElement('div');
+    layer.className = 'envol';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = `left:${to.left}px;top:${to.top}px;width:${to.width}px;height:${to.height}px;border-radius:${getComputedStyle(el).borderRadius}`;
+    // Une seule échelle, pour ne jamais déformer l'image ; le cadre rogne ce qui dépasse au départ.
+    const {rect} = from, scale = Math.max(rect.width / to.width, rect.height / to.height);
+    const add = (src, fit, width, height) => {
+      const img = new Image();
+      img.src = src;
+      img.alt = '';
+      img.style.cssText = `object-fit:${fit};width:${width}px;height:${height}px;left:${(to.width - width) / 2}px;top:${(to.height - height) / 2}px`;
+      layer.append(img);
+      return img;
+    };
+    // Dessous, l'image de départ telle qu'on vient de la quitter ; dessus, celle d'arrivée en fondu.
+    add(from.src, from.fit, rect.width / scale, rect.height / scale);
+    const arriving = add(el.currentSrc || el.src, 'cover', to.width, to.height);
+    document.body.append(layer);
+    el.style.visibility = 'hidden';
+    const dx = rect.left + rect.width / 2 - to.left - to.width / 2, dy = rect.top + rect.height / 2 - to.top - to.height / 2;
+    const cropX = Math.max(0, (1 - rect.width / (to.width * scale)) * 50), cropY = Math.max(0, (1 - rect.height / (to.height * scale)) * 50);
+    const start = {transform: `translate(${dx}px,${dy}px) scale(${scale})`}, end = {transform: 'none'};
+    if (cropX > .5 || cropY > .5) {
+      start.clipPath = `inset(${cropY}% ${cropX}%)`;
+      end.clipPath = 'inset(0% 0%)';
+    }
+    const flight = layer.animate([start, end], {duration: DURATION, easing: EASE, fill: 'both'});
+    arriving.animate([{opacity: 0}, {opacity: 1}], {duration: DURATION * .4, easing: 'ease-out', fill: 'both'});
+    let landed = false;
+    const land = () => {
+      if (landed) return;
+      landed = true;
+      el.style.visibility = '';
+      layer.remove();
+      removeEventListener('scroll', land);
+    };
+    flight.finished.then(land, land);
+    // Le calque ne suit pas le défilement : si l'on défile, l'image se pose tout de suite.
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!landed) addEventListener('scroll', land, {passive: true}); }));
+  };
+
+  const arrive = restored => {
+    const note = read(KEY);
+    try { sessionStorage.removeItem(KEY); } catch {}
+    if (calm.matches) return;
+    const type = window.navigation?.activation?.navigationType
+      || (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? 'traverse' : '');
+    if (type === 'traverse' && !restored) {
       // Au retour arrière, le navigateur n'a pas encore remis la page à sa place : on le fait tout de suite,
       // et ce qui est déjà à l'écran ne rejoue pas son entrée.
-      const saved = Number(sessionStorage.getItem('envol:' + here));
+      const saved = read(KEY + ':' + here);
       if (saved) scrollTo({top: saved, behavior: 'instant'});
       for (const el of document.querySelectorAll('.will-reveal, .monte')) {
         const r = el.getBoundingClientRect();
         if (r.top < innerHeight && r.bottom > 0) el.classList.remove('will-reveal', 'monte');
       }
     }
-    if (isProject(here)) tag(hero(), e.viewTransition);
-    else if (isProject(origin)) tag(cardFor(origin), e.viewTransition);
-    if ((isProject(here) && isProject(origin)) || twin(here, origin)) pairTitles(origin, e.viewTransition);
-  });
+    if (!note || Date.now() - note.at > 10000 || (note.to && note.to !== here) || note.from === here) return;
+    // Changement de langue : la page reste en place, seul le texte change.
+    if (twin(here, note.from)) return finishEntrance();
+    const target = isProject(here) ? hero() : isProject(note.from) ? cardFor(note.from) : null;
+    if (note.image && target) {
+      const shot = target.closest('.shot');
+      if (shot) finishEntrance(shot);
+      fly(note.image, target);
+    }
+    const h = note.title && document.querySelector('main h1');
+    if (h) {
+      finishEntrance(h);
+      const r = h.getBoundingClientRect();
+      h.animate([
+        {transformOrigin: '0 0', transform: `translate(${note.title.left - r.left}px,${note.title.top - r.top}px) scale(${note.title.size / parseFloat(getComputedStyle(h).fontSize)})`},
+        {transformOrigin: '0 0', transform: 'none'}
+      ], {duration: DURATION - 60, easing: EASE});
+    }
+  };
+  // Juste avant la première image affichée, y compris pour une page préparée à l'avance ou restaurée.
+  let restored = false;
+  if ('onpagereveal' in window) addEventListener('pagereveal', () => { arrive(restored); restored = true; });
+  else {
+    addEventListener('DOMContentLoaded', () => arrive(false));
+    addEventListener('pageshow', e => { if (e.persisted) arrive(true); });
+  }
 })();
