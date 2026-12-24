@@ -65,9 +65,7 @@ footer a:last-child{margin-left:auto}
 @keyframes menu-drop{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(max-width:400px){.location{font-size:0}.location:after{content:"Montpellier";font-size:10px}.actions{gap:14px}.cv{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}:root{scroll-behavior:auto}}
-/* Chargement : le décor n'apparaît qu'une fois sa première image rendue, et les pages s'enchaînent en fondu. */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+/* Chargement : le décor n'apparaît qu'une fois sa première image rendue. */
 .hero .art,.profile .sky,.sunrise,.comet{transition:opacity .9s ease-out}
 .hero .art:not(.on),.profile .sky:not(.on),.sunrise:not(.on),.comet:not(.on){opacity:0}
 @media(scripting:none){.hero .art:not(.on),.profile .sky:not(.on),.sunrise:not(.on),.comet:not(.on){opacity:1}}

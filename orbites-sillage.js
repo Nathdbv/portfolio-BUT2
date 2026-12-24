@@ -112,14 +112,20 @@
       frame = raf(tick);
     };
 
+    const smooth = (a, b, x) => {
+      const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    };
+
     function tick(now) {
       frame = 0;
       const dt = Math.min(.05, (now - last) / 1000);
       last = now;
       const reach = size * 1.25;
-      ripples = ripples.filter(r => (now - r.t) / 1000 * r.speed < r.max);
+      ripples = ripples.filter(r => (now - r.t) / 1000 * r.speed < r.end + size * 1.4);
       let busy = ripples.length > 0;
-      const ease = 1 - Math.exp(-dt * 13);
+      // Une lettre s'allume vite et s'éteint encore plus vite : la lumière ne traîne pas derrière l'onde.
+      const rise = 1 - Math.exp(-dt * 16), fall = 1 - Math.exp(-dt * 26);
       for (const l of letters) {
         let v = 0;
         if (pointer) {
@@ -129,10 +135,12 @@
         for (const r of ripples) {
           const front = (now - r.t) / 1000 * r.speed;
           const d = Math.hypot(l.x - r.x, l.y - r.y);
-          const fade = Math.min(1, (1 - front / r.max) * 4);
+          // L'onde s'éteint en quittant la dernière lettre, sans s'arrêter dessus :
+          // sinon le point le plus lumineux restait figé en fin de titre et semblait bloquer.
+          const fade = 1 - smooth(r.end - size * .6, r.end + size * .3, front);
           v = Math.max(v, r.gain * fade * Math.exp(-(((d - front) / (size * .9)) ** 2)));
         }
-        l.v += (v - l.v) * ease;
+        l.v += (v - l.v) * (v > l.v ? rise : fall);
         if (Math.abs(v - l.v) > .01) busy = true;
         const level = Math.round(l.v * levels);
         if (level !== l.level) {
@@ -146,7 +154,9 @@
     const ripple = (x, y, gain = 1) => {
       if (!box) measure();
       const span = Math.max(box.width, box.height, 240) + size;
-      ripples.push({x, y, t: performance.now(), gain, speed: span / 1.1, max: span * 1.2});
+      // Jusqu'où l'onde a des lettres à allumer : au-delà, elle n'a plus qu'à disparaître.
+      const end = Math.max(...letters.map(l => Math.hypot(l.x - x, l.y - y)));
+      ripples.push({x, y, t: performance.now(), gain, speed: span / 1.1, end});
       wake();
     };
 
@@ -160,7 +170,30 @@
     const shown = () => document.prerendering
       ? new Promise(ok => document.addEventListener('prerenderingchange', ok, {once: true}))
       : Promise.resolve();
-    Promise.all([document.fonts.ready, shown()]).then(() => { box = null; setTimeout(arrive, 620); });
+    // Préchauffage : chaque graisse du titre est dessinée une première fois avant l'onde d'arrivée,
+    // une toutes les deux images, en texte presque transparent posé à l'écran (hors écran, rien ne serait dessiné).
+    const prewarm = () => new Promise(done => {
+      const cs = getComputedStyle(title);
+      const veil = document.createElement('div');
+      veil.setAttribute('aria-hidden', 'true');
+      veil.style.cssText = 'position:fixed;left:0;top:0;width:100vw;pointer-events:none;z-index:2147482000;' +
+        'line-height:1;white-space:pre-wrap;word-break:break-all;color:rgb(0 0 0 / .01);contain:layout style';
+      for (const prop of ['fontFamily', 'fontSize', 'fontStyle', 'fontStretch', 'letterSpacing',
+        'textTransform', 'fontFeatureSettings', 'fontVariationSettings', 'fontKerning']) veil.style[prop] = cs[prop];
+      veil.textContent = [...new Set(letters.map(l => l.el.textContent))].join('');
+      document.body.append(veil);
+      let k = 1;
+      const step = () => {
+        if (k > levels) { veil.remove(); return done(); }
+        veil.style.fontWeight = base + k++ * STEP;
+        raf(() => raf(step));
+      };
+      step();
+    });
+    Promise.all([document.fonts.ready, shown()]).then(() => {
+      const t = performance.now();
+      prewarm().then(() => { box = null; setTimeout(arrive, Math.max(0, 620 - (performance.now() - t))); });
+    });
 
     // Sur écran tactile comme à la souris, toucher le titre relance une onde.
     title.addEventListener('pointerdown', e => ripple(e.clientX + scrollX, e.clientY + scrollY, 1));

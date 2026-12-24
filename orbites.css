@@ -70,7 +70,7 @@ b{color:var(--hot)}
 .poster .index{position:absolute;left:6%;top:9%;z-index:1}
 .phone,.screen{overflow:hidden;outline:1px solid #ffffff2e;box-shadow:0 14px 36px #0006;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .phone{height:88%;aspect-ratio:800/1716;border-radius:14px}
-.phone img,.screen img{width:100%;display:block}
+.phone img,.screen img{width:100%;height:auto;display:block}
 .screen{width:86%;border-radius:8px}
 .pair a:hover :is(.phone,.screen){transform:translateY(-4px)}
 .pair .row{margin:26px 0 13px}
@@ -264,13 +264,6 @@ nav a:after,.social a:after{background:linear-gradient(90deg,#ff7234,#ffce98);bo
 .projects,.journey,#savoir-faire{overflow:clip}
 .motes{position:absolute;inset:5% 0;z-index:-1;pointer-events:none;opacity:.38}
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- ::view-transition-group(root){animation-duration:.4s}
- ::view-transition-image-pair(root){
-  background:radial-gradient(ellipse at 68% 58%,#b7451e,#371b1b 34%,#101116 72%)
- }
- ::view-transition-old(root){animation:depart .4s ease-in-out both;mix-blend-mode:normal}
- ::view-transition-new(root){animation:arrive .4s ease-in-out both;mix-blend-mode:normal}
  .motes{animation:float-dust 14s ease-in-out infinite alternate}
  .hero:after,.contact:before,.projects:before,.journey:before,#savoir-faire:before{
   animation:undulate 21s ease-in-out infinite alternate
@@ -294,8 +287,6 @@ nav a:after,.social a:after{background:linear-gradient(90deg,#ff7234,#ffce98);bo
  .actions .pill{--dy:9px}
  .cv,.scroll,.explore{--dx:0px;--dy:9px}
 }
-@keyframes depart{to{opacity:0}}
-@keyframes arrive{from{opacity:0}}
 @keyframes float-dust{to{translate:0 -16px;opacity:.66}}
 @keyframes undulate{
  0%{transform:scale(1.05,1.02) skewX(-1deg)}

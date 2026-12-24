@@ -15,7 +15,7 @@
       const hide = category !== 'all' && !project.dataset.category.split(' ').includes(category);
       project.hidden = hide;
       if (!hide) {
-        // Sans transition de vue, les cartes gardent leur petite entrée en fondu.
+        // Sans animation de déplacement, les cartes gardent leur petite entrée en fondu.
         project.classList.remove('filtering');
         if (!animated) {
           void project.offsetWidth;
@@ -29,24 +29,29 @@
     count.textContent = String(shown).padStart(2, '0') + ' ' + label + (shown === 1 ? '' : 's');
   }
 
-  // Avec les transitions de vue, chaque carte glisse vers sa nouvelle place au lieu de sauter.
-  function run(category) {
-    if (!document.startViewTransition || calm.matches) return filterProjects(category, false);
-    const root = document.documentElement;
-    projects.forEach((project, i) => {
-      project.style.viewTransitionName = 'carte-' + i;
-      project.style.viewTransitionClass = 'carte';
+  // Les cartes écartées s'effacent, puis les autres glissent vers leur nouvelle place au lieu de sauter.
+  const ease = 'cubic-bezier(.22,1,.36,1)';
+  let turn = 0, running = [];
+  async function run(category) {
+    if (calm.matches || !projects[0]?.animate) return filterProjects(category, false);
+    const mine = ++turn;
+    const visible = projects.filter(p => !p.hidden);
+    const before = new Map(visible.map(p => [p, p.getBoundingClientRect()]));
+    running.forEach(a => a.cancel());
+    const leaving = visible.filter(p => category !== 'all' && !p.dataset.category.split(' ').includes(category));
+    running = leaving.map(p => p.animate({opacity: 0}, {duration: 150, easing: 'ease-out', fill: 'forwards'}));
+    for (const button of filters) button.setAttribute('aria-pressed', button.dataset.filter === category);
+    if (running.length) await Promise.allSettled(running.map(a => a.finished));
+    if (mine !== turn) return; // un autre filtre a été choisi entre-temps
+    running.forEach(a => a.cancel());
+    filterProjects(category, true);
+    running = projects.filter(p => !p.hidden).map(p => {
+      const old = before.get(p);
+      if (!old) return p.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 500, easing: ease});
+      const now = p.getBoundingClientRect();
+      return p.animate([{transform: `translate(${old.left - now.left}px,${old.top - now.top}px)`}, {transform: 'none'}], {duration: 550, easing: ease});
     });
-    root.classList.add('vt-filtre');
-    const transition = document.startViewTransition(() => filterProjects(category, true));
-    transition.ready.catch(() => {}); // interrompue (fenêtre redimensionnée…) : le filtre est quand même appliqué
-    transition.finished.finally(() => {
-      root.classList.remove('vt-filtre');
-      projects.forEach(project => {
-        project.style.viewTransitionName = '';
-        project.style.viewTransitionClass = '';
-      });
-    });
+    running.forEach(a => a.finished.catch(() => {}));
   }
 
   for (const button of filters) {
