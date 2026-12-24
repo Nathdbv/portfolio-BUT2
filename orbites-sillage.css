@@ -100,3 +100,9 @@ h1.allume{-webkit-tap-highlight-color:transparent}
  :is(.pill,.cv,.copy,.lang-btn,.menu,.gallery button,.filter-bar button,.go):active{scale:.96;transition-duration:.08s}
  .orbite-haut.visible:active{scale:.92;transition-duration:.08s}
 }
+
+/* Petits liens : la zone à toucher dépasse largement le texte, sans rien changer à l'œil. */
+@media(max-width:850px),(pointer:coarse){
+ footer a,.folio a,.scroll,a.edition{position:relative}
+ footer a:before,.folio a:before,.scroll:before,.social a:before,a.edition:after{content:"";position:absolute;inset:-13px -8px}
+}

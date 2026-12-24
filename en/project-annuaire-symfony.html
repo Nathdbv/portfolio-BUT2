@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#101116">
 <link rel="icon" type="image/svg+xml" href="../Images/orbites/favicon.svg">
 <title>Symfony Directory — Nathan Dabonneville</title>
-<link rel="stylesheet" href="../orbites-base.css?v=large2">
-<link rel="stylesheet" href="../orbites.css?v=droit3">
-<link rel="stylesheet" href="../orbites-sillage.css?v=5">
+<link rel="stylesheet" href="../orbites-base.css?v=large3">
+<link rel="stylesheet" href="../orbites.css?v=droit4">
+<link rel="stylesheet" href="../orbites-sillage.css?v=6">
 <link rel="expect" href="#fin-de-page" blocking="render">
 <script src="../orbites-envol.js?v=3"></script>
-<link rel="stylesheet" href="../orbites-projets.css?v=7">
+<link rel="stylesheet" href="../orbites-projets.css?v=8">
 <meta name="description" content="A profile directory in Symfony 7.4, built in third year: sign-up, profiles, security, live checks. Course R5.A.05.">
 <link rel="alternate" hreflang="fr" href="../project-annuaire-symfony.html">
 <link rel="alternate" hreflang="en" href="project-annuaire-symfony.html">
@@ -107,7 +107,7 @@
     <span class="t-kw">return</span> <span class="t-kw">new</span> <span class="t-type">JsonResponse</span>([<span class="t-str">&#x27;disponible&#x27;</span> =&gt; <span class="t-var">$login</span> !== <span class="t-str">&#x27;&#x27;</span> &amp;&amp; <span class="t-var">$utilisateur</span> === null]);
 }</code></pre><figcaption>The route it calls, in <code>UtilisateurController.php</code></figcaption></figure>
 </div>
-<figure><img loading="lazy" src="../Images/annuaire/inscription-verification.webp" alt="Sign-up form: under the Login field filled with admin, the message Login already taken"><figcaption>The result in the live app: the username is flagged as taken before the form is even submitted.</figcaption></figure>
+<figure><img loading="lazy" src="../Images/annuaire/inscription-verification.webp" width="580" height="440" alt="Sign-up form: under the Login field filled with admin, the message Login already taken"><figcaption>The result in the live app: the username is flagged as taken before the form is even submitted.</figcaption></figure>
 
 <h3>A unique profile code</h3>
 <p>A profile’s address relies on a random code rather than the database ID, which could be guessed. The service draws a new code as long as an identical one already exists, ignoring case.</p>
