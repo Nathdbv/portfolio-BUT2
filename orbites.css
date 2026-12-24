@@ -78,7 +78,7 @@ b{color:var(--hot)}
 .pair p{max-width:54ch;margin-bottom:24px;color:#c7c7c5}
 .go{transition:background .3s,color .3s}
 .pair a:hover .go{color:var(--ink);background:var(--hot);border-color:transparent}
-.meta{margin-top:auto;color:#e3ddd5;font-size:11px}
+.meta{margin-top:auto;color:#e3ddd5;font-size:12px}
 .meta b{font-size:15px}
 .portrait{
  position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;
@@ -189,22 +189,24 @@ b{color:var(--hot)}
  .story p:not(.award){max-width:55ch}
  .pair{margin-top:32px}
  .pair h3{font-size:34px}
- .meta{gap:8px;font-size:10px}
+ .meta{gap:8px;font-size:12px}
  .contact{padding-block:70px}
 }
 @media(max-width:680px){
  .contact .primary{padding:0 20px}
  .copy{margin-left:14px;font-size:13px;gap:6px}
- .micro{font-size:11px}
+ .micro{font-size:12px;letter-spacing:.06em}
+ .edition{gap:10px;text-wrap:balance}
+ .edition:before,.contact .edition:after,.headline .edition:after{flex:none;width:22px}
  .location:after{display:none}
- .location{font-size:10px;letter-spacing:.04em}
+ .location{font-size:12px;letter-spacing:.02em}
  .story p:not(.award),.pair p{font-size:15px}
  .feature .index{top:20px}
  .projects{display:flex;flex-direction:column;position:relative;padding-bottom:138px}
  .projects .heading .pill{position:absolute;bottom:54px}
  .pair{grid-template-columns:1fr;gap:44px}
  .poster{border-radius:12px}
- .poster .index{font-size:10px}
+ .poster .index{font-size:12px}
  .pair .row{margin:20px 0 10px}
  .pair p{margin-bottom:16px}
  .feature{padding:21px;min-height:640px}
@@ -216,7 +218,7 @@ b{color:var(--hot)}
  .contact{padding:70px var(--edge) 85px}
  .contact h2{font-size:13vw}
  .social{margin-top:28px}
- footer{gap:16px;font-size:12px}
+ footer{gap:16px;font-size:13px}
  footer span{width:100%}
 }
 @media(max-width:370px){

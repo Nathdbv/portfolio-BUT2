@@ -40,7 +40,7 @@
 .rail{opacity:.28;stroke-dasharray:2 6}
 .chart .link{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.2,1)}
 .chart.live .link:not(.lit){stroke-dashoffset:1.01}
-.chart.live .star:not(.lit){color:#6d6a68}
+.chart.live .star:not(.lit){color:#8f8b88}
 .chart.live .star:not(.lit) text{fill:#8f8c89}
 .chart.live .star:not(.lit) circle{opacity:0}
 .chart .star.now circle{opacity:1}
